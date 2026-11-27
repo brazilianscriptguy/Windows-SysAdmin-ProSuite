@@ -1,24 +1,34 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-  Active Directory Inactive Computer Cleanup v1.4.1 - Workstations deletion GUI.
+  Active Directory Inactive Computer Cleanup v1.5.0 - Enterprise AD DS Edition.
 
 .DESCRIPTION
   DRY-RUN is the default. COMMIT permanently deletes explicitly checked,
   freshly revalidated workstation computer accounts. No servers or DCs.
-  Eligibility requires positive Windows client OS, full writable DC coverage,
+  Eligibility requires positive Windows client OS, full discovered DC coverage (including RODCs),
   lastLogon evidence older than threshold, no recent replicated logon, machine
   password update, or creation. No-logon accounts are reported separately.
+  Default inactivity threshold: 130 days; minimum COMMIT threshold: 130 days.
+  Journal intent before deletion and record the final outcome with details.
+  Stop further deletions if the final journal write fails.
+  Paged per-DC inventory correlated by ObjectGUID; conflicting evidence blocks deletion.
+  DRY-RUN performs live revalidation without directory writes.
   Review backup, dependencies and AD Recycle Bin before using COMMIT.
 
+.VERSION
+  2026-11-27-v1.5.0
+
 .REQUIREMENTS
-  Windows PowerShell 5.1, RSAT ActiveDirectory, appropriate delegated permissions.
+  Windows PowerShell 5.1 Desktop, RSAT ActiveDirectory, delegated permissions.
+  Target hosts: Windows Server 2016-2025 Desktop Experience; Windows 10/11 with RSAT.
+  Interactive desktop required; Server Core is not a GUI host.
 #>
 
 [CmdletBinding()]
 param(
     [ValidateRange(1, 3650)]
-    [int]$DefaultInactiveDays = 180,
+    [int]$DefaultInactiveDays = 130,
 
     [string]$OutputDirectory = 'C:\Logs-TEMP',
 
@@ -26,6 +36,7 @@ param(
     [switch]$HiddenChild
 )
 
+if ($PSVersionTable.PSEdition -ne 'Desktop' -or $PSVersionTable.PSVersion.Major -ne 5) { throw 'Windows PowerShell 5.1 Desktop is required.' }
 Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
@@ -50,7 +61,6 @@ if (-not $HiddenChild -and -not [string]::IsNullOrWhiteSpace($PSCommandPath)) {
             '-NoLogo'
             '-NoProfile'
             '-NonInteractive'
-            '-ExecutionPolicy Bypass'
             '-WindowStyle Hidden'
             '-File'
             $escapedScriptPath
@@ -83,7 +93,7 @@ Add-Type -AssemblyName System.Drawing
 # =====================================================================================
 
 $script:AppName = 'Active Directory Inactive Computer Cleanup'
-$script:AppVersion = '1.4.0'
+$script:AppVersion = '1.5.0'
 $script:SessionId = [guid]::NewGuid().ToString()
 $script:CurrentResults = New-Object System.Collections.ArrayList
 $script:NoLogonResults = New-Object System.Collections.ArrayList
@@ -103,7 +113,7 @@ if (-not (Test-Path -LiteralPath $OutputDirectory)) {
 }
 
 $script:LogPath = Join-Path $OutputDirectory ($script:ScriptBaseName + '.log')
-$script:JournalPath = Join-Path $OutputDirectory ($script:ScriptBaseName + '-deletion-journal.csv')
+$script:JournalPath = Join-Path $OutputDirectory ($script:ScriptBaseName + '-deletion-journal-' + $script:SessionId + '.csv')
 $script:EvidenceDirectory = Join-Path $OutputDirectory ($script:ScriptBaseName + '-evidence')
 
 if (-not (Test-Path -LiteralPath $script:EvidenceDirectory)) {
@@ -312,47 +322,78 @@ function Get-DomainWritableDCs {
     return $dcs
 }
 
+function Get-DomainEvidenceDCs {
+    param([string]$DomainName)
+    $controllers = @(Get-ADDomainController -Filter * -Server $DomainName -ErrorAction Stop)
+    $hosts = @($controllers | ForEach-Object { [string]$_.HostName } | Sort-Object -Unique)
+    if ($hosts.Count -eq 0 -or @($hosts | Where-Object { [string]::IsNullOrWhiteSpace($_) }).Count -gt 0) { throw 'Incomplete DC discovery.' }
+    return $hosts
+}
+
 function Get-InactiveComputersFromDomain {
     [CmdletBinding()]
     param([Parameter(Mandatory)][string]$DomainName,
           [Parameter(Mandatory)][int]$InactiveDays)
     $now = Get-Date
     $cutoff = $now.AddDays(-$InactiveDays)
-    $dcs = @(Get-DomainWritableDCs -DomainName $DomainName)
-    $dc = $dcs[0]
-    Write-AppLog -Level INFO -Message "Domain=$DomainName; WritableDCs=$($dcs -join ','); Workstations only; audit-only."
-    $props = @('DNSHostName','Enabled','OperatingSystem','LastLogonDate',
+    $writable = @(Get-DomainWritableDCs -DomainName $DomainName)
+    $dcs = @(Get-DomainEvidenceDCs -DomainName $DomainName)
+    $dc = [string]$writable[0]
+    if ($dcs -notcontains $dc) { throw 'Inconsistent DC discovery.' }
+    Write-AppLog -Level INFO -Message "Domain=$DomainName; EvidenceDCs=$($dcs -join ','); WriteDC=$dc; bulk audit."
+    $props = @('DNSHostName','Enabled','OperatingSystem','LastLogonDate','lastLogon',
         'lastLogonTimestamp','pwdLastSet','PasswordLastSet','whenCreated',
         'ProtectedFromAccidentalDeletion','userAccountControl','servicePrincipalName','primaryGroupID')
     $computers = @(Get-ADComputer -Filter * -Server $dc -Properties $props -ResultPageSize 500 -ErrorAction Stop)
-    $results = New-Object System.Collections.ArrayList
+    $inventory = @{}
     foreach ($computer in $computers) {
-        if (-not (Test-WorkstationAccount -Computer $computer)) { continue }
-        $latest = $null
-        $coverage = $true
-        $errors = New-Object System.Collections.ArrayList
-        foreach ($targetDC in $dcs) {
-            try {
-                $item = Get-ADComputer -Identity $computer.ObjectGuid -Server $targetDC -Properties lastLogon -ErrorAction Stop
+        if (Test-WorkstationAccount -Computer $computer) {
+            $inventory[[string]$computer.ObjectGuid] = [pscustomobject]@{ Count=0; Latest=$null; Replicated=$null; Password=$null; Conflict=$false; Base=$computer }
+        }
+    }
+    foreach ($targetDC in $dcs) {
+        Write-AppLog -Level INFO -Message "Collecting paged evidence from $targetDC"
+        $seen = @{}
+        if ($targetDC -eq $dc) { $source = $computers } else { $source = $null }
+        & {
+            if ($null -ne $source) { $source } else {
+                Get-ADComputer -Filter * -Server $targetDC -Properties $props -ResultPageSize 500 -ErrorAction Stop
+            }
+        } | ForEach-Object {
+            $item = $_; $key = [string]$item.ObjectGuid
+            if ($inventory.ContainsKey($key)) {
+                $entry = $inventory[$key]
+                if ($seen.ContainsKey($key)) { $entry.Conflict = $true } else { $seen[$key] = $true; $entry.Count++ }
+                if (-not (Test-WorkstationAccount $item) -or $item.ProtectedFromAccidentalDeletion -or
+                    $item.Enabled -ne $entry.Base.Enabled -or $item.DistinguishedName -ne $entry.Base.DistinguishedName -or
+                    $item.whenCreated -ne $entry.Base.whenCreated) { $entry.Conflict = $true }
                 $raw = [int64]$item.lastLogon
                 if ($raw -gt 0) {
                     $dt = [datetime]::FromFileTimeUtc($raw).ToLocalTime()
-                    if ($null -eq $latest -or $dt -gt $latest) { $latest = $dt }
+                    if ($null -eq $entry.Latest -or $dt -gt $entry.Latest) { $entry.Latest = $dt }
                 }
-            } catch {
-                $coverage = $false
-                [void]$errors.Add("${targetDC}: $($_.Exception.Message)")
+                if ($item.LastLogonDate -and ($null -eq $entry.Replicated -or $item.LastLogonDate -gt $entry.Replicated)) { $entry.Replicated = $item.LastLogonDate }
+                if ($item.PasswordLastSet -and ($null -eq $entry.Password -or $item.PasswordLastSet -gt $entry.Password)) { $entry.Password = $item.PasswordLastSet }
             }
         }
-        $pwd = $computer.PasswordLastSet
+    }
+    $results = New-Object System.Collections.ArrayList
+    foreach ($computer in $computers) {
+        if (-not (Test-WorkstationAccount -Computer $computer)) { continue }
+        $entry = $inventory[[string]$computer.ObjectGuid]
+        $latest = $entry.Latest
+        $coverage = ($entry.Count -eq $dcs.Count -and -not $entry.Conflict)
+        $errors = @()
+        if (-not $coverage) { $errors = @('Missing or conflicting DC evidence') }
+        $pwd = $entry.Password
         $created = $computer.whenCreated
-        $replicated = $computer.LastLogonDate
+        $replicated = $entry.Replicated
         $dates = @($latest,$replicated,$pwd,$created) | Where-Object { $null -ne $_ }
         $lastActivity = $null
         foreach ($dt in $dates) { if ($null -eq $lastActivity -or $dt -gt $lastActivity) { $lastActivity = $dt } }
         $age = if ($lastActivity) { [int][math]::Floor(($now - $lastActivity).TotalDays) } else { $null }
         # Only positively identified Windows clients can enter the review inventory.
-        # A disabled account is NOT evidence of 180 days of inactivity.
+        # A disabled account is NOT evidence of 130 days of inactivity.
         $noLogon = ($null -eq $latest -and $null -eq $replicated)
         $oldEnough = ($created -and $created -le $cutoff)
         $recentActivity = (($latest -and $latest -gt $cutoff) -or
@@ -365,7 +406,7 @@ function Get-InactiveComputersFromDomain {
             elseif (-not $created) { 'INCONCLUSIVE_CREATION_DATE' }
             elseif ($recentActivity) { "${state}_RECENT_PRESERVE" }
             elseif ($noLogon -and $oldEnough) { "${state}_NO_LOGON_REVIEW" }
-            elseif ($oldEnough) { "${state}_180D_REVIEW" }
+            elseif ($oldEnough) { "${state}_${InactiveDays}D_REVIEW" }
             else { 'INCONCLUSIVE_EVIDENCE' }
         $record = [pscustomobject]@{
             Selected = $false; Domain = $DomainName; DomainController = $dc
@@ -374,12 +415,12 @@ function Get-InactiveComputersFromDomain {
             OperatingSystem = [string]$computer.OperatingSystem
             LastLogonDate = $latest; InactiveDays = $age; Status = $status
             NoLogonEvidence = [bool]$noLogon
-            CandidateForReview = [bool]($status -match '^(ENABLED|DISABLED)_180D_REVIEW$' -and $age -ge $InactiveDays -and -not $noLogon)
+            CandidateForReview = [bool]($status -eq "${state}_${InactiveDays}D_REVIEW" -and $age -ge $InactiveDays -and -not $noLogon)
             ProtectedFromAccidentalDeletion = [bool]$computer.ProtectedFromAccidentalDeletion
             DistinguishedName = [string]$computer.DistinguishedName
             ObjectGuid = [guid]$computer.ObjectGuid; WhenCreated = $created
             PasswordLastSet = $pwd; ReplicatedLastLogonDate = $replicated
-            WritableDCCount = $dcs.Count; DCsChecked = $dcs -join ';'
+            WritableDCCount = $writable.Count; EvidenceDCCount = $dcs.Count; DCsChecked = $dcs -join ';'
             DCErrors = $errors -join ' | '; AuditTime = $now
         }
         # Full workstation inventory is retained, including active accounts,
@@ -473,10 +514,13 @@ function Add-DeletionJournalEntry {
         [string]$Result,
 
         [Parameter(Mandatory)]
+        [AllowEmptyString()]
         [string]$Details,
 
         [Nullable[int]]$InactiveDays
     )
+
+    if ([string]::IsNullOrWhiteSpace($Details)) { $Details = "Outcome=$Result" }
 
     $entry = [pscustomobject]@{
         Timestamp        = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
@@ -947,7 +991,7 @@ function Remove-CheckedInactiveComputers {
     $items = @(Get-CheckedRecords)
     if ($items.Count -eq 0) { Show-ErrorMessage -Message 'Select at least one eligible workstation.'; return }
     $days = [int]$script:numInactiveDays.Value
-    if ($days -lt 180) { Show-ErrorMessage -Message 'Deletion COMMIT requires a threshold of at least 180 days.'; return }
+    if ($days -lt 130) { Show-ErrorMessage -Message 'Deletion COMMIT requires a threshold of at least 130 days.'; return }
     if ($script:ScanFailures -gt 0 -or $script:ScanThresholdDays -ne $days -or $script:ScanScope -ne [string]$script:cmbDomain.SelectedItem) {
         Show-ErrorMessage -Message 'Scan is partial or parameters changed. Run a fresh scan.'; return
     }
@@ -959,11 +1003,8 @@ function Remove-CheckedInactiveComputers {
         $evidencePath = Export-RecordsToCsv -Records $items -Purpose 'predelete-selected-workstations'
         if (-not (Test-Path -LiteralPath $evidencePath)) { throw 'Pre-deletion evidence was not created.' }
     } catch { Show-ErrorMessage -Message "Evidence export failed. No deletion: $($_.Exception.Message)"; return }
-    if (-not $script:chkCommit.Checked) {
-        Write-AppLog -Level INFO -Message "DRY-RUN: $($items.Count) selected; no AD writes. Evidence=$evidencePath"
-        [System.Windows.Forms.MessageBox]::Show($script:form,"DRY-RUN: $($items.Count) selected. No AD objects modified.`nEvidence: $evidencePath",'DRY-RUN') | Out-Null
-        return
-    }
+    $commit = [bool]$script:chkCommit.Checked
+    if ($commit) {
     $answer = [System.Windows.Forms.MessageBox]::Show($script:form,
         ("PERMANENTLY DELETE {0} workstation AD object(s)? This is not a disable operation. Confirm backup, dependencies and recovery readiness. Evidence: {1}" -f $items.Count,$evidencePath),
         'CONFIRM PERMANENT AD DELETION',
@@ -976,17 +1017,20 @@ function Remove-CheckedInactiveComputers {
         'Type DELETE to confirm permanent removal of the selected workstation accounts:',
         'Second confirmation required','')
     if ($typed -cne 'DELETE') { Write-AppLog -Level INFO -Message 'COMMIT canceled: confirmation phrase mismatch.'; return }
+    }
     $results = New-Object System.Collections.ArrayList
+    $journalFailed = $false
     Set-BusyState -Busy $true
     try {
         foreach ($record in $items) {
             $status = 'BLOCKED'; $detail = ''; $dcForJournal = [string]$record.DomainController
             try {
-                $dcs = @(Get-DomainWritableDCs -DomainName $record.Domain)
-                if ($dcs.Count -ne [int]$record.WritableDCCount -or (($dcs | Sort-Object) -join ';') -ne (([string]$record.DCsChecked -split ';' | Sort-Object) -join ';')) {
-                    throw 'Writable DC coverage changed since scan.'
+                $writable = @(Get-DomainWritableDCs -DomainName $record.Domain)
+                $dcs = @(Get-DomainEvidenceDCs -DomainName $record.Domain)
+                if ($writable.Count -ne [int]$record.WritableDCCount -or $dcs.Count -ne [int]$record.EvidenceDCCount -or (($dcs | Sort-Object) -join ';') -ne (([string]$record.DCsChecked -split ';' | Sort-Object) -join ';')) {
+                    throw 'DC coverage changed since scan.'
                 }
-                $base = Get-ADComputer -Identity $record.ObjectGuid -Server $dcs[0] -Properties Enabled,OperatingSystem,userAccountControl,primaryGroupID,whenCreated,PasswordLastSet,LastLogonDate,ProtectedFromAccidentalDeletion -ErrorAction Stop
+                $base = Get-ADComputer -Identity $record.ObjectGuid -Server $writable[0] -Properties Enabled,OperatingSystem,userAccountControl,primaryGroupID,whenCreated,PasswordLastSet,LastLogonDate,ProtectedFromAccidentalDeletion -ErrorAction Stop
                 if (-not (Test-WorkstationAccount -Computer $base)) { throw 'Not a positively identified workstation.' }
                 if ([guid]$base.ObjectGuid -ne [guid]$record.ObjectGuid -or [string]$base.DistinguishedName -ne [string]$record.DistinguishedName) { throw 'Identity or DN changed.' }
                 if ([bool]$base.Enabled -ne [bool]$record.Enabled) { throw 'Enabled state changed since scan.' }
@@ -997,9 +1041,13 @@ function Remove-CheckedInactiveComputers {
                 if ($base.LastLogonDate -and $base.LastLogonDate -gt $cutoff) { throw 'Recent replicated logon.' }
                 $foundLogon = $false
                 foreach ($dc in $dcs) {
-                    $live = Get-ADComputer -Identity $record.ObjectGuid -Server $dc -Properties lastLogon,Enabled,userAccountControl,OperatingSystem,primaryGroupID -ErrorAction Stop
+                    $live = Get-ADComputer -Identity $record.ObjectGuid -Server $dc -Properties lastLogon,Enabled,userAccountControl,OperatingSystem,primaryGroupID,whenCreated,PasswordLastSet,LastLogonDate,ProtectedFromAccidentalDeletion -ErrorAction Stop
                     if (-not (Test-WorkstationAccount -Computer $live)) { throw "Workstation check failed on $dc" }
                     if ([bool]$live.Enabled -ne [bool]$base.Enabled) { throw "Account state differs on $dc" }
+                    if ($live.DistinguishedName -ne $base.DistinguishedName -or $live.ProtectedFromAccidentalDeletion -or
+                        -not $live.whenCreated -or $live.whenCreated -gt $cutoff -or
+                        ($live.PasswordLastSet -and $live.PasswordLastSet -gt $cutoff) -or
+                        ($live.LastLogonDate -and $live.LastLogonDate -gt $cutoff)) { throw "Conflicting or recent evidence on $dc" }
                     $raw = [int64]$live.lastLogon
                     if ($raw -gt 0) {
                         $foundLogon = $true
@@ -1007,26 +1055,42 @@ function Remove-CheckedInactiveComputers {
                     }
                 }
                 if (-not $foundLogon) { throw 'No logon evidence; manual review only.' }
-                $dcForJournal = $dcs[0]
+                $dcForJournal = [string]$writable[0]
+                if (-not $commit) {
+                    $status = 'DRY_RUN_ELIGIBLE'
+                    $detail = 'Live revalidation passed; no AD changes.'
+                } else {
                 # Journal intent before destructive action; failure blocks deletion.
                 Add-DeletionJournalEntry -Domain $record.Domain -DomainController $dcForJournal -Name $record.Name -DistinguishedName $record.DistinguishedName -ObjectGuid $record.ObjectGuid -InactiveDays $record.InactiveDays -Result 'DELETE_ATTEMPT' -Details "Evidence=$evidencePath"
+                $status = 'DELETE_OUTCOME_UNKNOWN'
                 Remove-ADComputer -Identity $record.ObjectGuid -Server $dcForJournal -Confirm:$false -ErrorAction Stop
                 $status = 'DELETED'
+                $detail = "Remove-ADComputer succeeded; Evidence=$evidencePath"
                 $record.CandidateForReview = $false
                 $record.Status = 'DELETED'
                 Write-AppLog -Level SUCCESS -Message "COMMIT deleted workstation: $($record.Domain) / $($record.Name)"
+                }
             } catch {
                 $detail = $_.Exception.Message
                 Write-AppLog -Level ERROR -Message "Deletion blocked/failed: $($record.Domain) / $($record.Name): $detail"
             } finally {
                 [void]$results.Add([pscustomobject]@{ Timestamp=(Get-Date).ToString('o');Domain=$record.Domain;Name=$record.Name;ObjectGuid=$record.ObjectGuid;Result=$status;Detail=$detail })
-                try { Add-DeletionJournalEntry -Domain $record.Domain -DomainController $dcForJournal -Name $record.Name -DistinguishedName $record.DistinguishedName -ObjectGuid $record.ObjectGuid -InactiveDays $record.InactiveDays -Result $status -Details $detail } catch { Write-AppLog -Level ERROR -Message "Journal failure: $($_.Exception.Message)" }
+                try { Add-DeletionJournalEntry -Domain $record.Domain -DomainController $dcForJournal -Name $record.Name -DistinguishedName $record.DistinguishedName -ObjectGuid $record.ObjectGuid -InactiveDays $record.InactiveDays -Result $status -Details $detail } catch { $journalFailed = $true; Write-AppLog -Level ERROR -Message "Journal failure: $($_.Exception.Message)" }
+            }
+            if ($journalFailed -or $status -eq 'DELETE_OUTCOME_UNKNOWN') {
+                $journalFailed = $true
+                Write-AppLog -Level ERROR -Message 'COMMIT halted: final journal write failed. Remaining accounts were not processed.'
+                break
             }
         }
-        $path = Join-Path $script:EvidenceDirectory ('commit-delete-{0}.csv' -f (Get-TimestampToken))
+        $path = Join-Path $script:EvidenceDirectory ('{0}-{1}-{2}.csv' -f $(if ($commit) {'commit-delete'} else {'dry-run'}), (Get-TimestampToken), $script:SessionId.Substring(0,8))
         $results | Export-Csv -LiteralPath $path -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
         Refresh-ResultsGrid
-        [System.Windows.Forms.MessageBox]::Show($script:form,"COMMIT finished. Review deletion results: $path",'COMMIT results') | Out-Null
+        if ($journalFailed) {
+            Show-ErrorMessage -Message "COMMIT halted after journal failure. Review the operational log and results: $path"
+        } else {
+            [System.Windows.Forms.MessageBox]::Show($script:form,"Operation finished. Review results: $path",'Operation results') | Out-Null
+        }
     } finally { Set-BusyState -Busy $false }
 }
 
