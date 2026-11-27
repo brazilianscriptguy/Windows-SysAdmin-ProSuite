@@ -102,6 +102,7 @@ All notable repository changes are documented in this file.
 - Upgrade Inventory-ADComputers script to v1.4.0 (`75a0ef0`)
 - Clarify Inventory-ADComputers-by-Domain.ps1 description (`11be1e4`)
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
+- Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 
 ### Security
 
@@ -308,6 +309,7 @@ All notable repository changes are documented in this file.
 - Upgrade Inventory-ADComputers script to v1.4.0 (`75a0ef0`)
 - Clarify Inventory-ADComputers-by-Domain.ps1 description (`11be1e4`)
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
+- Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 
 ### Security
 
