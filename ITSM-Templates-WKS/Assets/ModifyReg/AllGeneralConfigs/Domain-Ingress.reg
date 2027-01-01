@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+
+; BrazilianScriptGuy - ITSM-Templates-WKS
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters]
+"DomainCompatibilityMode"=-
+"DNSNameResolutionRequired"=-

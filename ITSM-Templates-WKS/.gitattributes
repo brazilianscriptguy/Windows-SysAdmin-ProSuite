@@ -1,0 +1,2 @@
+# Preserve exact bytes for SHA-256 validation on all platforms.
+* -text

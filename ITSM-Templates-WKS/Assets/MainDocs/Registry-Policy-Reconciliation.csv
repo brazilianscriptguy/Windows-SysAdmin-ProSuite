@@ -1,0 +1,72 @@
+SourceFile,RegistryKey,ValueName,Disposition
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge,HomepageLocation,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge,HomepageIsNewTabPage,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge,ShowHomeButton,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome,HomepageLocation,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome,HomepageIsNewTabPage,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome,ShowHomeButton,"Profile: homepage, home button"
+Browser-Institutional-HomePage.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome,DefaultBrowserSettingEnabled,Preserved: browser default and legacy IE policy unchanged
+Browser-Institutional-HomePage.reg,HKEY_USERS\.DEFAULT\Software\Microsoft\Internet Explorer\Main,Start Page,Preserved: browser default and legacy IE policy unchanged
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters,DomainCompatibilityMode,Applied: removal of obsolete compatibility values
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters,DNSNameResolutionRequired,Applied: removal of obsolete compatibility values
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths,\\\\*\\SYSVOL,Preserved: review UNC policy; never blanket-delete
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths,\\\\*\\NETLOGON,Preserved: review UNC policy; never blanket-delete
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths,\\\\*\\sysvol,Preserved: review UNC policy; never blanket-delete
+Domain-Ingress.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\NetworkProvider\HardenedPaths,\\\\*\\netlogon,Preserved: review UNC policy; never blanket-delete
+Local-Security-Baseline.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System,EnableLUA,Applied: UAC retained
+OEM-Branding.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion,RegisteredOwner,"Optional: branded owner, organization, description, logo and support URL"
+OEM-Branding.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion,RegisteredOrganization,"Optional: branded owner, organization, description, logo and support URL"
+OEM-Branding.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation,Manufacturer,"Optional: branded owner, organization, description, logo and support URL"
+OEM-Branding.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation,SupportURL,"Optional: branded owner, organization, description, logo and support URL"
+OEM-Branding.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation,Logo,"Optional: branded owner, organization, description, logo and support URL"
+SMB-Remote-Administration.reg,HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,AutoShareWks,"Optional: restore native shares, backup before removal"
+SMB-Remote-Administration.reg,HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,AutoShareServer,"Optional: restore native shares, backup before removal"
+SMB-Remote-Administration.reg,HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters,RestrictNullSessAccess,Applied: restrict null sessions
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUServer,"Profile: HTTPS WSUS, optional target group"
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,WUStatusServer,"Profile: HTTPS WSUS, optional target group"
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetGroupEnabled,"Profile: HTTPS WSUS, optional target group"
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,TargetGroup,"Profile: HTTPS WSUS, optional target group"
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,UseWUServer,"Profile: HTTPS WSUS, optional target group"
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,AUOptions,Optional: explicit schedule
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,ScheduledInstallTime,Optional: explicit schedule
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,DetectionFrequencyEnabled,Optional: explicit schedule
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,DetectionFrequency,Optional: explicit schedule
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,ElevateNonAdmins,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,AlwaysAutoRebootAtScheduledTime,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,AlwaysAutoRebootAtScheduledTimeMinutes,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RebootRelaunchTimeoutEnabled,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RebootRelaunchTimeout,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,NoAutoRebootWithLoggedOnUsers,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RebootWarningTimeoutEnabled,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RebootWarningTimeout,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RescheduleWaitTimeEnabled,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU,RescheduleWaitTime,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetAutoRestartDeadline,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,AutoRestartDeadlinePeriodInDays,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,AutoRestartDeadlinePeriodInDaysForFeatureUpdates,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetAutoRestartRequiredNotificationDismissal,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,AutoRestartRequiredNotificationDismissal,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetAutoRestartNotificationConfig,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,AutoRestartNotificationSchedule,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetRestartWarningSchd,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ScheduleRestartWarning,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ScheduleImminentRestartWarning,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetActiveHoursMaxRange,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ActiveHoursMaxRange,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DeferFeatureUpdates,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,BranchReadinessLevel,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,DeferFeatureUpdatesPeriodInDays,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,PauseFeatureUpdatesStartTime,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,UpdateServiceUrlAlternate,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetDisablePauseUXAccess,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,SetComplianceDeadline,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ConfigureDeadlineForQualityUpdates,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ConfigureDeadlineForFeatureUpdates,Preserved: authority or legacy override requires individual review
+WSUS-App-Intranet.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate,ConfigureDeadlineGracePeriod,Preserved: authority or legacy override requires individual review
+LockScreen-Institutional.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImagePath,Optional supported ADMX lock-screen setting; source CSP status not fabricated
+LockScreen-Institutional.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImageUrl,Optional supported ADMX lock-screen setting; source CSP status not fabricated
+LockScreen-Institutional.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\PersonalizationCSP,LockScreenImageStatus,Optional supported ADMX lock-screen setting; source CSP status not fabricated
+Remove-Legacy-Spooler-PublicFolders-Overrides.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Printers,RegisterSpoolerRemoteRpcEndPoint,Audit only: review policy ownership before change
+Remove-Legacy-Spooler-PublicFolders-Overrides.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Printers,DisableWebPnPDownload,Audit only: review policy ownership before change
+Remove-Legacy-Spooler-PublicFolders-Overrides.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Printers,DisableRpcTcp,Audit only: review policy ownership before change
+Remove-Legacy-Spooler-PublicFolders-Overrides.reg,HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer,ForcePublicFoldersOffline,Audit only: review policy ownership before change

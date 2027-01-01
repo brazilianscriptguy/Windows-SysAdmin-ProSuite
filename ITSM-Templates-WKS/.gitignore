@@ -1,0 +1,7 @@
+# Local deployment profiles and operator assets.
+Config/*.json
+!Config/Deployment.example.json
+Assets/Certificates/*
+!Assets/Certificates/README.md
+Assets/Networking/Hosts/*
+!Assets/Networking/Hosts/hosts.example

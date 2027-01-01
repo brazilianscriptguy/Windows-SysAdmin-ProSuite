@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ITSM-Templates-WKS | L1 Preparation Guide</title>
+    <style>
+      body { font: 17px/1.6 "Segoe UI", sans-serif; color: #172c42; background: #f5f8fc; max-width: 960px; margin: 32px auto; padding: 0 20px; }
+      header { background: #10243a; color: white; padding: 24px; border-radius: 8px; }
+      section { background: white; padding: 20px; margin: 16px 0; border-left: 4px solid #3978ad; }
+      code { background: #e7eff8; padding: 2px 5px; }
+    </style>
+  </head>
+  <body>
+    <header><h1>ITSM-Templates-WKS</h1><p>BrazilianScriptGuy | Level 1 Workstation Preparation</p></header>
+    <section><h2>Before you begin</h2><p>Use a supported Windows client build, trusted package, approved profile and local administrator console. Verify backup and recovery access. Keep production infrastructure settings outside the repository.</p></section>
+    <section><h2>1. Prepare and validate — Gate 1</h2><ul><li>Install the supported OS, drivers and required updates. Record device asset and approved naming information.</li><li>Copy the complete trusted package to an administrator-controlled local folder. Verify provenance and hash manifest with <code>Assets\Scripts\Validation\Test-ITSMTemplatesPackage.ps1</code>. Do not blindly unblock downloads.</li><li>Create an approved external deployment profile from the example and set <code>ITSM_WKS_PROFILE</code> to its full path. Open an elevated Windows PowerShell 5.1 console and run <code>ITSM-Templates-WKS.ps1</code>.</li><li>Run pre-domain validation. Stop on failure.</li></ul></section>
+    <section><h2>2. Apply the reviewed baseline — Gates 2 and 3</h2><p>Confirm the pre-domain application. Review the evidence. Configure the approved hostname and run convergence validation.</p></section>
+    <section><h2>3. Restart and join</h2><p>Restart only when the gate passes and work is saved. Confirm the active hostname and perform the authorized domain join separately.</p></section>
+    <section><h2>4. Validate and apply post-domain — Gates 4 and 5</h2><p>Confirm domain membership, secure channel, approved forest, DNS and Group Policy. Apply the controlled refresh and verify the result.</p></section>
+    <section><h2>5. Evidence and escalation</h2><p>Collect sanitized transcripts from <code>%ProgramData%\BrazilianScriptGuy-ITSM-Templates-WKS\Logs</code>. Escalate failures to L2 without disabling protections or bypassing policy.</p></section>
+  <section><h2>Troubleshooting and handoff</h2><ul><li>Hash mismatch: obtain a verified package; do not bypass integrity checks.</li><li>Hostname mismatch or pending restart: confirm approved naming and restart only when authorized.</li><li>Forest, DNS, CA or WSUS mismatch: check the deployment profile and escalate to the relevant service owner.</li><li>Check appearance and desktop shortcuts under a newly created user profile. Record gate results, exceptions, evidence locations and handoff approval.</li></ul><p><a href="Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md">Full operational guide</a> · <a href="Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md">Operational checklist</a></p></section>
+  </body>
+</html>

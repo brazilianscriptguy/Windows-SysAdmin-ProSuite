@@ -1,0 +1,130 @@
+SourceRecord,Category,Extension,Disposition,PublicEquivalent
+Operational manual 01,Operational manual,.pdf,Rewritten in US English,Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md
+PowerShell 01,PowerShell,.ps1,Ported with public settings and safety boundaries,AfterJoinDomain/Invoke-ITSMTemplates-PostDomain.ps1
+PowerShell 02,PowerShell,.ps1,Ported with public settings and safety boundaries,AfterJoinDomain/Test-ITSMTemplates-PostDomain.ps1
+PKI 01,PKI,.cer,Private root excluded,Assets/Certificates/README.md
+Branding assets 01,Branding assets,.jpg,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 02,Branding assets,.bmp,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 03,Branding assets,.png,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 04,Branding assets,.png,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 05,Branding assets,.png,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 06,Branding assets,.png,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 07,Branding assets,.png,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Branding assets 08,Branding assets,.jpg,Recreated at build or runtime,Assets/Themes/Build-PublicAppearanceAssets.ps1
+Start/taskbar layouts 01,Start/taskbar layouts,.json,Generic layout example,Assets/Layouts/
+Start/taskbar layouts 02,Start/taskbar layouts,.xml,Generic layout example,Assets/Layouts/
+Operational manual 02,Operational manual,.pdf,Rewritten in US English,Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md
+Operational manual 03,Operational manual,.docx,Rewritten in US English,Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md
+Recovery reference 01,Recovery reference,.bmp,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 02,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 03,Recovery reference,.txt,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 04,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 05,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 06,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 07,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 08,Recovery reference,.bmp,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Recovery reference 09,Recovery reference,.png,Existing public recovery references retained; not applied automatically,Assets/MainDocs/DefaultUsersAccountImages/README.md
+Registry 01,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/Browser-Institutional-HomePage.reg.example
+Registry 02,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/Domain-Ingress.reg
+Registry 03,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/Local-Security-Baseline.reg
+Registry 04,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/OEM-Branding.reg.example
+Registry 05,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/SMB-Remote-Administration.reg
+Registry 06,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/AllGeneralConfigs/WSUS-App-Intranet.reg.example
+Registry 07,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/DefaultBackground/LockScreen-Institutional.reg.example
+Registry 08,Registry,.reg,Reconciled; see registry directive inventory,Assets/ModifyReg/Security/Remove-Legacy-Spooler-PublicFolders-Overrides.reg.example
+Desktop shortcuts 01,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 02,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 03,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 04,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 05,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 06,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 07,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 08,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 09,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 10,Desktop shortcuts,.lnk,Recreated as public shortcut,Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Docs.url
+Desktop shortcuts 11,Desktop shortcuts,.lnk,Recreated as public shortcut,Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Meet.url
+Desktop shortcuts 12,Desktop shortcuts,.lnk,Recreated as public shortcut,Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Sheets.url
+Desktop shortcuts 13,Desktop shortcuts,.lnk,Recreated as public shortcut,Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Slides.url
+Desktop shortcuts 14,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 15,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 16,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 17,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 18,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 19,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 20,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 21,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 22,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 23,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 24,Desktop shortcuts,.lnk,Recreated as public shortcut,Assets/ModifyReg/UserDesktopFolders/My Shortcuts/WhatsApp Web.url
+Desktop shortcuts 25,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 26,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 27,Desktop shortcuts,.lnk,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 28,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 29,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 30,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 31,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 32,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 33,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 34,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 35,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 36,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 37,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 38,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 39,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 40,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 41,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 42,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 43,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 44,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 45,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 46,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 47,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 48,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+End-user guidance 01,End-user guidance,.pdf,Rewritten in US English,Assets/ModifyReg/UserDesktopFolders/IT Service Desk/
+End-user guidance 02,End-user guidance,.pdf,Rewritten in US English,Assets/ModifyReg/UserDesktopFolders/IT Service Desk/
+Desktop shortcuts 49,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+End-user guidance 03,End-user guidance,.jpg,Rewritten in US English,Assets/ModifyReg/UserDesktopFolders/IT Service Desk/
+Desktop shortcuts 50,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 51,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 52,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 53,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 54,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 55,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 56,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 57,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 58,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 59,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 60,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 61,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Desktop shortcuts 62,Desktop shortcuts,.url,Replaced by configurable equivalent or intentionally excluded,Config/DesktopPayload.example.json
+Hosts 01,Hosts,,Internal entries excluded; example provided,Assets/Networking/Hosts/hosts.example
+PowerShell 03,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/AllGeneralConfigs/Invoke-NetworkConvergence.ps1
+PowerShell 04,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/AllGeneralConfigs/Set-LegacyApplicationPermissions.ps1
+PowerShell 05,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/AllGeneralConfigs/Set-PreDomainFirewallBaseline.ps1
+PowerShell 06,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/AllGeneralConfigs/Test-LocalFirewallState.ps1
+PowerShell 07,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Appearance/Invoke-UserAppearanceConvergence.ps1
+PowerShell 08,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Appearance/Register-UserAppearanceActiveSetup.ps1
+PowerShell 09,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Appearance/Set-AppearanceAssets.ps1
+PowerShell 10,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/ComputerDescription/Set-PreDomainComputerDescription.ps1
+PowerShell 11,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/ComputerName/Set-PreDomainComputerName.ps1
+PowerShell 12,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/DefaultBackground/Remove-LegacyDesktopSnapshot.ps1
+PowerShell 13,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/DefaultBackground/Set-InstitutionalDesktopBranding.ps1
+PowerShell 14,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/DefaultBackground/Set-InstitutionalUserImages.ps1
+PowerShell 15,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/DefaultUser/Remove-LegacyDefaultUserStartLayout.ps1
+PowerShell 16,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/DefaultUser/Set-DefaultUserDesktop.ps1
+PowerShell 17,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Networking/Set-ManagedHostsEntries.ps1
+PowerShell 18,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Security/Set-PreDomainRemoteDesktopBaseline.ps1
+PowerShell 19,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Security/Test-LegacySpoolerPublicFoldersOverrides.ps1
+PowerShell 20,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/Validation/Test-ITSMTemplatesPackage.ps1
+PowerShell 21,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/WSUS/Initialize-WSUSClientIdentity.ps1
+PowerShell 22,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/WSUS/Install-CorporateCARoot.ps1
+PowerShell 23,PowerShell,.ps1,Ported with public settings and safety boundaries,Assets/Scripts/WSUS/Invoke-WSUSClientDetection.ps1
+Theme 01,Theme,.deskthemepack,Public source and reproducible Windows builder,Assets/Themes/
+Theme 02,Theme,.theme,Public source and reproducible Windows builder,Assets/Themes/
+PowerShell 24,PowerShell,.ps1,Ported with public settings and safety boundaries,BeforeJoinDomain/Invoke-ITSMTemplates-PreDomain.ps1
+PowerShell 25,PowerShell,.ps1,Ported with public settings and safety boundaries,BeforeJoinDomain/Test-ITSMTemplates-PreDomain.ps1
+PowerShell 26,PowerShell,.ps1,Ported with public settings and safety boundaries,BeforeJoinDomain/Test-ITSMTemplates-PreDomainConvergence.ps1
+PowerShell 27,PowerShell,.ps1,Ported with public settings and safety boundaries,ITSM-Templates-WKS.ps1
+Manifest 01,Manifest,.json,Regenerated for public package,MANIFEST-SHA256.json
+Official document 01,Official document,.pdf,Excluded; organization-specific document,
+L1 procedure 01,L1 procedure,.html,Rewritten in US English,PREPARATION-ITSM-Templates-L1.html

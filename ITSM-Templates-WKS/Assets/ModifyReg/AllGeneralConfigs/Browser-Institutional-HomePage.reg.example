@@ -1,0 +1,11 @@
+Windows Registry Editor Version 5.00
+
+; REFERENCE ONLY: never import this template. Use the approved profile and controller.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge]
+"HomepageLocation"="https://portal.example"
+"HomepageIsNewTabPage"=dword:00000000
+"ShowHomeButton"=dword:00000001
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome]
+"HomepageLocation"="https://portal.example"
+"HomepageIsNewTabPage"=dword:00000000
+"ShowHomeButton"=dword:00000001

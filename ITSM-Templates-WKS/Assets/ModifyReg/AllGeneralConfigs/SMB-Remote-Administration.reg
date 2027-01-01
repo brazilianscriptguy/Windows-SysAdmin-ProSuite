@@ -1,0 +1,5 @@
+Windows Registry Editor Version 5.00
+
+; BrazilianScriptGuy - ITSM-Templates-WKS
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters]
+"RestrictNullSessAccess"=dword:00000001
