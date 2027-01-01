@@ -268,6 +268,9 @@ All notable repository changes are documented in this file.
 - Updated module counts, module descriptions, badge-based module links, alphabetical module ordering, and ATS-optimized keyword layers.
 - Aligned documentation terminology with the canonical Suite Modules and 12-package release model.
 - Update README.md (`32ee955`)
+- refresh 2027 README with unified ProSuite branding and onboarding (`98a8101`)
+- tabulate engineering principles and link distribution package badges (`35c1de2`)
+- simplify distribution catalog and expand contribution governance table (`5508cc9`)
 
 ### Security
 
