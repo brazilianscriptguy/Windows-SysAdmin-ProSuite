@@ -18,8 +18,9 @@ for Windows Server and Windows 10/11 environments. The suite provides PowerShell
 VBScript tooling for Active Directory, Identity and Access Management, LDAP/SSO
 integration, Active Directory Certificate Services and enterprise PKI, Group Policy,
 WSUS and SUSDB administration, Windows infrastructure management, ITSM-aligned
-workstation and server lifecycle automation, Blue Team operations, Digital Forensics
-and Incident Response, structured logging, compliance, and release automation.
+workstation lifecycle automation and server lifecycle design, Blue Team operations,
+event log analysis, integrated forensic tooling, incident response, structured logging,
+compliance, and release automation.
     </description>
 
     <summary>
@@ -31,7 +32,7 @@ powershell vbscript windows windows-server windows-10 windows-11
 sysadmin automation active-directory ad-ds iam ldap sso
 adcs ad-cs pki certificate-management certificate-lifecycle
 gpo group-policy wsus susdb wid sql-server patch-management
-itsm blueteam dfir digital-forensics incident-response
+itsm blueteam dfir digital-forensics incident-response evtx forensic-collection
 security-hardening compliance governance github-actions nuget
     </tags>
 
@@ -80,6 +81,18 @@ security-hardening compliance governance github-actions nuget
 
     <!-- Module documentation -->
     <file src="BlueTeam-Tools\README.md" target="docs\BlueTeam-Tools\README.md" />
+    <file
+      src="BlueTeam-Tools\EventLogMonitoring\README.md"
+      target="docs\BlueTeam-Tools\EventLogMonitoring\README.md"
+    />
+    <file
+      src="BlueTeam-Tools\IncidentResponse\README.md"
+      target="docs\BlueTeam-Tools\IncidentResponse\README.md"
+    />
+    <file
+      src="BlueTeam-Tools\Integrated-Forensic-Toolset\README.md"
+      target="docs\BlueTeam-Tools\Integrated-Forensic-Toolset\README.md"
+    />
     <file src="Core-ScriptLibrary\README.md" target="docs\Core-ScriptLibrary\README.md" />
     <file src="ITSM-Templates-SVR\README.md" target="docs\ITSM-Templates-SVR\README.md" />
     <file src="ITSM-Templates-WKS\README.md" target="docs\ITSM-Templates-WKS\README.md" />

@@ -83,6 +83,7 @@ All notable repository changes are documented in this file.
 
 ### Changed
 
+- Aligned root configuration, developer tooling, documentation, and package metadata with the six-directory distribution structure; preserved the 12 managed release identities.
 - Aligned the packaged directory structure with the canonical **12-package** GitHub Actions release model.
 - Preserved logical separation between identity, PKI, security, administration, infrastructure, endpoint/server lifecycle, WSUS, ITSM, and shared framework components.
 - Improved repository portability, deterministic packaging, and repeatable distribution.
@@ -129,6 +130,7 @@ All notable repository changes are documented in this file.
 
 ### Changed
 
+- Documented `EventLogMonitoring`, `IncidentResponse`, and `Integrated-Forensic-Toolset` as peer components within the existing Blue Team release.
 - Standardized logging and reporting patterns across applicable security tooling.
 - Improved modular separation between monitoring, triage, collection, and investigation functions.
 - Improved repeatability and operational traceability of Windows security-analysis workflows.
@@ -275,6 +277,7 @@ All notable repository changes are documented in this file.
 
 ### Changed
 
+- Updated the root guide to clarify Blue Team component navigation, root configuration, quality reporting, and ZIP/NuGet distribution responsibilities.
 - Standardized README naming for consistent discovery and indexing.
 - Improved documentation navigation, organization, maintainability, prerequisites, scope, usage guidance, and operational-boundary documentation.
 - Expanded documentation coverage across **AD/SSO integrations, AD CS/PKI, Blue Team/DFIR, GPOs, WSUS/SUSDB, core PowerShell components, ITSM templates, ProSuite-Hub, system administration, packaging, and publishing utilities**.
@@ -378,6 +381,7 @@ All notable repository changes are documented in this file.
 
 ### Changed
 
+- Aligned the root npm engine requirement with the Node.js 24 CI baseline and excluded generated CI reports and NuGet staging outputs from source, formatting, and applicable package/build contexts.
 - Reinforced separation of concerns between identity, **PKI/certificate services**, infrastructure, Group Policy, WSUS/update services, security, deployment, ITSM, documentation, and orchestration.
 - Standardized prerequisite validation, deterministic and idempotent behavior where practical, actionable errors, post-change validation, and structured logging.
 - Standardized component-specific compatibility and production-impact documentation requirements.
@@ -402,6 +406,7 @@ All notable repository changes are documented in this file.
 
 ### Changed
 
+- Expanded the NuGet documentation catalog with the three Blue Team component READMEs while retaining existing package identifiers, version, and licensing metadata.
 - Standardized release documentation to capture functionality, behavioral changes, security impact, compatibility impact, and migration requirements.
 - Preserved `## <Component-Name>` headings as the component contract consumed by GitHub Actions.
 - Standardized canonical release identities to:
@@ -421,6 +426,7 @@ All notable repository changes are documented in this file.
 
 ### Security
 
+- Documented the replacement-first release retention policy and differentiated PowerShell syntax rejection from completed rule analysis.
 - Required security-sensitive and production-impacting changes to be documented explicitly.
 - Reinforced controlled release ownership so automated cleanup affects only recognized managed tag prefixes.
 
