@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="50" viewBox="0 0 340 50" role="img" aria-label="GPO-Templates">
+  <title>GPO-Templates</title>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#18283B"/><stop offset="1" stop-color="#101C2C"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="339" height="49" rx="9" fill="url(#panel)" stroke="#354C65"/>
+  <rect x="7" y="8" width="34" height="34" rx="7" fill="#142335" stroke="#F6C66A" stroke-opacity=".58"/>
+  <g transform="translate(12 13)" fill="none" stroke="#F6C66A" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 4h14v17H5zM8 8h8M8 12h8M8 16h8"/><path d="M10 6.5v3M14 10.5v3M11 14.5v3" stroke-width="2.6"/>
+  </g>
+  <text x="52" y="25" dominant-baseline="central" fill="#F2F6FC" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="600">GPO-Templates</text>
+  <path d="M52 42h276" stroke="#F6C66A" stroke-opacity=".25" stroke-width="1" stroke-linecap="round"/>
+</svg>
