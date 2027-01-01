@@ -1,23 +1,46 @@
-## 🖥️ ITSM-Templates-SVR Suite  
+<div align="center">
+
+# ITSM-Templates-SVR
+
 ### Windows Server Standardization · Domain Compliance · ITSM Automation
 
-![Suite](https://img.shields.io/badge/Suite-ITSM%20Templates%20SVR-0A66C2?style=for-the-badge&logo=windowsserver&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%20Server-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Automation](https://img.shields.io/badge/Automation-PowerShell%20%7C%20VBScript-success?style=for-the-badge)
-![Ops](https://img.shields.io/badge/Target-L2%20%7C%20L3%20Infrastructure-informational?style=for-the-badge)
-![Compliance](https://img.shields.io/badge/Focus-ITSM%20%7C%20Security-critical?style=for-the-badge)
+[![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR)
+
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+
+</div>
+
+**Explore this documentation:**
+
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
+[![Intended Capabilities](https://img.shields.io/badge/Intended%20Capabilities-3978AD?style=flat-square)](#intended-capabilities)
+[![Planned Script Catalog](https://img.shields.io/badge/Planned%20Script%20Catalog-3978AD?style=flat-square)](#planned-script-catalog)
+[![Proposed Execution Order (Design Reference)](https://img.shields.io/badge/Proposed%20Execution%20Order%20(Design%20Reference)-3978AD?style=flat-square)](#proposed-execution-order-design-reference)
+[![Hostname Format (Servers)](https://img.shields.io/badge/Hostname%20Format%20(Servers)-3978AD?style=flat-square)](#hostname-format-servers)
+[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
+[![Planned Logging & Reporting](https://img.shields.io/badge/Planned%20Logging%20%26%20Reporting-3978AD?style=flat-square)](#planned-logging-reporting)
+[![Optimization Tips](https://img.shields.io/badge/Optimization%20Tips-3978AD?style=flat-square)](#optimization-tips)
+[![Document Classification](https://img.shields.io/badge/Document%20Classification-3978AD?style=flat-square)](#document-classification)
+[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
+> [!IMPORTANT]
+> This directory is documentation-only in the current repository snapshot; the listed server scripts are planned/reference specifications, not runnable files. Do not attempt to execute them until an implementation has been added and validated.
+
+<a name="overview"></a>
+
 ## 🧭 Overview
 
-Welcome to **ITSM-Templates-SVR** — a standardized automation framework built with **PowerShell and VBScript** to enforce **baseline configuration, security hardening, and operational compliance** across **Windows Server environments**.
+**ITSM-Templates-SVR** documents a proposed standardized automation framework using **PowerShell and VBScript** to enforce **baseline configuration, security hardening, and operational compliance** across **Windows Server environments**.
 
 This suite mirrors the structure and governance model of **ITSM-Templates-WKS**, adapted for **server-class workloads**, including **member servers, infrastructure roles, and domain services**.
 
 ---
 
-## 🌟 Key Features
+<a name="intended-capabilities"></a>
+
+## 🌟 Intended Capabilities
 
 - 🖼️ **Admin-Friendly Execution** — Scripts designed for Infrastructure and Server teams (L2/L3)  
 - 📝 **Structured Logging** — Logs saved to `C:\ITSM-Logs-SVR\`  
@@ -27,7 +50,11 @@ This suite mirrors the structure and governance model of **ITSM-Templates-WKS**,
 
 ---
 
-## 📄 Script Overview
+<a name="planned-script-catalog"></a>
+
+## 📄 Planned Script Catalog
+
+> The following interfaces and paths are design references, not files present in this checkout. The current module is documentation-only.
 
 ### Folder: `/BeforeJoinDomain/`
 
@@ -56,7 +83,9 @@ This suite mirrors the structure and governance model of **ITSM-Templates-WKS**,
 
 ---
 
-## 🧭 Execution Order Summary
+<a name="proposed-execution-order-design-reference"></a>
+
+## 🧭 Proposed Execution Order (Design Reference)
 
 1. Prepare OS and patch baseline  
 2. Execute **ITSM-BeforeJoinDomain-SVR.ps1**  
@@ -66,6 +95,8 @@ This suite mirrors the structure and governance model of **ITSM-Templates-WKS**,
 6. Validate logs and compliance reports  
 
 ---
+
+<a name="hostname-format-servers"></a>
 
 ## 🏷️ Hostname Format (Servers)
 
@@ -83,6 +114,8 @@ Example: MIASRVFILEO23017
 
 ---
 
+<a name="getting-started"></a>
+
 ## 🚀 Getting Started
 
 ```bash
@@ -90,18 +123,24 @@ git clone https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite.git
 ```
 
 ```powershell
-cd Windows-SysAdmin-ProSuite/ITSM-Templates-SVR/
-.\ScriptName.ps1
+Set-Location Windows-SysAdmin-ProSuite/ITSM-Templates-SVR
+Get-ChildItem
 ```
+
+No runnable server automation is currently present in this directory. Review the proposed design; do not attempt the listed script commands.
 
 ---
 
-## 📝 Logging & Reporting
+<a name="planned-logging-reporting"></a>
+
+## 📝 Planned Logging & Reporting
 
 - **Logs:** `C:\ITSM-Logs-SVR\`  
 - **Reports:** CSV exports per execution  
 
 ---
+
+<a name="optimization-tips"></a>
 
 ## 💡 Optimization Tips
 
@@ -111,10 +150,23 @@ cd Windows-SysAdmin-ProSuite/ITSM-Templates-SVR/
 
 ---
 
+<a name="document-classification"></a>
+
 ## 📌 Document Classification
 
-**RESTRICTED:** Internal use only. Confidential to Infrastructure and Security teams.
+Operational deployment records and environment-specific procedures are intended for authorized Infrastructure and Security teams. This repository README is public; never publish confidential production data.
 
 ---
 
-© 2026 Luiz Hamilton Silva. All rights reserved.
+<a name="contributing-reuse"></a>
+
+## 🤝 Contributing & Reuse
+
+| Area | Guidance | Resource |
+| --- | --- | --- |
+| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
+| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
+| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
+| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+
+© 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite
