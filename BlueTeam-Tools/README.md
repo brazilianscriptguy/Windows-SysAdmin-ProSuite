@@ -37,7 +37,7 @@
 
 The **BlueTeam-Tools Suite** is a **forensic-grade PowerShell toolkit** designed for **Blue Team**, **DFIR**, and **Cybersecurity Operations** within Windows enterprise and public-sector environments.
 
-It provides **repeatable**, **auditable**, and **incident-ready** tooling to support:
+The suite is organized into **three peer operational modules**: targeted event monitoring, integrated forensic reconstruction, and incident response. It provides **repeatable**, **auditable**, and **incident-ready** tooling to support:
 
 - Live-response operations  
 - Event correlation and threat hunting  
@@ -77,10 +77,11 @@ All tools follow the same engineering principles applied across **Windows-SysAdm
 ![Integration](https://img.shields.io/badge/Integration-IR%20Pipelines-4B0082?style=for-the-badge)
 ![Structure](https://img.shields.io/badge/Structure-Folder%20Based-2F4F4F?style=for-the-badge)
 
-| Component | Purpose | Documentation |
-|---------|---------|---------------|
-| **EventLogMonitoring** | Security-focused analysis of Windows Event Logs, including authentication failures, privilege escalation, lateral movement indicators, and policy violations. | [![Docs](https://img.shields.io/badge/View-README-0A66C2?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/README.md) |
-| **IncidentResponse** | Live-response and post-incident utilities for volatile artifacts, active sessions, system metadata, and threat indicators. | [![Docs](https://img.shields.io/badge/View-README-0A66C2?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/README.md) |
+| Component | Operational purpose | Documentation |
+| --- | --- | --- |
+| [![EventLogMonitoring](https://img.shields.io/badge/EventLogMonitoring-3978AD?style=for-the-badge)](./EventLogMonitoring/) | Focused event-specific auditing, live/archived log analysis, EVTX counting, and supporting log-management utilities. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./EventLogMonitoring/README.md) |
+| [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-6A5ACD?style=for-the-badge)](./Integrated-Forensic-Toolset/) | Integrated EVTX evidence reconstruction, multi-event timelines, identity correlation, SQL-first parsing and schema intelligence. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./Integrated-Forensic-Toolset/README.md) |
+| [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-B45C26?style=for-the-badge)](./IncidentResponse/) | Live-response and post-incident utilities for volatile artifacts, active sessions, system metadata and threat indicators. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./IncidentResponse/README.md) |
 
 > Folder structure reflects **operational separation**, not execution order.
 
@@ -154,10 +155,12 @@ cd Windows-SysAdmin-ProSuite/BlueTeam-Tools
 
 **Recommended workflow:**
 
-1. Select the appropriate category  
-2. Review the local `README.md`  
-3. Execute the script  
-4. Review generated `.log` and `.csv` artifacts  
+| Step | Action |
+| --- | --- |
+| Select | Choose EventLogMonitoring for focused event auditing, Integrated-Forensic-Toolset for correlated EVTX evidence, or IncidentResponse for response and collection utilities. |
+| Review | Read the selected module README, script prerequisites, evidence sources, and privilege requirements. |
+| Execute | Run the chosen tool within the authorized scope; distinguish live acquisition from offline evidence analysis. |
+| Validate | Review exported `.log` and `.csv` artifacts, record collection context, and preserve original evidence. |  
 
 > ⚠️ Always validate execution context before running in production or investigative environments.
 

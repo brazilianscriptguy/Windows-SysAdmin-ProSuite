@@ -34,7 +34,12 @@
 
 ## 🧭 Overview
 
-The **EventLogMonitoring** folder contains a forensic-oriented collection of **PowerShell scripts**, reference documentation, and support files designed to analyze and audit **Windows Event Logs (`.evtx`)**.
+The **EventLogMonitoring** folder contains focused event-specific **PowerShell scripts**, reference documentation, and support files designed to analyze and audit **Windows Event Logs (`.evtx`)**.
+
+> [!NOTE]
+> The nine integrated EVTX forensic utilities now reside in the sibling module below. This folder retains the focused monitoring scripts and supporting materials.
+>
+> [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-6A5ACD?style=for-the-badge)](../Integrated-Forensic-Toolset/README.md)
 
 This toolkit is designed for operational use by:
 
@@ -121,7 +126,7 @@ This toolkit provides forensic-oriented PowerShell utilities for:
 * restart attribution analysis
 * file server evidence extraction
 
-All tools support:
+Depending on the selected script, available capabilities include:
 
 * PowerShell 5.1+
 * structured CSV exports
@@ -389,7 +394,7 @@ Generated artifacts are suitable for:
 
 ## 🧬 Forensic Processing Architecture
 
-The toolkit implements:
+Forensic processing capabilities vary by script. The integrated SQL-first, multi-event evidence reconstruction and schema-mapping architecture is documented in the sibling module; focused tools here may support:
 
 * PATH-AGNOSTIC archived EVTX processing
 * string-only EVTX path pipelines
