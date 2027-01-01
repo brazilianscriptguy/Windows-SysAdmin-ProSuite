@@ -25,6 +25,7 @@ All notable repository changes are documented in this file.
 - Standardized the component around certificate discovery, validation, cleanup, lifecycle management, repository maintenance, and operational traceability.
 - Aligned the component name with the canonical Suite Modules, CHANGELOG, release-tag, ZIP, SHA256, and GitHub Release taxonomy.
 - Update Manage-PKICertificateLifecycle-Tool.ps1 (`efedef1`)
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -48,6 +49,7 @@ All notable repository changes are documented in this file.
 - Standardized integration templates for **modularity, portability, maintainability, and cross-platform deployment**.
 - Separated authentication logic, environment-specific configuration, and sensitive credential material.
 - Aligned CHANGELOG headings, workflow detection, release tags, artifacts, and repository links with the canonical component name.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -103,6 +105,7 @@ All notable repository changes are documented in this file.
 - Clarify Inventory-ADComputers-by-Domain.ps1 description (`11be1e4`)
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -131,6 +134,7 @@ All notable repository changes are documented in this file.
 - Update version and improve report generation (`6d03650`)
 - Update EventID307-PrintingAudit.ps1 (`b818c06`)
 - Enhance printing audit script with share name and fixes (`8045470`)
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -155,6 +159,7 @@ All notable repository changes are documented in this file.
 - Standardized script structure and common execution behavior.
 - Improved maintainability, extensibility, packaging, release readiness, validation, and operational consistency.
 - Aligned release packaging with the canonical 12-package distribution architecture.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -178,6 +183,7 @@ All notable repository changes are documented in this file.
 - Improved separation between reusable policy definitions and environment-specific configuration.
 - Standardized organization for repeatable use across domains, deployments, and migrations.
 - Aligned CHANGELOG headings, workflow detection, release tags, artifacts, and repository links with the canonical component name.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -199,6 +205,7 @@ All notable repository changes are documented in this file.
 - Standardized server automation for predictable and repeatable execution.
 - Improved baseline enforcement, configuration consistency, operational auditability, prerequisite validation, and post-change verification.
 - Aligned release packaging and CHANGELOG handling with the canonical distribution model.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -222,6 +229,7 @@ All notable repository changes are documented in this file.
 - Improved repeatability, predictability, configuration consistency, validation-first execution, and reporting across managed endpoints.
 - Updated applicable workstation automation assets, including `All-Certificates-Install.vbs`.
 - Aligned release packaging and CHANGELOG handling with the canonical distribution model.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -243,6 +251,7 @@ All notable repository changes are documented in this file.
 - Integrated `ProSuite-Hub` into CHANGELOG detection, release matrices, managed tag prefixes, ZIP generation, SHA256 manifests, and repository-link metadata.
 - Standardized its package identity across documentation, release automation, and distribution governance.
 - Included `ProSuite-Hub` in `All-Repository-Files`.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -271,6 +280,7 @@ All notable repository changes are documented in this file.
 - refresh 2027 README with unified ProSuite branding and onboarding (`98a8101`)
 - tabulate engineering principles and link distribution package badges (`35c1de2`)
 - simplify distribution catalog and expand contribution governance table (`5508cc9`)
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -313,6 +323,7 @@ All notable repository changes are documented in this file.
 - Clarify Inventory-ADComputers-by-Domain.ps1 description (`11be1e4`)
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
@@ -341,6 +352,7 @@ All notable repository changes are documented in this file.
 - Standardized the module around WSUS inventory, configuration auditing, cleanup, API validation, WID/SQL maintenance, and SUSDB reindexing.
 - Preserved parent-package propagation so WSUS changes also update `SysAdmin-Tools` and `All-Repository-Files`.
 - Aligned module documentation and ATS terminology with Windows Server Update Services, patch management, SUSDB, WID, SQL Server, and Windows Update infrastructure.
+- align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
 
