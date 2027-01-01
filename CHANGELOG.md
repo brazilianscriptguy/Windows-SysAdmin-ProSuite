@@ -120,6 +120,7 @@ All notable repository changes are documented in this file.
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 - Update print statement from 'Hello' to 'Goodbye' (`09964b8`)
 - publish reconciled 2027.02 operational guide (`69c39fd`)
+- Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 
 ### Security
 
@@ -252,6 +253,7 @@ All notable repository changes are documented in this file.
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 - Update print statement from 'Hello' to 'Goodbye' (`09964b8`)
 - publish reconciled 2027.02 operational guide (`69c39fd`)
+- Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 
 ### Security
 
