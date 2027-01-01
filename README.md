@@ -1,14 +1,41 @@
+<div align="center">
+
 # Windows-SysAdmin-ProSuite — v1.8.8
 
-### DOI: [10.5281/zenodo.18487320](https://doi.org/10.5281/zenodo.18487320)
+### Enterprise Windows Administration · Identity & Access Management · Security Automation
+
+**Active Directory · AD CS / PKI · Group Policy · WSUS · ITSM · Blue Team · DFIR**
 
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Windows--SysAdmin--ProSuite-181717?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207.x-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Windows](https://img.shields.io/badge/Windows-Server%20%7C%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&logo=open-source-initiative)](LICENSE.txt) [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions) [![SARIF](https://img.shields.io/badge/SARIF-Code%20Scanning-brightgreen?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/code-scanning) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18487320-blue?style=for-the-badge&logo=zenodo)](https://doi.org/10.5281/zenodo.18487320)
 
+[![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) [![Source ZIP](https://img.shields.io/badge/Source%20ZIP-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/archive/refs/heads/main.zip) [![Changelog](https://img.shields.io/badge/Changelog-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md) [![Report an Issue](https://img.shields.io/badge/Report%20an%20Issue-8957E5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues)
+
+</div>
+
+**Explore the suite:**
+
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
+[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
+[![Who This Is For](https://img.shields.io/badge/Who%20This%20Is%20For-3978AD?style=flat-square)](#audience)
+[![Modules](https://img.shields.io/badge/Modules-3978AD?style=flat-square)](#modules)
+[![Distribution](https://img.shields.io/badge/Distribution-3978AD?style=flat-square)](#distribution)
+[![Engineering](https://img.shields.io/badge/Engineering-3978AD?style=flat-square)](#engineering)
+[![Quality](https://img.shields.io/badge/Quality-3978AD?style=flat-square)](#quality)
+[![Languages](https://img.shields.io/badge/Languages-3978AD?style=flat-square)](#languages)
+[![Research](https://img.shields.io/badge/Research-3978AD?style=flat-square)](#research)
+[![Author](https://img.shields.io/badge/Author-3978AD?style=flat-square)](#author)
+[![Contribute](https://img.shields.io/badge/Contribute-3978AD?style=flat-square)](#contribute)
+[![Support](https://img.shields.io/badge/Support-3978AD?style=flat-square)](#support)
+
 ---
+
+<a name="overview"></a>
 
 ## 🧭 Overview
 
-**Windows-SysAdmin-ProSuite** is an enterprise-grade, research-aligned automation platform for **Windows Server, Windows 10/11, Active Directory, Identity and Access Management, enterprise PKI, WSUS, Group Policy, ITSM, Blue Team, and DFIR operations** — authored and maintained by **Luiz Hamilton Silva ([@brazilianscriptguy](https://github.com/brazilianscriptguy))**.
+**Windows-SysAdmin-ProSuite** is an enterprise-grade, research-aligned automation platform for **Windows Server, Windows 10/11, Active Directory, Identity and Access Management, enterprise PKI, WSUS, Group Policy, ITSM, Blue Team, and DFIR operations** — authored and maintained by **Luiz Hamilton Silva**.
+
+[![Maintainer](https://img.shields.io/badge/Maintainer-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy)
 
 Built around production-oriented **PowerShell and VBScript automation**, reusable administrative frameworks, structured logging, deterministic packaging, and GitHub Actions-based release engineering, the suite addresses seven core operational pillars:
 
@@ -26,6 +53,59 @@ Built around production-oriented **PowerShell and VBScript automation**, reusabl
 
 ---
 
+<a name="getting-started"></a>
+
+## 🚀 Getting Started
+
+### 1. Choose a distribution
+
+[![Browse Releases](https://img.shields.io/badge/Browse%20Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) [![View Source](https://img.shields.io/badge/View%20Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main) [![Hub Launcher](https://img.shields.io/badge/Hub%20Launcher-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/App.ps1)
+
+- **Full suite:** use the `All-Repository-Files` distribution for an integrated repository snapshot.
+- **Individual tools:** select the appropriate component release or open the corresponding folder in the module catalog.
+- **Documentation only:** use `READMEs-Files-Package` for the collected module documentation.
+
+Release tags are component-specific. Select the required package on the Releases page rather than assuming the most recent tag contains the full suite.
+
+### 2. Verify prerequisites and artifact integrity
+
+| Requirement | Guidance |
+| --- | --- |
+| Windows platform | Use a supported Windows Server or Windows 10/11 environment appropriate to the selected tool. Verify vendor lifecycle and patch status. |
+| PowerShell | Windows PowerShell 5.1 is the compatibility baseline; use PowerShell 7.x only where supported by the component. |
+| Dependencies | Review each module's documentation. AD, DNS, DHCP, GPO, AD CS and WSUS workflows may require role-specific tools, RSAT, APIs or database access. |
+| Permissions | Use the least privilege required for the particular operation; elevate only when necessary. |
+| Operational readiness | Review execution scope and prerequisites, validate backups or rollback plans where appropriate, and test in a non-production environment. |
+
+Download the matching SHA256 manifest for a release ZIP and compare the published digest with the calculated digest before extracting or executing its contents.
+
+```powershell
+Get-FileHash -LiteralPath '.\All-Repository-Files.zip' -Algorithm SHA256
+```
+
+The filename above is an example; substitute the actual downloaded package name. A matching hash verifies artifact integrity against the published manifest, not publisher identity on its own.
+
+### 3. Explore the source and launch the Hub if needed
+
+To obtain the repository source using Git:
+
+```powershell
+git clone https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite.git
+Set-Location Windows-SysAdmin-ProSuite
+$PSVersionTable.PSVersion
+```
+
+Review the relevant module documentation, script, configuration and execution requirements before use. The Windows Forms launcher is available in `ProSuite-Hub/App.ps1`; it expects its adjacent Core scripts, manifest and settings. Keep the repository directory structure intact.
+
+[![Hub App](https://img.shields.io/badge/Hub%20App-3978AD?style=flat-square&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/App.ps1) [![Hub Manifest](https://img.shields.io/badge/Hub%20Manifest-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Manifest.json) [![Hub Settings](https://img.shields.io/badge/Hub%20Settings-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Settings.json)
+
+> [!IMPORTANT]
+> This suite includes privileged infrastructure automation. Do not bypass execution policy, disable security controls, or run every script with elevated privileges. Use assessment, dry-run or confirmation support where the selected tool provides it, and validate outcomes after any state-changing operation.
+
+---
+
+<a name="audience"></a>
+
 ## 🎯 Who This Is For
 
 This repository is not intended as a collection of isolated demonstrations or disposable scripts. It is a cohesive automation and administration suite designed for production-oriented use across:
@@ -42,26 +122,30 @@ This repository is not intended as a collection of isolated demonstrations or di
 
 ---
 
+<a name="modules"></a>
+
 ## 📦 Suite Modules
 
-Ten specialized functional modules — independently usable and collectively integrated through a common engineering, documentation, and release model.
+Ten specialized functional modules — independently usable and collectively integrated through a common engineering, documentation, and release model. Select any module badge to open its exact repository folder.
 
 > The repository release architecture manages **12 distribution packages**: the 10 functional modules below plus the aggregate `All-Repository-Files` and `READMEs-Files-Package` distributions.
 
 | Module | Purpose | Key Capabilities |
 |--------|---------|------------------|
-| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-PKI-005A9C?style=flat-square&logo=letsencrypt&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ADCS-Management-Tools) | Enterprise **Active Directory Certificate Services and PKI administration**. | AD CS · CA maintenance · certificate lifecycle · repository management · certificate hygiene |
-| [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-LDAP%2FSSO-8A2BE2?style=flat-square&logo=auth0&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations) | Cross-platform **Active Directory LDAP / SSO integration patterns** for applications and services. | PHP · .NET · Flask · Node.js · Spring Boot · secure bind · environment-based configuration |
-| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-DFIR-E05C00?style=flat-square&logo=protonmail&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) | Defensive security and **digital forensics / incident response** tooling. | DFIR collection · EVTX analysis · event correlation · credential auditing · threat hunting |
-| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-Framework-C0392B?style=flat-square&logo=visualstudiocode&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/Core-ScriptLibrary) | Shared **modular PowerShell framework and release foundation**. | Reusable helpers · structured logging · common execution patterns · NuGet · SHA256 automation |
-| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-Policies-F39C12?style=flat-square&logo=matrix&logoColor=black)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/GroupPolicyObjects-Templates) | Reusable **Group Policy Object templates** for Active Directory governance. | Security baselines · configuration policies · forest/domain templates · GPO export/import · lifecycle management |
-| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-Server-8E44AD?style=flat-square&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) | **Windows Server provisioning, standardization, hardening, and ITSM lifecycle automation**. | Server baselines · provisioning · role configuration · validation · maintenance · compliance |
-| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-Workstations-27AE60?style=flat-square&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS) | **Windows 10/11 workstation lifecycle automation** aligned with ITSM practices. | Pre/post-join automation · workstation baselines · profile and printer standardization · compliance hardening |
-| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-Launcher-1ABC9C?style=flat-square&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub) | Unified **GUI launcher and module orchestration layer** for the suite. | Centralized tool discovery · menu-driven operation · module orchestration · single administrative entry point |
-| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-Automation-0078D6?style=flat-square&logo=microsoft&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools) | Comprehensive PowerShell toolset for **Windows systems and infrastructure administration**. | AD & OU lifecycle · DNS · DHCP · network services · system configuration · deployment · administrative automation |
-| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-Update%20Services-0078D4?style=flat-square&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/WSUS-Management-Tools) | Dedicated **Windows Server Update Services and SUSDB administration** toolkit. | WSUS inventory · configuration auditing · cleanup · Admin API validation · WID/SQL · SUSDB reindexing |
+| [![ADCS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ADCS-Management-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ADCS-Management-Tools) | Enterprise **Active Directory Certificate Services and PKI administration**. | AD CS · CA maintenance · certificate lifecycle · repository management · certificate hygiene |
+| [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations) | Cross-platform **Active Directory LDAP / SSO integration patterns** for applications and services. | PHP · .NET · Flask · Node.js · Spring Boot · secure bind · environment-based configuration |
+| [![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) | Defensive security and **digital forensics / incident response** tooling. | DFIR collection · EVTX analysis · event correlation · credential auditing · threat hunting |
+| [![Core-ScriptLibrary](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/Core-ScriptLibrary.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/Core-ScriptLibrary) | Shared **modular PowerShell framework and release foundation**. | Reusable helpers · structured logging · common execution patterns · NuGet · SHA256 automation |
+| [![GroupPolicyObjects-Templates](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/GroupPolicyObjects-Templates.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/GroupPolicyObjects-Templates) | Reusable **Group Policy Object templates** for Active Directory governance. | Security baselines · configuration policies · forest/domain templates · GPO export/import · lifecycle management |
+| [![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) | **Windows Server provisioning, standardization, hardening, and ITSM lifecycle automation**. | Server baselines · provisioning · role configuration · validation · maintenance · compliance |
+| [![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS) | **Windows 10/11 workstation lifecycle automation** aligned with ITSM practices. | Pre/post-join automation · workstation baselines · profile and printer standardization · compliance hardening |
+| [![ProSuite-Hub](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ProSuite-Hub.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub) | Unified **GUI launcher and module orchestration layer** for the suite. | Centralized tool discovery · menu-driven operation · module orchestration · single administrative entry point |
+| [![SysAdmin-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/SysAdmin-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools) | Comprehensive PowerShell toolset for **Windows systems and infrastructure administration**. | AD & OU lifecycle · DNS · DHCP · network services · system configuration · deployment · administrative automation |
+| [![WSUS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/WSUS-Management-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/WSUS-Management-Tools) | Dedicated **Windows Server Update Services and SUSDB administration** toolkit. | WSUS inventory · configuration auditing · cleanup · Admin API validation · WID/SQL · SUSDB reindexing |
 
 ---
+
+<a name="distribution"></a>
 
 ## 📦 Distribution Architecture
 
@@ -82,9 +166,13 @@ The GitHub Actions release pipeline manages **12 canonical distribution packages
 | `SysAdmin-Tools` | Functional module |
 | `WSUS-Management-Tools` | Functional module |
 
+The module badges use the exact repository directory names. The distribution identifiers `AD-SSO-Integrations` and `GPO-Templates` correspond to the directories `ActiveDirectory-SSO-Integrations` and `GroupPolicyObjects-Templates`, respectively; release package names are intentionally unchanged.
+
 Nested components under `SysAdmin-Tools` retain dedicated release identities while participating in parent and repository-wide distributions. Changes to applicable nested components therefore propagate to their standalone package, `SysAdmin-Tools`, and `All-Repository-Files`.
 
 ---
+
+<a name="engineering"></a>
 
 ## 🏗️ Engineering Principles
 
@@ -102,9 +190,11 @@ The suite follows a common engineering and operational-safety contract:
 - ✅ **ITSM-aligned change management** — provisioning, maintenance, remediation, and lifecycle workflows emphasize repeatability and auditability
 - ✅ **Deterministic release engineering** — managed packages use canonical names, automated ZIP creation, SHA256 integrity manifests, and component-specific release metadata
 
-> Repository quality and security controls are continuously evaluated through **PSScriptAnalyzer, SARIF reporting, CodeQL, Gitleaks, formatting controls, and GitHub Actions CI**, with findings feeding controlled remediation and engineering cycles.
+> Repository quality and security controls are continuously evaluated through **PSScriptAnalyzer, SARIF reporting, Gitleaks, formatting controls, GitHub Actions CI, and CodeQL where configured**, with findings feeding controlled remediation and engineering cycles.
 
 ---
+
+<a name="quality"></a>
 
 ## 🔍 Quality Assurance & Static Analysis
 
@@ -116,12 +206,14 @@ The suite follows a common engineering and operational-safety contract:
 | [![EditorConfig](https://img.shields.io/badge/EditorConfig-ON-blue?style=flat-square&logo=editorconfig)](https://editorconfig.org) | Cross-editor formatting and whitespace standardization |
 | [![NuGet](https://img.shields.io/badge/NuGet-Packaging-blue?style=flat-square&logo=nuget)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions) | Package creation and publication support |
 | [![SHA256](https://img.shields.io/badge/SHA256-Integrity-2E8B57?style=flat-square&logo=securityscorecard&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) | Release artifact integrity verification |
-| [![CodeQL](https://img.shields.io/badge/CodeQL-Static%20Analysis-purple?style=flat-square&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/code-scanning) | Static security analysis and code-scanning integration |
+| [![CodeQL](https://img.shields.io/badge/CodeQL-Static%20Analysis-purple?style=flat-square&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/code-scanning) | Static security analysis and code-scanning integration where configured |
 | [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions) | Automated validation, CHANGELOG maintenance, packaging, and release orchestration |
 
 > CI findings provide operational visibility and support controlled remediation while release automation maintains deterministic package naming, integrity validation, and traceability.
 
 ---
+
+<a name="languages"></a>
 
 ## 🌐 Language Composition
 
@@ -143,6 +235,8 @@ The repository is predominantly PowerShell, with supporting technologies used wh
 
 ---
 
+<a name="research"></a>
+
 ## 📚 Research Foundation & Citation
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18487320-blue?style=for-the-badge&logo=zenodo)](https://doi.org/10.5281/zenodo.18487320) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-Available-informational?style=for-the-badge)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--3705--7468-A6CE39?style=for-the-badge&logo=orcid)](https://orcid.org/0000-0003-3705-7468)
@@ -160,7 +254,7 @@ The project is structured to support **academic, technical, institutional, profe
 **Repository DOI:** `10.5281/zenodo.18487320`  
 **Version:** `1.8.8`  
 **License:** MIT  
-**Citation metadata:** [`CITATION.cff`](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+**Citation metadata:** [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 ### 🔬 Peer-Reviewed Research
 
@@ -218,6 +312,8 @@ DOI: **10.54236/edcimo.001**
 
 ---
 
+<a name="author"></a>
+
 ## 👤 Author & Stewardship
 
 **Luiz Hamilton Silva** — `@brazilianscriptguy`
@@ -242,17 +338,23 @@ Its engineering model emphasizes:
 
 ---
 
+<a name="contribute"></a>
+
 ## 🤝 Contributing & Reuse
 
-Contributions are welcome. Review [`CONTRIBUTING.md`](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) before submitting a pull request.
+Contributions are welcome. Review the contribution guidelines and code of conduct before submitting a pull request.
+
+[![Contributing](https://img.shields.io/badge/Contributing-2088FF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CODE_OF_CONDUCT.md) [![Open an Issue](https://img.shields.io/badge/Open%20an%20Issue-8957E5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
 
 - **Pull requests** — bug fixes, documentation improvements, security improvements, automation enhancements, and new tools aligned with repository engineering principles
 - **Attribution** — reuse and derivative works must comply with the repository's MIT License terms
 - **Academic / institutional reuse** — cite the repository DOI or use the metadata provided in `CITATION.cff`
-- **Security disclosures** — follow the [`SECURITY.md`](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) responsible-disclosure process
+- **Security disclosures** — follow the responsible-disclosure process in the Security Policy above; do not open a public issue for a suspected vulnerability
 - **Release governance** — component naming and CHANGELOG structures should remain compatible with the automated 12-package release architecture
 
 ---
+
+<a name="support"></a>
 
 ## 📬 Contact & Support
 
@@ -262,7 +364,9 @@ Contributions are welcome. Review [`CONTRIBUTING.md`](https://github.com/brazili
 
 > *"Engineering secure, auditable, and scalable Windows automation for enterprise and public-sector environments — grounded in operational practice and research."*
 
-© 2026 Luiz Hamilton Silva · MIT License · [CHANGELOG](CHANGELOG.md) · [CITATION](CITATION.cff)
+© 2027 Luiz Hamilton Silva · MIT License
+
+[![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=opensourceinitiative&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CHANGELOG](https://img.shields.io/badge/CHANGELOG-3978AD?style=flat-square&logo=github&logoColor=white)](CHANGELOG.md) [![CITATION](https://img.shields.io/badge/CITATION-3978AD?style=flat-square&logo=github&logoColor=white)](CITATION.cff)
 
 ---
 
