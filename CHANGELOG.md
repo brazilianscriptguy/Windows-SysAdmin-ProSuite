@@ -81,6 +81,7 @@ All notable repository changes are documented in this file.
   - `WSUS-Management-Tools`
 - Add Inventory-ADComputers-by-Domain PowerShell script (`f170a50`)
 - Delete SysAdmin-Tools/ActiveDirectory-Management/Inventory-ADDomainComputers.ps1 (`25e25ce`)
+- Add files via upload (`c2aa286`)
 
 ### Changed
 
@@ -234,6 +235,7 @@ All notable repository changes are documented in this file.
 - Added automation supporting provisioning, configuration, maintenance, baseline enforcement, and compliance.
 - Added UX and desktop-layout standardization components where applicable.
 - Added suite-level README documentation covering deployment and operational usage.
+- Add files via upload (`c2aa286`)
 
 ### Changed
 
