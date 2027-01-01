@@ -51,6 +51,7 @@ All notable repository changes are documented in this file.
 - Aligned CHANGELOG headings, workflow detection, release tags, artifacts, and repository links with the canonical component name.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
+- Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
 
 ### Security
 
@@ -112,6 +113,7 @@ All notable repository changes are documented in this file.
 - promote Integrated-Forensic-Toolset to standalone module (#93) (`4bb6b9b`)
 - Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
 - Update copyright year in LICENSE file (`fd30c75`)
+- Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
 
 ### Security
 
@@ -291,6 +293,7 @@ All notable repository changes are documented in this file.
 - simplify distribution catalog and expand contribution governance table (`5508cc9`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
+- Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
 
 ### Security
 
@@ -335,6 +338,7 @@ All notable repository changes are documented in this file.
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
+- Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
 
 ### Security
 
