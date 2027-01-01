@@ -122,6 +122,7 @@ All notable repository changes are documented in this file.
 - publish reconciled 2027.02 operational guide (`69c39fd`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`f9ef7c4`)
+- Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`0877c93`)
 
 ### Security
 
@@ -256,6 +257,7 @@ All notable repository changes are documented in this file.
 - publish reconciled 2027.02 operational guide (`69c39fd`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`f9ef7c4`)
+- Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`0877c93`)
 
 ### Security
 
