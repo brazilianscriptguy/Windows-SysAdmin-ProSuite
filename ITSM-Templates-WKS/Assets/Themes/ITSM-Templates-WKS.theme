@@ -1,0 +1,19 @@
+[Theme]
+DisplayName=BrazilianScriptGuy ITSM-Templates-WKS
+
+[Control Panel\Desktop]
+Wallpaper=%ProgramFiles%\BrazilianScriptGuy\ITSM-Templates-WKS\Themes\wallpaperDefault.jpg
+WallpaperStyle=10
+TileWallpaper=0
+
+[VisualStyles]
+Path=%SystemRoot%\Resources\Themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0XFF005A9E
+SystemMode=Dark
+AppMode=Light
+
+[MasterThemeSelector]
+MTSM=RJSPBS

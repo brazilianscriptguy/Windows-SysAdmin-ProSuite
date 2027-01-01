@@ -1,0 +1,2 @@
+# Registry exports use ASCII CRLF; preserve exact manifest bytes.
+*.reg -text

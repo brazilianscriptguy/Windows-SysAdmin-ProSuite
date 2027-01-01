@@ -1,0 +1,29 @@
+# Migration Guide — Public US-English Edition
+
+## Design source and boundary
+
+The new architecture follows the November 2026 GSTi workstation package: one WinForms entry point, staged pre-domain and post-domain gates, componentized scripts, separate assets, a preparation guide, and a package manifest. The implementation is a public-edition port, not a byte-for-byte translation.
+
+| Older architecture | Public modernized equivalent |
+| --- | --- |
+| Two HTA entry points | One PowerShell console and five phase controllers |
+| VBScript registry, copy and network actions | PowerShell components, explicit baseline imports, and audit-only network checks |
+| Static CA, DNS, hosts and WSUS assumptions | External profile, optional local CA pin, optional managed hosts and HTTPS WSUS |
+| Copy legacy Start/desktop/theme artifacts | Generic assets, add-only Default User shortcut payload and supported layout staging |
+| Hardcoded application ACL | Optional application path and approved group SID with Modify |
+| Blanket security overrides | UAC/firewall enabled, NLA and scoped RDP opt-in, no disabling Defender, no broad policy deletion |
+
+Source-specific certificate, internal networking, official documents, organization images, proprietary shortcuts, and original theme pack are excluded. Neutral public images are generated locally from inspectable code when branding is explicitly enabled; no new image binary is distributed. The old distributable theme pack and custom visual-style binary are not used; the native Windows visual-style engine remains. The release does not force a lock-screen policy or apply Start/Taskbar pins to all profiles; use supported edition-specific GPO/MDM and verify results.
+
+Existing support utilities are retained separately except the two deprecated bypass/security-reducing scripts, which remain accessible via Git history. Original 2025 guide files are superseded by the English L1 HTML guide and repository documentation.
+
+## Safe staging and recovery
+
+1. Use a trusted local copy of the module. Review signatures and provenance; do not change global execution policy or blindly remove Mark-of-the-Web.
+2. Verify all managed hashes, then create an external profile from the example. Keep profile and optional private materials outside source control.
+3. Take a VM snapshot or approved endpoint backup and capture effective policies before applying. Maintain local-console access; the pipeline does not provide transactional rollback across all OS settings.
+4. Apply on a standalone pilot. Validate and restart only after saving work.
+5. Join separately using delegated access; check the expected forest, secure channel and GPO.
+6. If a step fails, review its transcript. Restore from the approved backup or snapshot rather than rerunning blindly. The hosts and application ACL components also produce local backups.
+
+Never execute the optional legacy utilities as a phase step. Verify endpoint security tooling, application access and data retention independently.

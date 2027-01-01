@@ -1,0 +1,20 @@
+{
+  "applyOnce": true,
+  "pinnedList": [
+    {
+      "desktopAppID": "MSEdge"
+    },
+    {
+      "desktopAppID": "Microsoft.Windows.Explorer"
+    },
+    {
+      "packagedAppID": "Microsoft.WindowsTerminal_8wekyb3d8bbwe!App"
+    },
+    {
+      "packagedAppID": "Microsoft.WindowsNotepad_8wekyb3d8bbwe!App"
+    },
+    {
+      "packagedAppID": "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"
+    }
+  ]
+}
