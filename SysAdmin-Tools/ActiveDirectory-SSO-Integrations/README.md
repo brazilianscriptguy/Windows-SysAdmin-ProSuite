@@ -2,7 +2,7 @@
 
 # ActiveDirectory-SSO-Integrations
 
-### LDAP Authentication · Cross-Platform SSO · Identity Federation
+### Global Catalog Authentication · Active Directory · PKI-Validated TLS
 
 [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
 
@@ -12,173 +12,135 @@
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Key Features](https://img.shields.io/badge/Key%20Features-3978AD?style=flat-square)](#key-features)
-[![Prerequisites](https://img.shields.io/badge/Prerequisites-3978AD?style=flat-square)](#prerequisites)
+[![Global Catalog](https://img.shields.io/badge/Global%20Catalog-3978AD?style=flat-square)](#global-catalog)
 [![Module Catalog](https://img.shields.io/badge/Module%20Catalog-3978AD?style=flat-square)](#module-catalog)
-[![Usage Instructions](https://img.shields.io/badge/Usage%20Instructions-3978AD?style=flat-square)](#usage-instructions)
-[![Best Practices — InetOrgPerson SSO Account](https://img.shields.io/badge/Best%20Practices%20%E2%80%94%20InetOrgPerson%20SSO%20Account-3978AD?style=flat-square)](#best-practices-inetorgperson-sso-account)
-[![Complementary Files](https://img.shields.io/badge/Complementary%20Files-3978AD?style=flat-square)](#complementary-files)
-[![Optimization Tips](https://img.shields.io/badge/Optimization%20Tips-3978AD?style=flat-square)](#optimization-tips)
+[![Configuration](https://img.shields.io/badge/Configuration-3978AD?style=flat-square)](#configuration)
+[![Authentication](https://img.shields.io/badge/Authentication-3978AD?style=flat-square)](#authentication)
+[![Engineering Controls](https://img.shields.io/badge/Engineering%20Controls-3978AD?style=flat-square)](#engineering-controls)
+[![Validation Checklist](https://img.shields.io/badge/Validation%20Checklist-3978AD?style=flat-square)](#validation-checklist)
 [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
+Five Active Directory reference integrations for forest-aware GC lookup and LDAP password verification. PHP additionally supports browser sessions and an explicitly trusted server-side IWA identity path.
+
 > [!IMPORTANT]
-> These are reference implementations, not a blanket production certification. Validate encrypted LDAP transport, trust, authentication and authorization, credential injection, input escaping, session handling and dependency support per stack before use.
+> These are not certified production deployments or a federation platform. Test each runtime against your forest and PKI before use.
 
-<a name="overview"></a>
+<a name="global-catalog"></a>
 
-## 🧭 Overview
+## 🌐 Global Catalog & Enterprise PKI
 
-The **ActiveDirectory-SSO-Integrations** suite provides **cross-platform reference implementations** for enabling **Single Sign-On (SSO)** against **Microsoft Active Directory** using the **LDAP protocol**.
+| Mode | TCP | TLS |
+| --- | --- | --- |
+| **GC (default)** | **3268** | `ldap://` with mandatory StartTLS before either password bind. |
+| **Secure GC** | **3269** | `ldaps://` with TLS established before either password bind. |
 
-Each module follows a **standardized configuration model** to ensure:
+Both modes require server name and trusted CA chain validation. There is no cleartext bind, certificate bypass, referral chasing, or automatic downgrade. Use a GC server certificate with Server Authentication EKU, matching DNS SAN, private key on the DC, and a valid trusted chain. Configure TLS 1.2+ in the runtime/OS policy. Do not export the DC private key to an application.
 
-- Predictable authentication flows  
-- Secure credential handling  
-- Consistent behavior across technology stacks  
-- Easy portability between environments  
+Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC is a read-only partial view across the forest, including multiple domain trees.
 
-The documented service-account pattern uses `InetOrgPerson` where appropriate; actual supported user-object and authentication behavior depends on each implementation.
-
----
-
-<a name="key-features"></a>
-
-## 🌟 Key Features
-
-| Capability | Purpose |
-| --- | --- |
-| **Cross-Technology Compatibility** | .NET, Flask, Node.js, PHP, and Spring Boot |
-| **Secure Bind Credentials** | Environment variables or secret stores (no hard-coded passwords) |
-| **Modular Architecture** | Isolated configs and logic per stack |
-| **Standard LDAP Flow** | Unified filters and attribute usage via `InetOrgPerson` |
-
----
-
-<a name="prerequisites"></a>
-
-## 🛠️ Prerequisites
-
-- **🔐 LDAP Bind Account (`InetOrgPerson`)**  
-  Delegated service account with **read-only permissions** (never use domain admins)
-
-- **💻 Language Runtimes**
-  - **.NET SDK** — `DotNet-API`  
-  - **Python 3.x + ldap3** — `Flask-API`  
-  - **Node.js + passport-ldapauth** — `NodeJS-API`  
-  - **PHP 8.1+** with LDAP extension — `PHP-API`  
-  - **JDK 17+** — Spring Boot + Spring Security LDAP  
-
-- **🔑 Secure Credentials**  
-  Environment variable `LDAP_PASSWORD` must be securely defined
-
-- **📂 Configuration Files**
-  - `appsettings.json` — .NET  
-  - `config.py` — Flask  
-  - `config/ldap.config.json` — Node.js  
-  - `.env` — PHP  
-  - `application.yml` — Spring Boot  
+[![Microsoft GC Ports](https://img.shields.io/badge/Microsoft-GC%20Ports-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/1010e59a-cf64-410c-a05c-a3a6c715261a) [![Microsoft StartTLS](https://img.shields.io/badge/Microsoft-StartTLS-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/8e73932f-70cf-46d6-88b1-8d9f86235e81) [![Microsoft AD CS](https://img.shields.io/badge/Microsoft-LDAPS%20Certificates-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/configure-ldap-signing-certificates)
 
 ---
 
 <a name="module-catalog"></a>
 
-## 📁 Module Catalog
+## 📦 Module Catalog
 
-| Folder | Description | Documentation |
-|------|-------------| --- |
-| `DotNet-API` | ASP.NET Core API with custom LDAP middleware and JSON-based configuration | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API/README.md) |
-| `Flask-API` | Python Flask REST API using `ldap3` and centralized environment variables | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/Flask-API/README.md) |
-| `NodeJS-API` | Express.js integration using `passport-ldapauth` | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/NodeJS-API/README.md) |
-| `PHP-API` | Native PHP LDAP authentication with fallback logic | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API/README.md) |
-| `SpringBoot-API` | Spring Security LDAP integration with YAML profiles | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/SpringBoot-API/README.md) |
-
----
-
-<a name="usage-instructions"></a>
-
-## 🚀 Usage Instructions
-
-> The commands are reference workflows, not production-ready deployment instructions. Consult each stack's implementation-status notice and resolve its prerequisites first.
-
-1. **Set Environment Variables**  
-   Define `LDAP_PASSWORD` securely in the OS or deployment platform
-
-2. **Adjust Configuration Files**  
-   Update LDAP host, port, base DN, bind DN, and filters
-
-3. **Run the Application** (per module)
-
-### ▶️ Execution Commands
-
-**DotNet-API** — reference scaffold; restore the missing project file and validate secure configuration before attempting a build.
-
-**Flask-API**
-```bash
-pip install -r requirements.txt
-python app.py
-```
-
-**NodeJS-API** — resolve the credential-injection gap described in its README before authenticated use.
-```bash
-npm install
-npm start
-```
-
-**PHP-API**
-```bash
-composer install
-php -S localhost:8000 -t public
-```
-
-**SpringBoot-API** — prospective command after Maven metadata is repaired and validated.
-```bash
-mvn spring-boot:run
-```
+| Module | Runtime & integration | Documentation |
+| --- | --- | --- |
+| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 10.0.16. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) |
+| [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](Flask-API/README.md) |
+| [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](NodeJS-API/README.md) |
+| [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](PHP-API/README.md) |
+| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.1.4, UnboundID LDAP SDK 7.0.7. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) |
 
 ---
 
-<a name="best-practices-inetorgperson-sso-account"></a>
+<a name="configuration"></a>
 
-## 🔐 Best Practices — InetOrgPerson SSO Account
+## ⚙️ Common Environment Contract
 
-Use a **dedicated service account** based on `InetOrgPerson` with **least-privilege delegation**.
+| Variable | Default / required | Purpose |
+| --- | --- | --- |
+| `LDAP_HOST` | `gc01.ad.brazilianscriptguy.com` | Replace the illustrative FQDN with your actual GC hostname matching the certificate. |
+| `LDAP_PORT` | `3268` | 3268 StartTLS or 3269 LDAPS; other ports rejected. |
+| `LDAP_BASE_DN` | Empty | Forest-wide GC subtree search; optionally restrict to a naming context. |
+| `LDAP_BIND_DN` | Required | Dedicated read-only service account DN or UPN. |
+| `LDAP_PASSWORD` | Required | Inject via approved secret store or deployment environment. |
+| `LDAP_TIMEOUT` | `5` | LDAP connect/operation timeout seconds (1–30). |
+| `LDAP_CA_FILE` | Optional | PEM CA bundle for Flask, Node and PHP; .NET uses Windows trust and Spring Boot JVM trust. |
 
-### 🛡️ Recommended Controls
+Use a dedicated least-privilege read-only AD service user (or appropriately configured InetOrgPerson), deny interactive sign-in, rotate credentials, and restrict network access. No domain administrator privileges are required.
 
-- Read-only access to required attributes only  
-- Restricted search scopes (Base / OneLevel / Subtree)  
-- Disable interactive logon  
-- Enable password expiration and rotation  
-- Prevent delegation and lateral movement  
-
-### 📌 Example Service Account
-
-- **Account**: `HEADQ\ad-sso-authentication`  
-- **DN**: `CN=ad-sso-authentication,OU=ServiceAccounts,DC=headq,DC=scriptguy`  
-- **Type**: `InetOrgPerson` (service account)
+[![Environment Template](https://img.shields.io/badge/Environment%20Template-3978AD?style=flat-square&logo=github&logoColor=white)](LDAP.env.example)
 
 ---
 
-<a name="complementary-files"></a>
+<a name="authentication"></a>
 
-## 📄 Complementary Files
+## 🔐 Authentication Flow
 
-- `PHP-API/.env.example` — Sample environment configuration for PHP; Flask reads LDAP_PASSWORD via its Python configuration  
-- `ldap.config.json` — Node.js LDAP configuration  
-- `application.yml` — Spring Boot LDAP profile  
+| Phase | Behavior |
+| --- | --- |
+| Input | Reject empty passwords, malformed names and NetBIOS-qualified names. Prefer full UPN; exact sAMAccountName accepted only if unique. |
+| Lookup | Establish TLS, bind read-only service identity, perform escaped, bounded person/user search. |
+| Verification | Close lookup connection; bind the exact matched DN with user password over a new validated TLS connection. |
+| Profile | Return minimal username, UPN, display name, email; no raw LDAP errors, DN, or credentials. |
+
+The GC contains a partial attribute set, so some attributes may be missing. GC group membership is not comprehensive authorization evidence. Query the owning domain with a separately validated design for full attribute/authorization requirements.
+
+| Method & route | Authentication | Result |
+| --- | --- | --- |
+| `POST /api/auth/login` | JSON username/password | 200 verified profile, 400 invalid input, 401 invalid or ambiguous identity, 503 directory unavailable. |
+| `GET /api/user/{username}` or `/api/users/{username}` | HTTP Basic over HTTPS, validated on each request | Self-profile for the login identity or returned UPN only; 401, 403, or 503 on failure. |
+
+The response is not a session token. Do not pass credentials in URLs or command-line arguments.
+
+PHP uses a browser session instead; consult its README.
 
 ---
 
-<a name="optimization-tips"></a>
+<a name="engineering-controls"></a>
 
-## 💡 Optimization Tips
+## 🛡️ Engineering Controls
 
-- Apply **least-privilege** consistently  
-- Use **Docker / CI pipelines** with injected secrets  
-- Centralize credentials using **Azure Key Vault**, **HashiCorp Vault**, or equivalent
+| Control | Operational requirement |
+| --- | --- |
+| HTTP | Loopback development listener only; deploy behind HTTPS with trusted reverse proxy, request size/time limits, rate limiting, and bounded concurrency. |
+| Identity | LDAP credential validation is not Kerberos SSO, SAML, OIDC, or token issuance. Use a separately reviewed IdP for federation. |
+| Credentials | Least-privilege read-only service account; deny interactive logon, rotate secrets, no passwords or LDAP responses in logs. |
+| PKI | Verify root/intermediate CA fingerprints and trust, DNS SAN, expiration, revocation policy and TLS 1.2+ support. Never disable validation. |
+| Reliability | Do not retry failed binds blindly or expose raw directory errors; test disabled/locked accounts and lockout policy. |
+| Readiness | Build/test dependencies and validate both ports with a non-production multi-domain GC before production approval. |
+
+---
+
+<a name="validation-checklist"></a>
+
+## 🧪 Validation Checklist
+
+Validate from the application host first, using the actual GC DNS FQDN and verified CA bundle.
+
+```bash
+openssl s_client -starttls ldap -connect gc01.ad.brazilianscriptguy.com:3268 -servername gc01.ad.brazilianscriptguy.com -verify_hostname gc01.ad.brazilianscriptguy.com -verify_return_error -CAfile /path/to/enterprise-ca-chain.pem
+openssl s_client -connect gc01.ad.brazilianscriptguy.com:3269 -servername gc01.ad.brazilianscriptguy.com -verify_hostname gc01.ad.brazilianscriptguy.com -verify_return_error -CAfile /path/to/enterprise-ca-chain.pem
+```
+
+| Scenario | Expected |
+| --- | --- |
+| Valid root and child-domain UPN | Correct identity authenticated on both modes. |
+| Duplicate sAMAccountName | Rejected; no guessed DN or user bind. |
+| Wrong/empty password or disabled/locked account | No authenticated identity or session. |
+| LDAP metacharacters | Literal escaped value, never altered filter structure. |
+| Untrusted/expired certificate or hostname mismatch | TLS fails before password bind; no downgrade. |
+| StartTLS unavailable | Fail closed; explicitly select validated 3269. |
+| Service account failure, timeout, outage | Generic failure, no raw LDAP error. |
+| Unauthenticated or unrelated user lookup | 401 or 403. |
+| Forged REMOTE_USER, invalid CSRF, logout | No header-based authentication, invalid CSRF rejected, session invalidated. |
+
+Mock tests do not prove live TLS interoperability. Document non-production integration results and runtime trust/revocation policy before deploying.
 
 ---
 

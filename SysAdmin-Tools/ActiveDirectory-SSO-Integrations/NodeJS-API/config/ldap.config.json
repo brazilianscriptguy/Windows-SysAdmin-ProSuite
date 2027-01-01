@@ -1,9 +1,6 @@
 {
-  "server": {
-    "url": "ldap://ldap.headq.scriptguy:3268",
-    "bindDn": "ad-sso-authentication@scriptguy",
-    "bindCredentials": "${LDAP_PASSWORD}",
-    "searchBase": "dc=headq,dc=scriptguy",
-    "searchFilter": "(sAMAccountName={{username}})"
-  }
+  "host": "gc01.ad.brazilianscriptguy.com",
+  "port": 3268,
+  "baseDn": "",
+  "timeout": 5
 }

@@ -1,20 +1,12 @@
 <?php
 
 declare(strict_types=1);
-
-require_once __DIR__ . '/../vendor/autoload.php';
-
-session_start([
-    'cookie_secure'   => isset($_SERVER['HTTPS']),
-    'cookie_httponly' => true,
-    'cookie_samesite' => 'Strict',
-]);
+require_once __DIR__ . '/bootstrap.php';
 
 if (empty($_SESSION['user'])) {
     header('Location: login.php');
     exit;
 }
-
 $user = $_SESSION['user'];
 ?>
 <!DOCTYPE html>
@@ -37,7 +29,7 @@ $user = $_SESSION['user'];
         <p><strong>Usuário:</strong> <?= htmlspecialchars($user['username']) ?></p>
         <p><strong>E-mail:</strong> <?= htmlspecialchars($user['email'] ?: 'Não informado') ?></p>
         
-        <p><a href="logout.php">Sair (Logout)</a></p>
+        <form method="post" action="logout.php"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"><button type="submit">Sair (Logout)</button></form>
     </div>
 </body>
 </html>

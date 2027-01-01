@@ -1,8 +1,3 @@
-spring:
-  ldap:
-    urls: ldap://prod-ldap.headq.scriptguy:3268
-    base: dc=headq,dc=scriptguy
-    username: prod-sso-authentication@headq
-    password: ${LDAP_PASSWORD}
+# Loopback behind a configured HTTPS reverse proxy.
 server:
-  port: 8443
+  port: 8080

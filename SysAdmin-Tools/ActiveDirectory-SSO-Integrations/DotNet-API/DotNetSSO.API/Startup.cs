@@ -1,43 +1,27 @@
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 using DotNetSSO.API.Services;
 using DotNetSSO.API.Middleware;
 
-namespace DotNetSSO.API
+namespace DotNetSSO.API;
+
+public sealed class Startup(IConfiguration configuration)
 {
-    public class Startup
+    public IConfiguration Configuration { get; } = configuration;
+    public void ConfigureServices(IServiceCollection services)
     {
-        public Startup(IConfiguration configuration)
+        services.AddControllers();
+        services.AddSingleton<LdapService>();
+        services.Configure<Microsoft.AspNetCore.Server.Kestrel.Core.KestrelServerOptions>(options =>
+            options.Limits.MaxRequestBodySize = 8192);
+    }
+    public void Configure(IApplicationBuilder app)
+    {
+        app.Use(async (context, next) =>
         {
-            Configuration = configuration;
-        }
-
-        public IConfiguration Configuration { get; }
-
-        public void ConfigureServices(IServiceCollection services)
-        {
-            services.AddControllers();
-            services.AddSingleton<LdapService>();
-        }
-
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-        {
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-
-            app.UseRouting();
-
-            app.UseMiddleware<AuthenticationMiddleware>();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapControllers();
-            });
-        }
+            context.Response.Headers.CacheControl = "no-store";
+            await next();
+        });
+        app.UseRouting();
+        app.UseMiddleware<AuthenticationMiddleware>();
+        app.UseEndpoints(endpoints => endpoints.MapControllers());
     }
 }
