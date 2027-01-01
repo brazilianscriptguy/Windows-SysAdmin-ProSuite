@@ -111,6 +111,7 @@ All notable repository changes are documented in this file.
 - align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
 - promote Integrated-Forensic-Toolset to standalone module (#93) (`4bb6b9b`)
 - Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
+- Update copyright year in LICENSE file (`fd30c75`)
 
 ### Security
 
