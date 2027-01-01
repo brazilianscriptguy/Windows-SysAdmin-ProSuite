@@ -1,50 +1,37 @@
 <?php
 
 declare(strict_types=1);
-
-require_once __DIR__ . '/../vendor/autoload.php';
-
+require_once __DIR__ . '/bootstrap.php';
 use App\Auth\LdapService;
-
-session_start([
-    'cookie_secure'   => isset($_SERVER['HTTPS']),
-    'cookie_httponly' => true,
-    'cookie_samesite' => 'Strict',
-]);
 
 if (!empty($_SESSION['user'])) {
     header('Location: dashboard.php');
     exit;
 }
-
-// Generate CSRF token
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
 $error = '';
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+    $username = $_POST['username'] ?? null;
+    $password = $_POST['password'] ?? null;
+    if (!csrfValid($_POST['csrf_token'] ?? null)) {
+        http_response_code(400);
         $error = 'Invalid CSRF token.';
+    } elseif (!is_string($username) || !is_string($password) || !LdapService::validCredentials($username, $password)) {
+        http_response_code(400);
+        $error = 'Invalid or missing credentials.';
     } else {
-        $username = trim($_POST['username'] ?? '');
-        $password = $_POST['password'] ?? '';
-
-        if (empty($username) || empty($password)) {
-            $error = 'Both fields are required.';
-        } else {
-            $ldap = new LdapService();
-            $userData = $ldap->authenticate($username, $password);
-
-            if ($userData) {
-                $_SESSION['user'] = $userData;
-                unset($_SESSION['csrf_token']); // one-time use
+        try {
+            $profile = (new LdapService())->authenticate($username, $password);
+            if ($profile !== null) {
+                establishSession($profile);
                 header('Location: dashboard.php');
                 exit;
-            } else {
-                $error = 'Invalid username or password.';
             }
+            http_response_code(401);
+            $error = 'Authentication failed.';
+        } catch (\Throwable) {
+            http_response_code(503);
+            $error = 'Directory unavailable.';
         }
     }
 }
@@ -76,13 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
         
         <label>
-            Usuário (ou e-mail):
-            <input type="text" name="username" required autofocus>
+            Usuário (UPN ou sAMAccountName):
+            <input type="text" name="username" required autofocus autocomplete="username" maxlength="254">
         </label>
 
         <label>
             Senha:
-            <input type="password" name="password" required>
+            <input type="password" name="password" required autocomplete="current-password" maxlength="1024">
         </label>
 
         <button type="submit">Entrar</button>

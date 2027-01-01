@@ -1,76 +1,74 @@
 {
-    "name": "brazilianscriptguy/php-api-sso",
-    "description": "Lightweight and secure PHP API for Active Directory forest-wide SSO using LdapRecord (Global Catalog support) with modern security practices",
-    "type": "project",
-    "license": "MIT",
-    "authors": [
-        {
-            "name": "Luiz Hamilton Silva",
-            "email": "brazilianscriptguy@gmail.com",
-            "homepage": "https://github.com/brazilianscriptguy",
-            "role": "Developer & Maintainer"
-        }
-    ],
-    "keywords": [
-        "active-directory",
-        "ldap",
-        "sso",
-        "single-sign-on",
-        "global-catalog",
-        "ldaprecord",
-        "php",
-        "authentication",
-        "ad-forest",
-        "windows-server"
-    ],
-    "homepage": "https://github.com/brazilianscriptguy/php-api-sso",
-    "support": {
-        "issues": "https://github.com/brazilianscriptguy/php-api-sso/issues"
-    },
-    "require": {
-        "php": ">=8.1",
-        "directorytree/ldaprecord": "^3.0",
-        "vlucas/phpdotenv": "^5.6"
-    },
-    "require-dev": {
-        "phpunit/phpunit": "^10.5 || ^11.0",
-        "phpstan/phpstan": "^1.11",
-        "squizlabs/php_codesniffer": "^3.10",
-        "friendsofphp/php-cs-fixer": "^3.64",
-        "roave/security-advisories": "dev-latest"
-    },
-    "autoload": {
-        "psr-4": {
-            "App\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Tests\\": "tests/"
-        }
-    },
-    "scripts": {
-        "start": "php -S localhost:8000 -t public",
-        "test": "phpunit --colors=always",
-        "test-coverage": "phpunit --coverage-html coverage",
-        "lint": "phpcs --standard=PSR12 src public",
-        "lint-fix": "phpcbf --standard=PSR12 src public",
-        "cs-fix": "php-cs-fixer fix --config=.php-cs-fixer.php --allow-risky=yes",
-        "analyze": "phpstan analyse --level=7 src",
-        "security-check": "composer audit",
-        "validate": [
-            "@composer validate --strict",
-            "@security-check"
-        ]
-    },
-    "config": {
-        "sort-packages": true,
-        "preferred-install": "dist",
-        "optimize-autoloader": true,
-        "allow-plugins": {
-            "dealerdirect/phpcodesniffer-composer-installer": true
-        }
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+  "name": "brazilianscriptguy/php-api-sso",
+  "description": "Active Directory Global Catalog authentication and browser session integration",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Luiz Hamilton Silva",
+      "email": "brazilianscriptguy@gmail.com",
+      "homepage": "https://github.com/brazilianscriptguy",
+      "role": "Developer & Maintainer"
+    }
+  ],
+  "keywords": [
+    "active-directory",
+    "ldap",
+    "sso",
+    "single-sign-on",
+    "global-catalog",
+    "php",
+    "authentication",
+    "ad-forest",
+    "windows-server"
+  ],
+  "homepage": "https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API",
+  "support": {
+    "issues": "https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues"
+  },
+  "require": {
+    "php": ">=8.3",
+    "ext-ldap": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5 || ^11.0",
+    "phpstan/phpstan": "^1.11",
+    "squizlabs/php_codesniffer": "^3.10",
+    "friendsofphp/php-cs-fixer": "^3.64",
+    "roave/security-advisories": "dev-latest"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "start": "php -S localhost:8000 -t public",
+    "test": "phpunit --bootstrap vendor/autoload.php --colors=always tests",
+    "test-coverage": "phpunit --bootstrap vendor/autoload.php --coverage-html coverage tests",
+    "lint": "phpcs --standard=PSR12 src public",
+    "lint-fix": "phpcbf --standard=PSR12 src public",
+    "analyze": "phpstan analyse --level=7 src",
+    "security-check": "composer audit",
+    "validate": [
+      "@composer validate --strict",
+      "@security-check"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "preferred-install": "dist",
+    "optimize-autoloader": true,
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }

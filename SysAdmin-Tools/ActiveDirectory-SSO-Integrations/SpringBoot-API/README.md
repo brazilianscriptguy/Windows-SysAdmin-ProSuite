@@ -6,212 +6,122 @@
 
 [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/SpringBoot-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/SpringBoot-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Key Features](https://img.shields.io/badge/Key%20Features-3978AD?style=flat-square)](#key-features)
-[![Prerequisites](https://img.shields.io/badge/Prerequisites-3978AD?style=flat-square)](#prerequisites)
-[![Project Structure](https://img.shields.io/badge/Project%20Structure-3978AD?style=flat-square)](#project-structure)
+[![Global Catalog](https://img.shields.io/badge/Global%20Catalog-3978AD?style=flat-square)](#global-catalog)
 [![Configuration](https://img.shields.io/badge/Configuration-3978AD?style=flat-square)](#configuration)
-[![Intended Build and Run Workflow](https://img.shields.io/badge/Intended%20Build%20and%20Run%20Workflow-3978AD?style=flat-square)](#intended-build-and-run-workflow)
-[![API Endpoints](https://img.shields.io/badge/API%20Endpoints-3978AD?style=flat-square)](#api-endpoints)
-[![Security & Best Practices](https://img.shields.io/badge/Security%20%26%20Best%20Practices-3978AD?style=flat-square)](#security-best-practices)
+[![Source Files](https://img.shields.io/badge/Source%20Files-3978AD?style=flat-square)](#source-files)
+[![Build & Test](https://img.shields.io/badge/Build%20%26%20Test-3978AD?style=flat-square)](#build-test)
+[![Authentication](https://img.shields.io/badge/Authentication-3978AD?style=flat-square)](#authentication)
+[![Security](https://img.shields.io/badge/Security-3978AD?style=flat-square)](#security)
 [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
 > [!IMPORTANT]
-> Use only in an isolated test environment until TLS, certificate validation, input escaping, authentication/authorization, secret injection, supported dependencies and operational error handling have been reviewed. Do not expose the example API or send production credentials over plaintext LDAP/HTTP.
+> Revised reference implementation; production approval requires dependency builds, security review, and a non-production AD/PKI integration test.
 
-> [!WARNING]
-> **Implementation status:** The checked-in `pom.xml` has unversioned dependencies and no Spring Boot parent or plugin; the documented build is an intended workflow, not a verified runnable build. The provider also contains a literal LDAP endpoint. Resolve Maven metadata and externalize/validate TLS configuration before deployment.
+<a name="global-catalog"></a>
 
-> Hostnames, DNs and secret placeholders in configuration examples are illustrative; replace them with approved values and verify encrypted transport before connecting to any directory.
+## 🌐 Global Catalog Transport
 
-<a name="overview"></a>
+| Mode | TCP | TLS |
+| --- | --- | --- |
+| **GC (default)** | **3268** | `ldap://` with mandatory StartTLS before either password bind. |
+| **Secure GC** | **3269** | `ldaps://` with TLS established before either password bind. |
 
-## 📝 Overview
-
-The **SpringBoot-API** module delivers an **Java REST API reference scaffold** that implements **LDAP-based Single Sign-On (SSO)** authentication against **Microsoft Active Directory**.
-
-It follows the same **architecture, security posture, configuration model, and documentation standards** used across the **ActiveDirectory-SSO-Integrations** suite, ensuring predictable behavior, auditability, and ease of integration in corporate environments.
-
-This implementation is suitable for:
-- Enterprise backends
-- Microservices
-- Internal portals
-- Cross-domain / forest-wide authentication via **Global Catalog (GC)**
-
----
-
-<a name="key-features"></a>
-
-## ✅ Key Features
-
-- 🔐 **LDAP / AD Authentication**
-  - Native Spring Security + LDAP integration
-  - Forest-wide authentication via the Global Catalog; validated LDAPS is required before production use
-
-- 🧩 **Modular & Profile-Based Configuration**
-  - `application.yml`, `application-dev.yml`, `application-prod.yml`
-  - Environment-variable driven secrets
-
-- 🏢 **Enterprise Security Design**
-  - Least-privilege service account
-  - No hardcoded credentials
-  - Separation of config, auth, and controllers
-
-- 🔄 **RESTful Endpoints**
-  - Authentication
-  - User identity lookup
-  - Ready for JWT or downstream SSO chaining
-
----
-
-<a name="prerequisites"></a>
-
-## 🛠️ Prerequisites
-
-### 1️⃣ Java Platform
-- **JDK 17+**
-- Recommended distributions: Temurin, Oracle JDK, OpenJDK
-
-### 2️⃣ Build Tool
-- **Apache Maven 3.9+**
-
-### 3️⃣ Directory Services
-- Microsoft **Active Directory**
-- **Global Catalog enabled**
-- LDAP service account with **read-only permissions**
-
-### 4️⃣ Testing Tools
-- Postman or cURL
-
----
-
-<a name="project-structure"></a>
-
-## 📁 Project Structure
-
-```
-SpringBoot-API/
-├── pom.xml
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/springbootsso/
-│   │   │   ├── SpringBootSsoApplication.java
-│   │   │   ├── config/
-│   │   │   │   ├── SecurityConfig.java
-│   │   │   │   └── LdapConfig.java
-│   │   │   ├── controllers/
-│   │   │   │   ├── AuthController.java
-│   │   │   │   └── UserController.java
-│   │   │   ├── services/
-│   │   │   │   └── LdapService.java
-│   │   │   └── models/
-│   │   │       └── UserModel.java
-│   │   └── resources/
-│   │       ├── application.yml
-│   │       ├── application-dev.yml
-│   │       └── application-prod.yml
-│   └── test/
-│       └── SpringBootSsoApplicationTests.java
-└── README.md
-```
+Both modes require server name and trusted CA chain validation. There is no cleartext bind, certificate bypass, referral chasing, or automatic downgrade. Use a GC server certificate with Server Authentication EKU, matching DNS SAN, private key on the DC, and a valid trusted chain. Configure TLS 1.2+ in the runtime/OS policy. Do not export the DC private key to an application.
 
 ---
 
 <a name="configuration"></a>
 
-## ⚙️ Configuration
+## ⚙️ Configuration & CA Trust
 
-Configure LDAP and AD parameters in `application.yml`:
+| Variable | Default / required | Purpose |
+| --- | --- | --- |
+| `LDAP_HOST` | `gc01.ad.brazilianscriptguy.com` | Replace the illustrative FQDN with your actual GC hostname matching the certificate. |
+| `LDAP_PORT` | `3268` | 3268 StartTLS or 3269 LDAPS; other ports rejected. |
+| `LDAP_BASE_DN` | Empty | Forest-wide GC subtree search; optionally restrict to a naming context. |
+| `LDAP_BIND_DN` | Required | Dedicated read-only service account DN or UPN. |
+| `LDAP_PASSWORD` | Required | Inject via approved secret store or deployment environment. |
+| `LDAP_TIMEOUT` | `5` | LDAP connect/operation timeout seconds (1–30). |
 
-```yaml
-spring:
-  ldap:
-    urls: ldaps://gc01.ad.brazilianscriptguy.com:3269
-    base: dc=ad,dc=brazilianscriptguy,dc=com
-    username: ad-sso-authentication@headq
-    password: ${LDAP_PASSWORD}
-    user-search-filter: (sAMAccountName={0})
-    group-search-base: dc=ad,dc=brazilianscriptguy,dc=com
-
-server:
-  port: 8080
-```
-
-> 🔐 **Security note:**  
-> Always inject `LDAP_PASSWORD` via environment variables or secret managers.
+JVM default trust manager and explicit hostname verifier. Provision trusted CA roots/intermediates in JVM trust store or a dedicated PKCS12 trust store via javax.net.ssl.trustStore and secure deployment configuration. Configure JVM TLS 1.2+ policy.
 
 ---
 
-<a name="intended-build-and-run-workflow"></a>
+<a name="source-files"></a>
 
-## 🚀 Intended Build and Run Workflow
+## 📁 Source Files
 
-### 1️⃣ Set Environment Variable
-
-```bash
-export LDAP_PASSWORD="<test-secret-placeholder>"
-```
-
-### 2️⃣ Build the Project
-
-```bash
-mvn clean package
-```
-
-### 3️⃣ Start the API
-
-```bash
-# After fixing the Maven build and verifying the executable JAR:
-# java -jar target/<verified-artifact>.jar
-```
-
-The API will be available at:  
-`http://localhost:8080`
+| Resource | Repository file |
+| --- | --- |
+| pom.xml | [![pom.xml](https://img.shields.io/badge/pom.xml-3978AD?style=flat-square&logo=github&logoColor=white)](pom.xml) |
+| LdapConfig.java | [![LdapConfig.java](https://img.shields.io/badge/LdapConfig.java-3978AD?style=flat-square&logo=github&logoColor=white)](src/main/java/com/example/springbootsso/config/LdapConfig.java) |
+| LdapService.java | [![LdapService.java](https://img.shields.io/badge/LdapService.java-3978AD?style=flat-square&logo=github&logoColor=white)](src/main/java/com/example/springbootsso/services/LdapService.java) |
+| SecurityConfig.java | [![SecurityConfig.java](https://img.shields.io/badge/SecurityConfig.java-3978AD?style=flat-square&logo=github&logoColor=white)](src/main/java/com/example/springbootsso/config/SecurityConfig.java) |
+| application.yml | [![application.yml](https://img.shields.io/badge/application.yml-3978AD?style=flat-square&logo=github&logoColor=white)](src/main/resources/application.yml) |
+| SpringBootSsoApplicationTests.java | [![SpringBootSsoApplicationTests.java](https://img.shields.io/badge/SpringBootSsoApplicationTests.java-3978AD?style=flat-square&logo=github&logoColor=white)](src/test/java/com/example/springbootsso/SpringBootSsoApplicationTests.java) |
 
 ---
 
-<a name="api-endpoints"></a>
+<a name="build-test"></a>
 
-## 🔄 API Endpoints
+## 🚀 Build & Test
 
-### 🔑 Authenticate User
-
-**POST** `/api/auth/login`
-
-```json
-{
-  "username": "john.doe",
-  "password": "<test-secret-placeholder>"
-}
-```
-
-### 👤 Retrieve User Details
-
-**GET** `/api/user/{username}`
+Java 21 LTS; Maven, Spring Boot 4.1.4, UnboundID LDAP SDK 7.0.7.
 
 ```bash
-curl http://localhost:8080/api/user/john.doe
+mvn test
+mvn package
+mvn spring-boot:run
 ```
+
+Default development backend: `127.0.0.1:8080`. Use an HTTPS gateway; do not expose plaintext HTTP or production passwords.
 
 ---
 
-<a name="security-best-practices"></a>
+<a name="authentication"></a>
 
-## 🔒 Security & Best Practices
+## 🔐 Authentication & Endpoints
 
-- Use **dedicated LDAP service accounts**
-- Never grant Domain Admin privileges
-- Prefer **Global Catalog** for multi-domain forests
-- Externalize secrets (Vault, Azure Key Vault, Kubernetes Secrets)
-- Add TLS (`ldaps://`) in production environments
+| Phase | Behavior |
+| --- | --- |
+| Input | Reject empty passwords, malformed names and NetBIOS-qualified names. Prefer full UPN; exact sAMAccountName accepted only if unique. |
+| Lookup | Establish TLS, bind read-only service identity, perform escaped, bounded person/user search. |
+| Verification | Close lookup connection; bind the exact matched DN with user password over a new validated TLS connection. |
+| Profile | Return minimal username, UPN, display name, email; no raw LDAP errors, DN, or credentials. |
+
+The GC contains a partial attribute set, so some attributes may be missing. GC group membership is not comprehensive authorization evidence. Query the owning domain with a separately validated design for full attribute/authorization requirements.
+
+| Method & route | Authentication | Result |
+| --- | --- | --- |
+| `POST /api/auth/login` | JSON username/password | 200 verified profile, 400 invalid input, 401 invalid or ambiguous identity, 503 directory unavailable. |
+| `GET /api/user/{username}` or `/api/users/{username}` | HTTP Basic over HTTPS, validated on each request | Self-profile for the login identity or returned UPN only; 401, 403, or 503 on failure. |
+
+The response is not a session token. Do not pass credentials in URLs or command-line arguments.
+
+---
+
+<a name="security"></a>
+
+## 🛡️ Security & Validation
+
+| Control | Operational requirement |
+| --- | --- |
+| HTTP | Loopback development listener only; deploy behind HTTPS with trusted reverse proxy, request size/time limits, rate limiting, and bounded concurrency. |
+| Identity | LDAP credential validation is not Kerberos SSO, SAML, OIDC, or token issuance. Use a separately reviewed IdP for federation. |
+| Credentials | Least-privilege read-only service account; deny interactive logon, rotate secrets, no passwords or LDAP responses in logs. |
+| PKI | Verify root/intermediate CA fingerprints and trust, DNS SAN, expiration, revocation policy and TLS 1.2+ support. Never disable validation. |
+| Reliability | Do not retry failed binds blindly or expose raw directory errors; test disabled/locked accounts and lockout policy. |
+| Readiness | Build/test dependencies and validate both ports with a non-production multi-domain GC before production approval. |
+
+[![GC Validation Checklist](https://img.shields.io/badge/GC%20Validation%20Checklist-3978AD?style=flat-square&logo=github&logoColor=white)](../README.md#validation-checklist)
 
 ---
 

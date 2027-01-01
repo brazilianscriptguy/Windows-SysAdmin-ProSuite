@@ -6,127 +6,122 @@
 
 [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Folder Structure](https://img.shields.io/badge/Folder%20Structure-3978AD?style=flat-square)](#folder-structure)
-[![Prerequisites](https://img.shields.io/badge/Prerequisites-3978AD?style=flat-square)](#prerequisites)
-[![Intended LDAP Configuration](https://img.shields.io/badge/Intended%20LDAP%20Configuration-3978AD?style=flat-square)](#intended-ldap-configuration)
-[![Running the API](https://img.shields.io/badge/Running%20the%20API-3978AD?style=flat-square)](#running-the-api)
-[![API Endpoints](https://img.shields.io/badge/API%20Endpoints-3978AD?style=flat-square)](#api-endpoints)
-[![Security Notes](https://img.shields.io/badge/Security%20Notes-3978AD?style=flat-square)](#security-notes)
+[![Global Catalog](https://img.shields.io/badge/Global%20Catalog-3978AD?style=flat-square)](#global-catalog)
+[![Configuration](https://img.shields.io/badge/Configuration-3978AD?style=flat-square)](#configuration)
+[![Source Files](https://img.shields.io/badge/Source%20Files-3978AD?style=flat-square)](#source-files)
+[![Build & Test](https://img.shields.io/badge/Build%20%26%20Test-3978AD?style=flat-square)](#build-test)
+[![Authentication](https://img.shields.io/badge/Authentication-3978AD?style=flat-square)](#authentication)
+[![Security](https://img.shields.io/badge/Security-3978AD?style=flat-square)](#security)
 [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
 > [!IMPORTANT]
-> Use only in an isolated test environment until TLS, certificate validation, input escaping, authentication/authorization, secret injection, supported dependencies and operational error handling have been reviewed. Do not expose the example API or send production credentials over plaintext LDAP/HTTP.
+> Revised reference implementation; production approval requires dependency builds, security review, and a non-production AD/PKI integration test.
 
-> [!WARNING]
-> **Implementation status:** The checked-in solution references `DotNetSSO.API/DotNetSSO.API.csproj`, which is missing. `LdapService.cs` still contains a literal configuration placeholder and does not load `LDAP_PASSWORD`. This is a reference scaffold; restore the project file and implement/validate secure configuration and LDAP transport before any build or deployment.
+<a name="global-catalog"></a>
 
-> Hostnames, DNs and secret placeholders in configuration examples are illustrative; replace them with approved values and verify encrypted transport before connecting to any directory.
+## 🌐 Global Catalog Transport
 
-<a name="overview"></a>
+| Mode | TCP | TLS |
+| --- | --- | --- |
+| **GC (default)** | **3268** | `ldap://` with mandatory StartTLS before either password bind. |
+| **Secure GC** | **3269** | `ldaps://` with TLS established before either password bind. |
 
-## 📝 Overview
+Both modes require server name and trusted CA chain validation. There is no cleartext bind, certificate bypass, referral chasing, or automatic downgrade. Use a GC server certificate with Server Authentication EKU, matching DNS SAN, private key on the DC, and a valid trusted chain. Configure TLS 1.2+ in the runtime/OS policy. Do not export the DC private key to an application.
 
-The **DotNet-API** module is an **ASP.NET Core–based REST API** that implements **LDAP-based Single Sign-On (SSO)** authentication against **Microsoft Active Directory**.
+---
 
-This integration follows the same **security, configuration, and architectural standards** defined in the **ActiveDirectory-SSO-Integrations** suite, enabling **consistent, auditable, and reusable SSO patterns** across enterprise environments.
+<a name="configuration"></a>
 
-Key objectives:
+## ⚙️ Configuration & CA Trust
 
-- Centralized authentication via Active Directory  
-- Secure LDAP bind using **service accounts (InetOrgPerson)**  
-- Clean separation between authentication logic, middleware, and API endpoints  
-- Ready for enterprise deployment and extension  
+| Variable | Default / required | Purpose |
+| --- | --- | --- |
+| `LDAP_HOST` | `gc01.ad.brazilianscriptguy.com` | Replace the illustrative FQDN with your actual GC hostname matching the certificate. |
+| `LDAP_PORT` | `3268` | 3268 StartTLS or 3269 LDAPS; other ports rejected. |
+| `LDAP_BASE_DN` | Empty | Forest-wide GC subtree search; optionally restrict to a naming context. |
+| `LDAP_BIND_DN` | Required | Dedicated read-only service account DN or UPN. |
+| `LDAP_PASSWORD` | Required | Inject via approved secret store or deployment environment. |
+| `LDAP_TIMEOUT` | `5` | LDAP connect/operation timeout seconds (1–30). |
 
-<a name="folder-structure"></a>
+Windows certificate store accessible to the app service identity; WinLDAP/Schannel verifier is not overridden. Enforce TLS 1.2+ through Windows policy. Linux is not a supported target for this reference.
 
-## 📁 Folder Structure
+---
 
-```
-ActiveDirectory-SSO-Integrations/
-└── DotNet-API/
-    ├── DotNetSSO.sln
-    ├── README.md
-    └── DotNetSSO.API/
-        ├── Program.cs
-        ├── Startup.cs
-        ├── appsettings.json
-        ├── appsettings.Development.json
-        ├── ldapsettings.json
-        ├── Controllers/
-        │   ├── AuthController.cs
-        │   └── UserController.cs
-        ├── Services/
-        │   └── LdapService.cs
-        ├── Middleware/
-        │   └── AuthenticationMiddleware.cs
-        └── Models/
-            └── UserModel.cs
-```
+<a name="source-files"></a>
 
-<a name="prerequisites"></a>
+## 📁 Source Files
 
-## 🛠️ Prerequisites
+| Resource | Repository file |
+| --- | --- |
+| DotNetSSO.API.csproj | [![DotNetSSO.API.csproj](https://img.shields.io/badge/DotNetSSO.API.csproj-3978AD?style=flat-square&logo=github&logoColor=white)](DotNetSSO.API/DotNetSSO.API.csproj) |
+| LdapService.cs | [![LdapService.cs](https://img.shields.io/badge/LdapService.cs-3978AD?style=flat-square&logo=github&logoColor=white)](DotNetSSO.API/Services/LdapService.cs) |
+| AuthenticationMiddleware.cs | [![AuthenticationMiddleware.cs](https://img.shields.io/badge/AuthenticationMiddleware.cs-3978AD?style=flat-square&logo=github&logoColor=white)](DotNetSSO.API/Middleware/AuthenticationMiddleware.cs) |
+| appsettings.json | [![appsettings.json](https://img.shields.io/badge/appsettings.json-3978AD?style=flat-square&logo=github&logoColor=white)](DotNetSSO.API/appsettings.json) |
+| Program.cs | [![Program.cs](https://img.shields.io/badge/Program.cs-3978AD?style=flat-square&logo=github&logoColor=white)](DotNetSSO.Tests/Program.cs) |
 
-- .NET 6.0 or later  
-- Active Directory domain with LDAP enabled  
-- Dedicated LDAP bind account (InetOrgPerson, least privilege)  
-- Visual Studio or VS Code  
-- Postman or curl for API testing  
+---
 
-<a name="intended-ldap-configuration"></a>
+<a name="build-test"></a>
 
-## ⚙️ Intended LDAP Configuration
+## 🚀 Build & Test
 
-The following is the documented configuration shape, not configuration currently consumed by the LDAP service. Do not embed a real bind secret.
-
-```json
-{
-  "LdapSettings": {
-    "LdapServer": "ldaps://gc01.ad.brazilianscriptguy.com:3269",
-    "BaseDn": "dc=ad,dc=brazilianscriptguy,dc=com",
-    "BindDn": "cn=ad-sso-authentication,ou=ServiceAccounts,dc=ad,dc=brazilianscriptguy,dc=com",
-    "BindPassword": "${LDAP_PASSWORD}",
-    "UserFilter": "(sAMAccountName={0})"
-  }
-}
-```
-
-<a name="running-the-api"></a>
-
-## 🚀 Running the API
+.NET 10 SDK on Windows; System.DirectoryServices.Protocols 10.0.16.
 
 ```bash
-git clone https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite.git
-cd Windows-SysAdmin-ProSuite/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API
+dotnet restore DotNetSSO.sln
+dotnet build DotNetSSO.sln
+dotnet run --project DotNetSSO.Tests
+dotnet run --project DotNetSSO.API
 ```
 
-The solution currently lacks its referenced `.csproj`; do not treat `dotnet run` as a working command until the project and secure LDAP configuration are completed.
+Default development backend: `127.0.0.1:5000`. Use an HTTPS gateway; do not expose plaintext HTTP or production passwords.
 
-<a name="api-endpoints"></a>
+---
 
-## 🔄 API Endpoints
+<a name="authentication"></a>
 
-| Method | Intended endpoint |
+## 🔐 Authentication & Endpoints
+
+| Phase | Behavior |
 | --- | --- |
-| POST | `/api/auth/login` |
-| GET | `/api/user/{username}` |
+| Input | Reject empty passwords, malformed names and NetBIOS-qualified names. Prefer full UPN; exact sAMAccountName accepted only if unique. |
+| Lookup | Establish TLS, bind read-only service identity, perform escaped, bounded person/user search. |
+| Verification | Close lookup connection; bind the exact matched DN with user password over a new validated TLS connection. |
+| Profile | Return minimal username, UPN, display name, email; no raw LDAP errors, DN, or credentials. |
 
-<a name="security-notes"></a>
+The GC contains a partial attribute set, so some attributes may be missing. GC group membership is not comprehensive authorization evidence. Query the owning domain with a separately validated design for full attribute/authorization requirements.
 
-## 🔐 Security Notes
+| Method & route | Authentication | Result |
+| --- | --- | --- |
+| `POST /api/auth/login` | JSON username/password | 200 verified profile, 400 invalid input, 401 invalid or ambiguous identity, 503 directory unavailable. |
+| `GET /api/user/{username}` or `/api/users/{username}` | HTTP Basic over HTTPS, validated on each request | Self-profile for the login identity or returned UPN only; 401, 403, or 503 on failure. |
 
-- LDAP bind with least privilege  
-- No interactive logon  
-- Middleware-enforced authentication
+The response is not a session token. Do not pass credentials in URLs or command-line arguments.
+
+---
+
+<a name="security"></a>
+
+## 🛡️ Security & Validation
+
+| Control | Operational requirement |
+| --- | --- |
+| HTTP | Loopback development listener only; deploy behind HTTPS with trusted reverse proxy, request size/time limits, rate limiting, and bounded concurrency. |
+| Identity | LDAP credential validation is not Kerberos SSO, SAML, OIDC, or token issuance. Use a separately reviewed IdP for federation. |
+| Credentials | Least-privilege read-only service account; deny interactive logon, rotate secrets, no passwords or LDAP responses in logs. |
+| PKI | Verify root/intermediate CA fingerprints and trust, DNS SAN, expiration, revocation policy and TLS 1.2+ support. Never disable validation. |
+| Reliability | Do not retry failed binds blindly or expose raw directory errors; test disabled/locked accounts and lockout policy. |
+| Readiness | Build/test dependencies and validate both ports with a non-production multi-domain GC before production approval. |
+
+[![GC Validation Checklist](https://img.shields.io/badge/GC%20Validation%20Checklist-3978AD?style=flat-square&logo=github&logoColor=white)](../README.md#validation-checklist)
 
 ---
 

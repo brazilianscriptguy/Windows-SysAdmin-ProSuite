@@ -1,11 +1,3 @@
-namespace DotNetSSO.API.Models
-{
-    public class UserModel
-    {
-        public string Username { get; set; }
-        public string DisplayName { get; set; }
-        public string Email { get; set; }
-        public string Department { get; set; }
-        public string Role { get; set; }
-    }
-}
+namespace DotNetSSO.API.Models;
+
+public sealed record UserModel(string Username, string Upn, string DisplayName, string Email);

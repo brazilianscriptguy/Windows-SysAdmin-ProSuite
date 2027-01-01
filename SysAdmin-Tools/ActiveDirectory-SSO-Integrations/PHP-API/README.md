@@ -2,150 +2,131 @@
 
 # PHP-API
 
-### PHP-API: Active Directory SSO Integration with LdapRecord
+### PHP-API: Active Directory SSO Integration with Native LDAP
 
 [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Key Features](https://img.shields.io/badge/Key%20Features-3978AD?style=flat-square)](#key-features)
-[![Folder Structure](https://img.shields.io/badge/Folder%20Structure-3978AD?style=flat-square)](#folder-structure)
-[![Prerequisites](https://img.shields.io/badge/Prerequisites-3978AD?style=flat-square)](#prerequisites)
-[![Configuration (.env)](https://img.shields.io/badge/Configuration%20(.env)-3978AD?style=flat-square)](#configuration-env)
-[![Installation & Quick Start](https://img.shields.io/badge/Installation%20%26%20Quick%20Start-3978AD?style=flat-square)](#installation-quick-start)
-[![Authentication Flow](https://img.shields.io/badge/Authentication%20Flow-3978AD?style=flat-square)](#authentication-flow)
-[![Important Security Notes](https://img.shields.io/badge/Important%20Security%20Notes-3978AD?style=flat-square)](#important-security-notes)
+[![Global Catalog](https://img.shields.io/badge/Global%20Catalog-3978AD?style=flat-square)](#global-catalog)
+[![Configuration](https://img.shields.io/badge/Configuration-3978AD?style=flat-square)](#configuration)
+[![Source Files](https://img.shields.io/badge/Source%20Files-3978AD?style=flat-square)](#source-files)
+[![Build & Test](https://img.shields.io/badge/Build%20%26%20Test-3978AD?style=flat-square)](#build-test)
+[![Authentication](https://img.shields.io/badge/Authentication-3978AD?style=flat-square)](#authentication)
+[![Security](https://img.shields.io/badge/Security-3978AD?style=flat-square)](#security)
 [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
 > [!IMPORTANT]
-> Use only in an isolated test environment until TLS, certificate validation, input escaping, authentication/authorization, secret injection, supported dependencies and operational error handling have been reviewed. Do not expose the example API or send production credentials over plaintext LDAP/HTTP.
+> Revised reference implementation; production approval requires dependency builds, security review, and a non-production AD/PKI integration test.
 
-> [!WARNING]
-> **Implementation status:** The checked-in `.env.example` defaults to plain LDAP on 3268. Configure validated LDAPS on 3269 with SSL enabled and a trusted server certificate; review credential and session handling before production. Reverse-proxy SSO must accept `REMOTE_USER` only from a trusted authentication boundary.
+<a name="global-catalog"></a>
 
-> Hostnames, DNs and secret placeholders in configuration examples are illustrative; replace them with approved values and verify encrypted transport before connecting to any directory.
+## 🌐 Global Catalog Transport
 
-<a name="overview"></a>
+| Mode | TCP | TLS |
+| --- | --- | --- |
+| **GC (default)** | **3268** | `ldap://` with mandatory StartTLS before either password bind. |
+| **Secure GC** | **3269** | `ldaps://` with TLS established before either password bind. |
 
-## 📝 Overview
-
-Lightweight, secure and enterprise-grade **LDAP Single Sign-On (SSO)** module for **Active Directory** multi-domain forests using **LdapRecord** and **Global Catalog**.
-
-Supports:
-- Transparent SSO via `REMOTE_USER` (Kerberos/NTLM/reverse-proxy)
-- Credential-based fallback (login form)
-
-Follows institutional Windows/PHP security & maintainability patterns.
-
-<a name="key-features"></a>
-
-## ✅ Key Features
-
-- Forest-wide authentication via Global Catalog
-- Dual mode: SSO + manual login fallback
-- Read-only service account (least privilege)
-- No credentials stored in source code
-- Optional rejection of non-user objects (e.g. `inetOrgPerson`)
-- LDAPS configuration support; validate server certificate trust and transport
-- Centralized connection logic
-- PHP 8.1+ compatible (legacy & modern stacks)
-
-<a name="folder-structure"></a>
-
-## 📁 Folder Structure
-
-```text
-ActiveDirectory-SSO-Integrations/
-└── PHP-API/
-    ├── public/
-    │   ├── index.php       # SSO entry point / router
-    │   ├── login.php       # Manual login form + CSRF
-    │   ├── dashboard.php   # Protected page example
-    │   └── logout.php      # Secure session termination
-    │
-    ├── src/
-    │   └── Auth/
-    │       └── LdapService.php     # Connection + auth logic
-    │
-    ├── .env.example
-    ├── .env                    # gitignore
-    ├── composer.json
-    └── README.md
-```
-
-<a name="prerequisites"></a>
-
-## 🛠️ Prerequisites
-
-- PHP ≥ 8.1
-- Apache or Nginx + PHP-FPM
-- Active Directory forest with Global Catalog enabled
-- Read-only service account
-- Composer
-
-<a name="configuration-env"></a>
-
-## ⚙️ Configuration (.env)
-
-Create `.env` from `.env.example`:
-
-```env
-LDAP_HOST=dc-gc01.example.corp
-LDAP_PORT=3269
-LDAP_USE_SSL=true
-LDAP_BASE_DN=dc=example,dc=corp
-LDAP_USERNAME=svc-sso-readonly@example.corp
-LDAP_PASSWORD=<inject-through-approved-secret-handling>
-LDAP_TIMEOUT=5
-```
-
-> **Security rule**  
-> Never commit `.env`. Use vault / secrets manager in production.
-
-<a name="installation-quick-start"></a>
-
-## 🚀 Installation & Quick Start
-
-```bash
-cd SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API
-cp .env.example .env           # edit with real values
-composer install --no-dev
-php -S localhost:8000 -t public
-```
-
-Open: `http://localhost:8000`
-
-<a name="authentication-flow"></a>
-
-## 🔐 Authentication Flow
-
-1. `index.php` → detects `REMOTE_USER` (SSO) or redirects to `login.php`
-2. Form submit → `login.php` attempts LDAP bind
-3. Success → session created → `dashboard.php`
-4. `logout.php` → secure session destroy
-
-**Central auth logic** (`src/Auth/LdapService.php`):
+Both modes require server name and trusted CA chain validation. There is no cleartext bind, certificate bypass, referral chasing, or automatic downgrade. Use a GC server certificate with Server Authentication EKU, matching DNS SAN, private key on the DC, and a valid trusted chain. Configure TLS 1.2+ in the runtime/OS policy. Do not export the DC private key to an application.
 
 ---
 
-<a name="important-security-notes"></a>
+<a name="configuration"></a>
 
-## 🔒 Important Security Notes
+## ⚙️ Configuration & CA Trust
 
-- Prefer **LDAPS (3269)** over plaintext (3268) – migrate ASAP
-- Use **UPN** format for bind credentials
-- Enforce **LDAP Signing** + **Channel Binding** on DCs
-- Account policies (lockout, expiry) handled by AD – not PHP
-- Never log passwords or sensitive bind data
-- Rotate service account password regularly
-- Consider IP restrictions / mTLS for stronger control
+| Variable | Default / required | Purpose |
+| --- | --- | --- |
+| `LDAP_HOST` | `gc01.ad.brazilianscriptguy.com` | Replace the illustrative FQDN with your actual GC hostname matching the certificate. |
+| `LDAP_PORT` | `3268` | 3268 StartTLS or 3269 LDAPS; other ports rejected. |
+| `LDAP_BASE_DN` | Empty | Forest-wide GC subtree search; optionally restrict to a naming context. |
+| `LDAP_BIND_DN` | Required | Dedicated read-only service account DN or UPN. |
+| `LDAP_PASSWORD` | Required | Inject via approved secret store or deployment environment. |
+| `LDAP_TIMEOUT` | `5` | LDAP connect/operation timeout seconds (1–30). |
+| `LDAP_CA_FILE` | Optional | Verified PEM CA bundle. |
+| `LDAP_TRUST_REMOTE_USER` | false | Trusted server IWA opt-in. |
+
+Set LDAP_CA_FILE to a verified PEM CA bundle or configure OpenLDAP system CA trust. TLS certificate verification and TLS 1.2 minimum must be supported by the runtime or authentication fails. Copy .env.example to a private local .env or inject OS variables.
+
+---
+
+<a name="source-files"></a>
+
+## 📁 Source Files
+
+| Resource | Repository file |
+| --- | --- |
+| .env.example | [![.env.example](https://img.shields.io/badge/.env.example-3978AD?style=flat-square&logo=github&logoColor=white)](.env.example) |
+| LdapService.php | [![LdapService.php](https://img.shields.io/badge/LdapService.php-3978AD?style=flat-square&logo=github&logoColor=white)](src/Auth/LdapService.php) |
+| bootstrap.php | [![bootstrap.php](https://img.shields.io/badge/bootstrap.php-3978AD?style=flat-square&logo=github&logoColor=white)](public/bootstrap.php) |
+| login.php | [![login.php](https://img.shields.io/badge/login.php-3978AD?style=flat-square&logo=github&logoColor=white)](public/login.php) |
+| composer.json | [![composer.json](https://img.shields.io/badge/composer.json-3978AD?style=flat-square&logo=github&logoColor=white)](composer.json) |
+| LdapServiceTest.php | [![LdapServiceTest.php](https://img.shields.io/badge/LdapServiceTest.php-3978AD?style=flat-square&logo=github&logoColor=white)](tests/LdapServiceTest.php) |
+
+---
+
+<a name="build-test"></a>
+
+## 🚀 Build & Test
+
+PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv.
+
+```bash
+composer install
+composer test
+# Loopback backend only, behind HTTPS for secure session cookies.
+php -S 127.0.0.1:8000 -t public
+```
+
+Default development backend: `127.0.0.1:8000`. Use an HTTPS gateway; do not expose plaintext HTTP or production passwords.
+
+---
+
+<a name="authentication"></a>
+
+## 🔐 Authentication & Endpoints
+
+| Phase | Behavior |
+| --- | --- |
+| Input | Reject empty passwords, malformed names and NetBIOS-qualified names. Prefer full UPN; exact sAMAccountName accepted only if unique. |
+| Lookup | Establish TLS, bind read-only service identity, perform escaped, bounded person/user search. |
+| Verification | Close lookup connection; bind the exact matched DN with user password over a new validated TLS connection. |
+| Profile | Return minimal username, UPN, display name, email; no raw LDAP errors, DN, or credentials. |
+
+The GC contains a partial attribute set, so some attributes may be missing. GC group membership is not comprehensive authorization evidence. Query the owning domain with a separately validated design for full attribute/authorization requirements.
+
+| Route | Behavior |
+| --- | --- |
+| `index.php` | Existing session or explicitly trusted server-authenticated full UPN lookup; otherwise redirects to login. |
+| `login.php` | CSRF-protected manual authentication; regenerates session ID. |
+| `dashboard.php` | Requires authenticated session; minimal escaped profile. |
+| `logout.php` | CSRF-protected POST; destroys session and expires cookie. |
+
+Set `LDAP_TRUST_REMOTE_USER=true` only when a trusted web server performs Kerberos/IWA and sets the server variable REMOTE_USER to the verified full UPN. Never map a client-controlled HTTP header or strip a NetBIOS prefix. Secure, HttpOnly, SameSite=Strict cookies require HTTPS. This stack does not issue API tokens.
+
+---
+
+<a name="security"></a>
+
+## 🛡️ Security & Validation
+
+| Control | Operational requirement |
+| --- | --- |
+| HTTP | Loopback development listener only; deploy behind HTTPS with trusted reverse proxy, request size/time limits, rate limiting, and bounded concurrency. |
+| Identity | LDAP credential validation is not Kerberos SSO, SAML, OIDC, or token issuance. Use a separately reviewed IdP for federation. |
+| Credentials | Least-privilege read-only service account; deny interactive logon, rotate secrets, no passwords or LDAP responses in logs. |
+| PKI | Verify root/intermediate CA fingerprints and trust, DNS SAN, expiration, revocation policy and TLS 1.2+ support. Never disable validation. |
+| Reliability | Do not retry failed binds blindly or expose raw directory errors; test disabled/locked accounts and lockout policy. |
+| Readiness | Build/test dependencies and validate both ports with a non-production multi-domain GC before production approval. |
+
+[![GC Validation Checklist](https://img.shields.io/badge/GC%20Validation%20Checklist-3978AD?style=flat-square&logo=github&logoColor=white)](../README.md#validation-checklist)
 
 ---
 

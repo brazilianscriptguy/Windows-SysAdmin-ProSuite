@@ -1,12 +1,11 @@
-spring:
-  ldap:
-    urls: ldap://ldap.headq.scriptguy:3268
-    base: dc=headq,dc=scriptguy
-    username: ad-sso-authentication@headq
-    password: ${LDAP_PASSWORD}
-  security:
-    user-search-filter: (sAMAccountName={0})
-    group-search-base: dc=headq,dc=scriptguy
-    group-search-filter: (member={0})
 server:
+  address: 127.0.0.1
   port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-http-form-post-size: 8KB
+spring:
+  mvc:
+    log-request-details: false

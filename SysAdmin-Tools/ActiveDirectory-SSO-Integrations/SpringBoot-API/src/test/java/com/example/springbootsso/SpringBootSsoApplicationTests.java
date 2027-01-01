@@ -1,50 +1,29 @@
 package com.example.springbootsso;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-import com.example.springbootsso.controllers.AuthController;
-import com.example.springbootsso.controllers.UserController;
 import com.example.springbootsso.services.LdapService;
+import com.example.springbootsso.config.LdapConfig;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mock.env.MockEnvironment;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
+import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit test for Spring Boot SSO API
- */
 @SpringBootTest
-@ActiveProfiles("test")
-public class SpringBootSsoApplicationTests {
-
-    @Autowired
-    private AuthController authController;
-
-    @Autowired
-    private UserController userController;
-
-    @Autowired
-    private LdapService ldapService;
-
-    /**
-     * Test if the Spring context loads properly.
-     */
-    @Test
-    public void contextLoads() {
-        assertThat(authController).isNotNull();
-        assertThat(userController).isNotNull();
-        assertThat(ldapService).isNotNull();
+class SpringBootSsoApplicationTests {
+    @Test void contextLoads() {}
+    @Test void credentialValidation() {
+        assertFalse(LdapService.validCredentials("alice", ""));
+        assertFalse(LdapService.validCredentials("DOMAIN\\alice", "fixture"));
+        assertTrue(LdapService.validCredentials("alice@example.test", "fixture"));
+        assertTrue(LdapService.userFilter("a*)(x=*").toString().contains("\\2a"));
     }
-
-    /**
-     * Test authentication with LDAP
-     */
-    @Test
-    public void testAuthentication() {
-        String username = "test.user";
-        String password = "SuperSecretPassword";
-        boolean isAuthenticated = ldapService.authenticate(username, password);
-
-        assertThat(isAuthenticated).isTrue();
+    @Test void globalCatalogPorts() {
+        MockEnvironment environment = new MockEnvironment()
+                .withProperty("LDAP_BIND_DN", "fixture")
+                .withProperty("LDAP_PASSWORD", "fixture");
+        assertEquals(3268, LdapConfig.load(environment).port());
+        environment.setProperty("LDAP_PORT", "3269");
+        assertEquals(3269, LdapConfig.load(environment).port());
+        environment.setProperty("LDAP_PORT", "389");
+        assertThrows(IllegalArgumentException.class, () -> LdapConfig.load(environment));
     }
 }
