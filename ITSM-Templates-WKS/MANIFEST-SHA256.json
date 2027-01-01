@@ -1,8 +1,8 @@
 [
   {
     "path": ".gitattributes",
-    "sha256": "B16D0AF794BCE3BF68CA032B7B103CF2DE74F1E0A33D3DA51FB65D62271630A0",
-    "size": 78
+    "sha256": "E3F0BF94906AC7D868BEE568FC66C55EE8B777305CA663B904546C43C1EF3143",
+    "size": 72
   },
   {
     "path": ".gitignore",
@@ -26,8 +26,8 @@
   },
   {
     "path": "Assets/CustomImages/README.md",
-    "sha256": "DF0800CD30CC64185020AE78F731FA4F5D9635DBAFBDE1E463E31AEEF05149CF",
-    "size": 402
+    "sha256": "2B25FDB48CDC6AE9230545CF38C3213316B8B44C1736C0B77CAEB558FA07CA9B",
+    "size": 642
   },
   {
     "path": "Assets/Layouts/ITSM-Templates-WKS-LayoutModification.json",
@@ -40,14 +40,64 @@
     "size": 668
   },
   {
+    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.docx",
+    "sha256": "38AAA3055966899A730E939BF9747185870CAAFE070283EE958427B2A2B2B67E",
+    "size": 43425
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md",
+    "sha256": "CC68AE29E0042B6B27A01F5B9C53AFA4FFECA4B4E03C402682D57A981230346B",
+    "size": 14179
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.pdf",
+    "sha256": "70E0A9F2684D3A5A0C29857E4BD766BE289D99E58A934F8FF23D383977B6B5B6",
+    "size": 19256
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md",
+    "sha256": "C54CE68F435D9A5C17530BB00EA8612190FA97973E3C7E8ED45E6997EF55D72E",
+    "size": 979
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf",
+    "sha256": "23E4EE5B88BDF8EFA38214F3704A4C52CC2768FD51B207449F1516B3F490E3D8",
+    "size": 2745
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/Operational-Guide.source.json",
+    "sha256": "6D1ADF2C2BB198D2995EA4C72185A6BBCCCA93A6C3830BC0335789B46E07C3FC",
+    "size": 16514
+  },
+  {
     "path": "Assets/MainDocs/DefaultUsersAccountImages/README.md",
     "sha256": "CD89965F0335E7F27B792A6641FCF1260AA2DF8C6B6187DBF25742435FCB8004",
     "size": 289
   },
   {
+    "path": "Assets/MainDocs/File-Migration-Reconciliation.csv",
+    "sha256": "FD3B56A8D053662AC2E0972A885AD1E30EC4AD20B52C292AE9E2A0B58AD7EB0C",
+    "size": 17677
+  },
+  {
     "path": "Assets/MainDocs/Migration-Guide.md",
-    "sha256": "A97DDF117CDD667DF36D69A005787107FD32E86BE37733E52472F0E0E775EAB0",
-    "size": 3008
+    "sha256": "9FA7C50D72AA012FB622836DF9992CE3AB48973022BD34AFFCFE292244994195",
+    "size": 3518
+  },
+  {
+    "path": "Assets/MainDocs/Registry-Policy-Reconciliation.csv",
+    "sha256": "6969F71916D58F6F5E91ED3A2C08A27429CCA9AC0E241C997DBCEF22F0757048",
+    "size": 12470
+  },
+  {
+    "path": "Assets/MainDocs/Registry-Policy-Reconciliation.md",
+    "sha256": "F60489597ED14869B8EBCC429D4AEBFC767CED71681A1C5E37789BE2C0E433BD",
+    "size": 1298
+  },
+  {
+    "path": "Assets/ModifyReg/AllGeneralConfigs/Browser-Institutional-HomePage.reg.example",
+    "sha256": "49EFDEC0869FBB03E3696BD558112116EE58F3DD4BC6C61D1420045EBB4D2951",
+    "size": 460
   },
   {
     "path": "Assets/ModifyReg/AllGeneralConfigs/Domain-Ingress.reg",
@@ -60,6 +110,11 @@
     "size": 191
   },
   {
+    "path": "Assets/ModifyReg/AllGeneralConfigs/OEM-Branding.reg.example",
+    "sha256": "46376D267ED19EEBC2F90862100C54F4B0C861D5996AB641C0614EBAD8786190",
+    "size": 521
+  },
+  {
     "path": "Assets/ModifyReg/AllGeneralConfigs/README.md",
     "sha256": "1B69C496B9CFC9F01CBBFFEF7BEA3D8BC0895DF38C2B5DFE7A3384C17449A3B0",
     "size": 319
@@ -68,6 +123,16 @@
     "path": "Assets/ModifyReg/AllGeneralConfigs/SMB-Remote-Administration.reg",
     "sha256": "7D5FE58D31CB48056EA38330563244123241F66CB6807B7A8A89758EA0D8DDB6",
     "size": 204
+  },
+  {
+    "path": "Assets/ModifyReg/AllGeneralConfigs/WSUS-App-Intranet.reg.example",
+    "sha256": "0F32F61CDC80BB229F5899EF2177CDE978605D980D18E2CC573ACB17219B9269",
+    "size": 592
+  },
+  {
+    "path": "Assets/ModifyReg/DefaultBackground/LockScreen-Institutional.reg.example",
+    "sha256": "182C83D67C40ACE4D339A2742B6D10EDDA5C17D1C7346BCA3400978BC5BBC6EB",
+    "size": 307
   },
   {
     "path": "Assets/ModifyReg/DefaultBackground/README.md",
@@ -80,14 +145,64 @@
     "size": 174
   },
   {
+    "path": "Assets/ModifyReg/Security/Remove-Legacy-Spooler-PublicFolders-Overrides.reg.example",
+    "sha256": "4DAD3C1DEB05148336E61354391F71A12B3764041B6E2E32B4BACA4FF8B40EB4",
+    "size": 371
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/IT Service Desk/Getting-Support.md",
+    "sha256": "3CBBAB158384EB1D26CC849DC77832D4D524420152A52A65792792CE2B7CC73E",
+    "size": 142
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/IT Service Desk/Network-File-Storage.md",
+    "sha256": "6194437097685B8AF396F23B559304926DAAE4959BF11C84EBB4EA49EE345600",
+    "size": 200
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/IT Service Desk/Password-Safety.md",
+    "sha256": "135DB11465E59601DDB0291EC1AFB3CE6550386FF4710F2CD3E30874B70E6618",
+    "size": 168
+  },
+  {
     "path": "Assets/ModifyReg/UserDesktopFolders/My Corporate Web Portals/BrazilianScriptGuy GitHub.url",
     "sha256": "0525CCC09AA56340E3A0DA106C9F7EA45D5D7C47F5845864D6DB03B1302125E5",
     "size": 61
   },
   {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Docs.url",
+    "sha256": "D311248D046DBA8628808E29D271D02F224B629CE1584BBD633ACF2876EC9443",
+    "size": 48
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Meet.url",
+    "sha256": "20C75C5381228922972921BA3F1A1C725B8B33F8718AC731EC6820BDFECB332F",
+    "size": 48
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Sheets.url",
+    "sha256": "8CFE106825BCF7CE9444E95FD4B8AD7BE75B0D7740A743D3CDD247CB17F5442D",
+    "size": 50
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Google Slides.url",
+    "sha256": "3820E23746375EFC6D6571C836CC7F14503D5FA55AA1047B5477E36088FA0C99",
+    "size": 50
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/Microsoft 365.url",
+    "sha256": "449D8FAECF91113694B3B05180EB63C0A58E6CD99D28C9DB484EB3DBB8CE7E80",
+    "size": 53
+  },
+  {
+    "path": "Assets/ModifyReg/UserDesktopFolders/My Shortcuts/WhatsApp Web.url",
+    "sha256": "EAD7F8D920A7FF558F6472ED8A6714FEF196EA15C7F8CCBB6166399C0A5ADB60",
+    "size": 49
+  },
+  {
     "path": "Assets/ModifyReg/UserDesktopFolders/README.md",
-    "sha256": "EB2BAB12945391D85779AF2C6D3B4E4ED29292134F3C4A295C03D5CF466A2C3B",
-    "size": 265
+    "sha256": "108E077B0F0CEF57312C1E0202793D694DF7E449854E9646F3389B28DB7AD1AA",
+    "size": 627
   },
   {
     "path": "Assets/Networking/Hosts/hosts.example",
@@ -108,6 +223,11 @@
     "path": "Assets/Scripts/AllGeneralConfigs/Set-PreDomainFirewallBaseline.ps1",
     "sha256": "F46307BBA17D853CFFED90CE4757D8726F65A14498273E52FBDF1DA32ADCCACB",
     "size": 866
+  },
+  {
+    "path": "Assets/Scripts/AllGeneralConfigs/Set-ProfileRegistryPolicies.ps1",
+    "sha256": "5662CB3ABE4B6B8E1FBF1EC6A81A5EF8D7F66B1C032B92C5916B7BA2EAD6C7E0",
+    "size": 3934
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Test-LocalFirewallState.ps1",
@@ -131,8 +251,8 @@
   },
   {
     "path": "Assets/Scripts/Common/ITSM-Templates-WKS.psm1",
-    "sha256": "4880AF9F692C2FA124F9312B09C6CA7FFFBBB3F9BFB37A5754FD9AB9DF5380A7",
-    "size": 10361
+    "sha256": "3DB66B8833BEEE0C3E81B8DAAE75E42A4ED70B59B53F6B150CE8FF645EC1D583",
+    "size": 11666
   },
   {
     "path": "Assets/Scripts/ComputerDescription/Set-PreDomainComputerDescription.ps1",
@@ -151,8 +271,8 @@
   },
   {
     "path": "Assets/Scripts/DefaultBackground/Set-InstitutionalDesktopBranding.ps1",
-    "sha256": "7200D6DBF387C9B5D310EF9E731390D05862A5E3007970F47A8D75A330E2BDD2",
-    "size": 1102
+    "sha256": "210706D6E20BD4CDA2BEB2DEE7216906FE51718EDFEB034F65C6D398558A4888",
+    "size": 826
   },
   {
     "path": "Assets/Scripts/DefaultBackground/Set-InstitutionalUserImages.ps1",
@@ -166,8 +286,8 @@
   },
   {
     "path": "Assets/Scripts/DefaultUser/Set-DefaultUserDesktop.ps1",
-    "sha256": "6E12C4DF1AE5AC83AF954C1AC558CA9064D6C088C888ED462C3225B9DC0AA25F",
-    "size": 887
+    "sha256": "02A0127E5A662C09F58CC22A9AB3AE9F44D96F278C3BF81F8D71FC19197043FB",
+    "size": 2930
   },
   {
     "path": "Assets/Scripts/Networking/Set-ManagedHostsEntries.ps1",
@@ -205,14 +325,19 @@
     "size": 1651
   },
   {
+    "path": "Assets/Themes/Build-PublicAppearanceAssets.ps1",
+    "sha256": "C6D7B4FE5FAF6246CA1AA13975DC88CCD826B9F7149AA5879B7849F97CF80D69",
+    "size": 2228
+  },
+  {
     "path": "Assets/Themes/ITSM-Templates-WKS.theme",
     "sha256": "92149E3FAB76045EFD94F2EFDB3ED733CB5023D1B3059B6205E5FA6F0A99686D",
     "size": 430
   },
   {
     "path": "BeforeJoinDomain/Invoke-ITSMTemplates-PreDomain.ps1",
-    "sha256": "D6835AE68E564C0F7D8869FB56AF9431A831C93E3EB6ABBBDCC4BDF965C04BAA",
-    "size": 3001
+    "sha256": "69EFF12EE906C02ACE1AE1048B29EAB14AA52491B30F918D6DE3212DE59B2154",
+    "size": 2298
   },
   {
     "path": "BeforeJoinDomain/Test-ITSMTemplates-PreDomain.ps1",
@@ -221,13 +346,18 @@
   },
   {
     "path": "BeforeJoinDomain/Test-ITSMTemplates-PreDomainConvergence.ps1",
-    "sha256": "6B135749FB711DBDAE555B726B5DDE65392D0855935708F68C8DAB18CA25B0E6",
-    "size": 4572
+    "sha256": "0CBE6B7B554E4E51F9B4E0F56DD695F00BD00D16EAC56BD7FDC0890E5BA141A7",
+    "size": 6012
   },
   {
     "path": "Config/Deployment.example.json",
-    "sha256": "16C014AE133287F8B5EA048F6A64B35E651E95B6A25A55DCE49E8A846139C8EF",
-    "size": 684
+    "sha256": "DED6302E5D75828FE712B391CCDE138BB64CB4FA6951DC44D497F1FCD8EBBC46",
+    "size": 996
+  },
+  {
+    "path": "Config/DesktopPayload.example.json",
+    "sha256": "671AE664074ACC55F44B28CEE49192F59846A97E8CD81F67F877296792AD71B9",
+    "size": 431
   },
   {
     "path": "ITSM-Templates-WKS.ps1",
@@ -236,18 +366,18 @@
   },
   {
     "path": "PREPARATION-ITSM-Templates-L1.html",
-    "sha256": "75FBDE9435ED960D7A04F2646FBBFD27656446B1343C3C7B1DC8A6C04927FC3D",
-    "size": 2051
+    "sha256": "52F636931D7B34E79CA6FF3FD5D3B89EDF41DDD84C93353747D4804AD6B49366",
+    "size": 3346
   },
   {
     "path": "README.md",
-    "sha256": "DDCB25283CDA51654D3E07314223E596FE23CBA52BEE60501579EFC36EE3C39D",
-    "size": 8005
+    "sha256": "48D8A11C5BD00529E50FF89C6ED29AC072B4AD6815D19125314FDC550649FDB6",
+    "size": 9601
   },
   {
     "path": "Tests/README.md",
-    "sha256": "2139BAC0B8483685EEA7699BC2349D29CEF0306F9CA69109526DF40AC4BF409A",
-    "size": 1561
+    "sha256": "B8225EB082A67DB7C88A9CD0C186D55CDFE9794BF8C348F23C4FD81DA6F5FBBF",
+    "size": 1921
   },
   {
     "path": "Tests/Test-StaticPackage.ps1",

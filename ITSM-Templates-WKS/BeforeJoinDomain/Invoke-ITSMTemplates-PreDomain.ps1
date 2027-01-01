@@ -33,23 +33,8 @@ try {
         'Appearance\Register-UserAppearanceActiveSetup.ps1',
         'WSUS\Install-CorporateCARoot.ps1'
     )) { Invoke-WksChild ('Assets\Scripts\'+$step) }
-    if ($Config.Homepage) {
-        foreach ($browser in 'Microsoft\Edge','Google\Chrome') {
-            $key='HKLM:\SOFTWARE\Policies\'+$browser
-            Write-WksRegistry $key HomepageLocation $Config.Homepage String
-            Write-WksRegistry $key HomepageIsNewTabPage 0
-            Write-WksRegistry $key ShowHomeButton 1
-        }
-    }
+    Invoke-WksChild 'Assets\Scripts\AllGeneralConfigs\Set-ProfileRegistryPolicies.ps1'
     if ($Config.WsusUrl) {
-        $wu='HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
-        Write-WksRegistry $wu WUServer $Config.WsusUrl String
-        Write-WksRegistry $wu WUStatusServer $Config.WsusUrl String
-        Write-WksRegistry (Join-Path $wu 'AU') UseWUServer 1
-        if ($Config.WsusTargetGroup) {
-            Write-WksRegistry $wu TargetGroupEnabled 1
-            Write-WksRegistry $wu TargetGroup $Config.WsusTargetGroup String
-        }
         Invoke-WksChild 'Assets\Scripts\WSUS\Initialize-WSUSClientIdentity.ps1'
         Invoke-WksChild 'Assets\Scripts\WSUS\Invoke-WSUSClientDetection.ps1'
     }

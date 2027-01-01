@@ -44,7 +44,7 @@ function Get-WksProfile {
     }
     if ($p.SchemaVersion -ne 1 -or $p.HostnameLength -lt 1 -or $p.HostnameLength -gt 15) { throw 'Unsupported profile schema or hostname length.' }
     if ($p.ExpectedForest -notmatch '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$') { throw 'ExpectedForest must be a DNS domain name.' }
-    foreach ($name in 'Homepage','WsusUrl') {
+    foreach ($name in 'Homepage','WsusUrl','SupportUrl') {
         if ($p.$name) {
             $uri = $null
             if (-not [uri]::TryCreate($p.$name,[UriKind]::Absolute,[ref]$uri) -or $uri.Scheme -ne 'https' -or $uri.UserInfo) { throw "$name must be an HTTPS URL without credentials." }
@@ -69,6 +69,19 @@ function Get-WksProfile {
     if ($p.InitializeWsusIdentity -and -not $p.WsusUrl) { throw 'WSUS identity initialization requires a configured WSUS endpoint.' }
     if ($p.RunWsusDetection -and -not $p.WsusUrl) { throw 'WSUS detection requires a configured WSUS endpoint.' }
     if ($p.LegacyApplicationPath -and ($p.LegacyApplicationGroupSid -notmatch '^S-1-5-21-(\d+-){3}\d+$' -or -not [IO.Path]::IsPathRooted($p.LegacyApplicationPath))) { throw 'Application ACL requires an absolute path and explicit AD group SID.' }
+    if ($p.EnableLockScreenPolicy -and -not $p.EnableBranding) { throw 'Lock screen requires branding assets.' }
+    if ($p.ApplyWsusSchedule -and (-not $p.WsusUrl -or $p.WsusScheduledInstallTime -notin (0..23) -or $p.WsusDetectionFrequencyHours -notin (1..22))) { throw 'Invalid WSUS schedule or missing endpoint.' }
+    foreach ($collection in 'DesktopPortals','DesktopApplications','DesktopShares') {
+        foreach ($entry in @($p.$collection)) {
+            if ($null -eq $entry -or $entry.Name -notmatch '^[A-Za-z0-9][A-Za-z0-9 ._-]{0,79}$' -or $entry.Name -match '[. ]$') { throw "Invalid shortcut name in $collection." }
+            if ($collection -eq 'DesktopPortals') {
+                $uri=$null
+                if (-not [uri]::TryCreate($entry.Target,[UriKind]::Absolute,[ref]$uri) -or $uri.Scheme -ne 'https' -or $uri.UserInfo -or $entry.Target -match '[\r\n]') { throw 'Portal must be HTTPS without credentials.' }
+            } elseif ($collection -eq 'DesktopShares') {
+                if ($entry.Target -notmatch '^\\\\[^\\]+\\[^\\]+') { throw 'Share must be an authorized UNC path.' }
+            } elseif ($entry.Target -notmatch '^[A-Za-z]:\\' -or [IO.Path]::GetExtension($entry.Target) -ine '.exe') { throw 'Application must be an absolute EXE path.' }
+        }
+    }
     return $p
 }
 function Assert-WksAdministrator {

@@ -1,0 +1,24 @@
+{
+  "DesktopPortals": [
+    {
+      "Name": "Service Desk",
+      "Target": "https://support.example"
+    },
+    {
+      "Name": "Intranet",
+      "Target": "https://portal.example"
+    }
+  ],
+  "DesktopApplications": [
+    {
+      "Name": "Notepad",
+      "Target": "C:\\Windows\\System32\\notepad.exe"
+    }
+  ],
+  "DesktopShares": [
+    {
+      "Name": "Corporate Files",
+      "Target": "\\\\files.example\\Shared"
+    }
+  ]
+}

@@ -20,5 +20,15 @@
   "WsusTargetGroup": "",
   "InitializeWsusIdentity": false,
   "RunWsusDetection": false,
-  "HostnameLength": 15
+  "HostnameLength": 15,
+  "RegisteredOwner": "BrazilianScriptGuy",
+  "SupportUrl": "",
+  "EnableLockScreenPolicy": false,
+  "RestoreNativeAdminShares": false,
+  "ApplyWsusSchedule": false,
+  "WsusScheduledInstallTime": 12,
+  "WsusDetectionFrequencyHours": 12,
+  "DesktopPortals": [],
+  "DesktopApplications": [],
+  "DesktopShares": []
 }

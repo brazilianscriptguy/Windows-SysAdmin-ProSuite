@@ -90,6 +90,17 @@ Neither domain joining nor unjoining is performed by this provisioning pipeline.
 
 [![Test Plan](https://img.shields.io/badge/Test%20Plan-3978AD?style=for-the-badge)](Tests/README.md) [![Migration Notes](https://img.shields.io/badge/Migration%20Notes-3978AD?style=for-the-badge)](Assets/MainDocs/Migration-Guide.md)
 
+## Operational Documentation
+
+| Reference | Purpose |
+| --- | --- |
+| [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | Ten-unit US-English operational guide · [PDF](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.pdf) · [DOCX](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.docx) |
+| [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [PDF](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
+| [![File Reconciliation](https://img.shields.io/badge/File%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/File-Migration-Reconciliation.csv) | Disposition of all 129 source files |
+| [![Registry Reconciliation](https://img.shields.io/badge/Registry%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/Registry-Policy-Reconciliation.csv) | Inventory of 71 original directives |
+| [![Appearance Builder](https://img.shields.io/badge/Appearance%20Builder-3978AD?style=for-the-badge)](Assets/Themes/Build-PublicAppearanceAssets.ps1) | Generate neutral public images and a Windows theme cabinet locally |
+| [![Desktop Profile](https://img.shields.io/badge/Desktop%20Profile-3978AD?style=for-the-badge)](Config/DesktopPayload.example.json) | Examples for application, web and shared-folder shortcuts |
+
 ## Standalone Support
 
 The existing independent utilities remain isolated from the deployment workflow. The retired security-reducing tools are not executable in the active module.

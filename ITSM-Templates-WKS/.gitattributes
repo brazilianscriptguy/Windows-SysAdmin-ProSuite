@@ -1,2 +1,2 @@
-# Registry exports use ASCII CRLF; preserve exact manifest bytes.
-*.reg -text
+# Preserve exact bytes for SHA-256 validation on all platforms.
+* -text

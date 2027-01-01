@@ -1,0 +1,14 @@
+Windows Registry Editor Version 5.00
+
+; REFERENCE ONLY: never import this template. Use the approved profile and controller.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate]
+"WUServer"="https://wsus.example:8531"
+"WUStatusServer"="https://wsus.example:8531"
+"TargetGroupEnabled"=dword:00000001
+"TargetGroup"="Workstations"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU]
+"UseWUServer"=dword:00000001
+"AUOptions"=dword:00000004
+"ScheduledInstallTime"=dword:0000000c
+"DetectionFrequencyEnabled"=dword:00000001
+"DetectionFrequency"=dword:0000000c

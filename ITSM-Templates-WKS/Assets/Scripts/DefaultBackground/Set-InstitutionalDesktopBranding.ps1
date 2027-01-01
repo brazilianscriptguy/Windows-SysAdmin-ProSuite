@@ -14,9 +14,7 @@ try {
     New-WksBrandImage (Join-Path $dest 'wallpaperDefault.jpg') Wallpaper
     New-WksBrandImage (Join-Path $dest 'backgroundDefault.jpg') Wallpaper
     New-WksBrandImage (Join-Path $dest 'oemlogo.bmp') Logo 160
-    Write-WksRegistry 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation' Manufacturer $Config.Organization String
     Write-WksRegistry 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation' Logo (Join-Path $dest 'oemlogo.bmp') String
-    if ($Config.Homepage) { Write-WksRegistry 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation' SupportURL $Config.Homepage String }
     exit 0
 } catch {
     Write-Error $_ -ErrorAction Continue

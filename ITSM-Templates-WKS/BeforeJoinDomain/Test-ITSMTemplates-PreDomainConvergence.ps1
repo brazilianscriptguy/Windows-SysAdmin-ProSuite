@@ -37,6 +37,7 @@ try {
         $cert=[Security.Cryptography.X509Certificates.X509Certificate2]::new($Config.CertificatePath)
         if (-not (Test-Path -LiteralPath ("Cert:\LocalMachine\Root\"+$cert.Thumbprint))) { throw 'Expected CA is not trusted.' }
     }
+    Invoke-WksChild 'Assets\Scripts\AllGeneralConfigs\Set-ProfileRegistryPolicies.ps1' @('-AuditOnly')
     if ($Config.WsusUrl) {
         $wu='HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'
         Assert-RegistryValue $wu WUServer $Config.WsusUrl
@@ -54,10 +55,28 @@ try {
     }
     if ($Config.EnableDesktopPayload) {
         $source=Join-Path (Get-WksRoot) 'Assets\ModifyReg\UserDesktopFolders'
-        foreach ($file in Get-ChildItem -LiteralPath $source -File -Recurse | Where-Object { $_.Extension -in '.url','.lnk' }) {
+        foreach ($file in Get-ChildItem -LiteralPath $source -File -Recurse | Where-Object { ($_.Extension -in '.url','.lnk') -or ($_.Extension -eq '.md' -and $_.Directory.Name -eq 'IT Service Desk') }) {
             $destination=Join-Path (Join-Path $env:SystemDrive 'Users\Default\Desktop') ($file.FullName.Substring($source.Length).TrimStart('\'))
             if (-not (Test-Path -LiteralPath $destination) -or (Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $destination).Hash) { throw "Desktop payload mismatch: $destination" }
         }
+    }
+    if ($Config.EnableDesktopPayload) {
+        $desktop=Join-Path $env:SystemDrive 'Users\Default\Desktop'
+        foreach ($entry in @($Config.DesktopPortals)) {
+            $file=Join-Path $desktop ('My Corporate Web Portals\'+$entry.Name+'.url')
+            if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or -not ((Get-Content -LiteralPath $file) -contains ('URL='+$entry.Target))) { throw "Portal shortcut mismatch: $file" }
+        }
+        $shell=New-Object -ComObject WScript.Shell
+        try {
+            foreach ($group in 'DesktopApplications','DesktopShares') {
+                $folder=if ($group -eq 'DesktopApplications') {'My Shortcuts'} else {'Corporate Files'}
+                foreach ($entry in @($Config.$group)) {
+                    if ($group -eq 'DesktopApplications' -and -not (Test-Path -LiteralPath $entry.Target -PathType Leaf)) { continue }
+                    $file=Join-Path $desktop ($folder+'\'+$entry.Name+'.lnk')
+                    if (-not (Test-Path -LiteralPath $file -PathType Leaf) -or $shell.CreateShortcut($file).TargetPath -ine $entry.Target) { throw "Shortcut mismatch: $file" }
+                }
+            }
+        } finally { [void][Runtime.InteropServices.Marshal]::ReleaseComObject($shell) }
     }
     $configured=(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName').ComputerName
     if ($configured -cnotmatch ('^[A-Z0-9]{'+$Config.HostnameLength+'}$') -or $configured -match '^[0-9]+$') { throw 'Configured hostname does not meet policy.' }

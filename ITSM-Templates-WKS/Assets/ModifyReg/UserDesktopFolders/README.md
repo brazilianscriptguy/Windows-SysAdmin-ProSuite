@@ -1,2 +1,3 @@
 # Default User Desktop Payload
-Optional public example shortcuts for new profiles. Existing user desktops and profile shell folders are not replaced. Add organization-approved links to a managed package and regenerate its manifest; do not publish internal targets.
+
+Optional public examples for new profiles. Existing user desktops and profile shell folders are not replaced. Existing conflicting files are not overwritten. The public package includes web shortcuts and three English end-user guidance files. Copy the optional arrays from `Config/DesktopPayload.example.json` into an approved external deployment profile to generate application shortcuts (only for installed executables), web shortcuts and UNC share shortcuts. These do not create shares or grant access. Do not publish internal targets. Regenerate the manifest after approved payload changes.

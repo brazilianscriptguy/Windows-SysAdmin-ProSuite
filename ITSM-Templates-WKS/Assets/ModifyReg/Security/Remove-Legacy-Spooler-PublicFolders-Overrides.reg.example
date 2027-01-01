@@ -1,0 +1,9 @@
+Windows Registry Editor Version 5.00
+
+; REFERENCE ONLY: never import this template. Use the approved profile and controller.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows NT\Printers]
+"RegisterSpoolerRemoteRpcEndPoint"=-
+"DisableWebPnPDownload"=-
+"DisableRpcTcp"=-
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Explorer]
+"ForcePublicFoldersOffline"=-

@@ -1,0 +1,10 @@
+Windows Registry Editor Version 5.00
+
+; REFERENCE ONLY: never import this template. Use the approved profile and controller.
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion]
+"RegisteredOwner"="BrazilianScriptGuy"
+"RegisteredOrganization"="BrazilianScriptGuy"
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation]
+"Manufacturer"="Enterprise workstation"
+"SupportURL"="https://support.example"
+"Logo"="C:\\Program Files\\BrazilianScriptGuy\\ITSM-Templates-WKS\\Themes\\oemlogo.bmp"
