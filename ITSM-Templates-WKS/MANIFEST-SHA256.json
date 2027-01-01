@@ -40,19 +40,9 @@
     "size": 668
   },
   {
-    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.docx",
-    "sha256": "38AAA3055966899A730E939BF9747185870CAAFE070283EE958427B2A2B2B67E",
-    "size": 43425
-  },
-  {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md",
-    "sha256": "CC68AE29E0042B6B27A01F5B9C53AFA4FFECA4B4E03C402682D57A981230346B",
-    "size": 14179
-  },
-  {
-    "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.pdf",
-    "sha256": "70E0A9F2684D3A5A0C29857E4BD766BE289D99E58A934F8FF23D383977B6B5B6",
-    "size": 19256
+    "sha256": "ED400E83EDCE46021EA2F06FCEAE996E0A3ECF210CAAD7863C487787DD8D92A5",
+    "size": 100550
   },
   {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md",
@@ -65,9 +55,14 @@
     "size": 2745
   },
   {
-    "path": "Assets/MainDocs/CheckListOrigin/Operational-Guide.source.json",
-    "sha256": "6D1ADF2C2BB198D2995EA4C72185A6BBCCCA93A6C3830BC0335789B46E07C3FC",
-    "size": 16514
+    "path": "Assets/MainDocs/CheckListOrigin/JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx",
+    "sha256": "92DC40AE34A1B7985EFE1B537388838065BA2758717219CE56A17A93A14E1313",
+    "size": 64090
+  },
+  {
+    "path": "Assets/MainDocs/CheckListOrigin/JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
+    "sha256": "1B32F941C453F81BA71A566898CCDB8E5CADDC03379C1CDDEA60EA3C576E65F8",
+    "size": 1035470
   },
   {
     "path": "Assets/MainDocs/DefaultUsersAccountImages/README.md",
@@ -81,8 +76,8 @@
   },
   {
     "path": "Assets/MainDocs/Migration-Guide.md",
-    "sha256": "9FA7C50D72AA012FB622836DF9992CE3AB48973022BD34AFFCFE292244994195",
-    "size": 3518
+    "sha256": "07A1F288E448B70EEC7C7E94E7B333272A4AF33741281D5F2E6A4EC59FA6D443",
+    "size": 4118
   },
   {
     "path": "Assets/MainDocs/Registry-Policy-Reconciliation.csv",
@@ -365,14 +360,19 @@
     "size": 5440
   },
   {
+    "path": "JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
+    "sha256": "1B32F941C453F81BA71A566898CCDB8E5CADDC03379C1CDDEA60EA3C576E65F8",
+    "size": 1035470
+  },
+  {
     "path": "PREPARATION-ITSM-Templates-L1.html",
     "sha256": "52F636931D7B34E79CA6FF3FD5D3B89EDF41DDD84C93353747D4804AD6B49366",
     "size": 3346
   },
   {
     "path": "README.md",
-    "sha256": "48D8A11C5BD00529E50FF89C6ED29AC072B4AD6815D19125314FDC550649FDB6",
-    "size": 9601
+    "sha256": "724E2A230C9831E12C14D009AD0108E5E7CA97A7AB72D4F67ABED3FEE39E75CE",
+    "size": 9816
   },
   {
     "path": "Tests/README.md",
