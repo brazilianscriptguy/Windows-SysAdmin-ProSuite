@@ -119,6 +119,7 @@ All notable repository changes are documented in this file.
 - Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 - Update print statement from 'Hello' to 'Goodbye' (`09964b8`)
+- publish reconciled 2027.02 operational guide (`69c39fd`)
 
 ### Security
 
@@ -250,6 +251,7 @@ All notable repository changes are documented in this file.
 - Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 - Update print statement from 'Hello' to 'Goodbye' (`09964b8`)
+- publish reconciled 2027.02 operational guide (`69c39fd`)
 
 ### Security
 
@@ -306,6 +308,7 @@ All notable repository changes are documented in this file.
 - Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
 - Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
+- publish reconciled 2027.02 operational guide (`69c39fd`)
 
 ### Security
 
