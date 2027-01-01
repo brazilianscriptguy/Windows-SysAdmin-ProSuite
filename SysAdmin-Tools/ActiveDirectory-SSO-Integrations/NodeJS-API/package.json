@@ -9,7 +9,7 @@
   "dependencies": {
     "express": "^4.18.2",
     "passport": "^0.6.0",
-    "passport-ldapauth": "^2.0.0",
+    "passport-ldapauth": "^3.0.1",
     "dotenv": "^16.0.3",
     "winston": "^3.8.1"
   }
