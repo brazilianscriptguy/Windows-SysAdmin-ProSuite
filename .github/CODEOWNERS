@@ -23,6 +23,9 @@
 /.gitattributes @brazilianscriptguy
 /.prettierrc @brazilianscriptguy
 /.prettierignore @brazilianscriptguy
+/.gitignore @brazilianscriptguy
+/.dockerignore @brazilianscriptguy
+/.npmignore @brazilianscriptguy
 
 # -----------------------------------------------------------------------------
 # Packaging, dependency, release, and repository identity metadata
@@ -33,6 +36,8 @@
 /CITATION.cff @brazilianscriptguy
 /CHANGELOG.md @brazilianscriptguy
 /LICENSE.txt @brazilianscriptguy
+/README.md @brazilianscriptguy
+/icon.png @brazilianscriptguy
 
 # -----------------------------------------------------------------------------
 # High-impact operational security domains

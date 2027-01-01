@@ -1,4 +1,4 @@
-name: Make and Update GitHub Releases (Weekly Cleanup + Rebuild)
+name: Make and Update GitHub Releases (Weekly Rebuild + Cleanup)
 
 on:
   workflow_dispatch: {}
@@ -11,161 +11,30 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  cleanup-github-releases:
-    name: Cleanup Old Managed Releases and Tags
+  prepare:
+    name: Resolve Managed Release Version
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Workflow "ownership" prefixes (only these will be touched)
-      MANAGED_TAG_PREFIXES: >-
-        ADCS-Management-Tools
-        AD-SSO-Integrations
-        All-Repository-Files
-        BlueTeam-Tools
-        Core-ScriptLibrary
-        GPO-Templates
-        ITSM-Templates-SVR
-        ITSM-Templates-WKS
-        ProSuite-Hub
-        READMEs-Files-Package
-        SysAdmin-Tools
-        WSUS-Management-Tools
-
+    timeout-minutes: 5
+    outputs:
+      suffix: ${{ steps.tag.outputs.suffix }}
     steps:
-      - name: Install GitHub CLI
+      - name: Resolve shared release suffix
+        id: tag
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y gh
-
-      - name: Verify GitHub CLI Auth
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh auth status
-
-      - name: Delete Matching Managed Releases
-        id: del_releases
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          repo="${GITHUB_REPOSITORY}"
-          owner="${repo%/*}"
-          name="${repo#*/}"
-
-          echo "Repository: ${repo}"
-          echo "Managed prefixes:"
-          for p in ${MANAGED_TAG_PREFIXES}; do
-            echo " - $p"
-          done
-
-          deleted=0
-
-          # Get ALL releases (paginated) and extract tag_name
-          mapfile -t release_tags < <(
-            gh api --paginate "repos/${owner}/${name}/releases?per_page=100" --jq '.[].tag_name'
-          )
-
-          if [[ "${#release_tags[@]}" -eq 0 ]]; then
-            echo "No releases found."
-            echo "deleted_releases=0" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          for tag in "${release_tags[@]}"; do
-            for prefix in ${MANAGED_TAG_PREFIXES}; do
-              # Delete ANY release whose tag_name begins with "<prefix>-"
-              if [[ "$tag" == "${prefix}-"* ]]; then
-                echo "Deleting release: ${tag}"
-                # IMPORTANT: release delete uses --repo to avoid "not a git repository"
-                gh release delete "${tag}" --yes --repo "${repo}" || true
-                deleted=$((deleted + 1))
-                break
-              fi
-            done
-          done
-
-          echo "Deleted releases: ${deleted}"
-          echo "deleted_releases=${deleted}" >> "$GITHUB_OUTPUT"
-
-      - name: Delete Matching Managed Tags
-        id: del_tags
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          repo="${GITHUB_REPOSITORY}"
-          owner="${repo%/*}"
-          name="${repo#*/}"
-
-          deleted=0
-
-          # Use git/matching-refs for reliable pagination over tag refs
-          for prefix in ${MANAGED_TAG_PREFIXES}; do
-            echo "Scanning tags for prefix: ${prefix}-"
-
-            mapfile -t refs < <(
-              gh api --paginate "repos/${owner}/${name}/git/matching-refs/tags/${prefix}-" --jq '.[].ref'
-            )
-
-            for ref in "${refs[@]}"; do
-              # ref like: refs/tags/<tagname>
-              tag="${ref#refs/tags/}"
-              echo "Deleting tag ref: ${ref}"
-
-              # NOTE: gh api has NO --repo flag. Always use full endpoint.
-              gh api -X DELETE "repos/${owner}/${name}/git/refs/tags/${tag}" >/dev/null 2>&1 || true
-              deleted=$((deleted + 1))
-            done
-          done
-
-          echo "Deleted tags: ${deleted}"
-          echo "deleted_tags=${deleted}" >> "$GITHUB_OUTPUT"
-
-      - name: Publish Cleanup Summary
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          del_rel="${{ steps.del_releases.outputs.deleted_releases || '0' }}"
-          del_tag="${{ steps.del_tags.outputs.deleted_tags || '0' }}"
-
-          {
-            echo "## Cleanup Old Managed Releases and Tags"
-            echo
-            echo "- **Workflow:** \`${{ github.workflow }}\`"
-            echo "- **Event:** \`${{ github.event_name }}\`"
-            echo "- **Ref:** \`${{ github.ref }}\`"
-            echo "- **Commit:** \`${{ github.sha }}\`"
-            echo
-            echo "### Results"
-            echo
-            echo "- **Deleted releases:** \`${del_rel}\`"
-            echo "- **Deleted tags:** \`${del_tag}\`"
-            echo
-            echo "### Managed prefixes"
-            echo
-            echo '```text'
-            for p in ${MANAGED_TAG_PREFIXES}; do echo "$p"; done
-            echo '```'
-            echo
-            echo "### Notes"
-            echo "- Release deletions are best-effort (\`|| true\`) to avoid breaking weekly maintenance."
-            echo "- Tag deletions use REST endpoints and are paginated per prefix."
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "suffix=$(date -u +%Y%m%d)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
   update-github-releases:
     name: Rebuild Managed Releases
-    needs: cleanup-github-releases
+    needs: prepare
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 40
 
@@ -188,9 +57,10 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
           submodules: true
 
       - name: Install ZIP Utility
@@ -205,9 +75,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          short_sha="${GITHUB_SHA::7}"
-          date_tag="$(date -u +%Y%m%d)"
-          echo "version_tag=${{ matrix.release_name }}-${date_tag}-${short_sha}" >> "$GITHUB_OUTPUT"
+          echo "version_tag=${{ matrix.release_name }}-${{ needs.prepare.outputs.suffix }}" >> "$GITHUB_OUTPUT"
 
       - name: Build Release Artifact
         shell: bash
@@ -224,6 +92,8 @@ jobs:
             [[ -f LICENSE.txt ]] && cp LICENSE.txt temp/ || true
             [[ -f LICENSE ]] && cp LICENSE temp/ || true
             [[ -f CHANGELOG.md ]] && cp CHANGELOG.md temp/ || true
+            [[ -f CITATION.cff ]] && cp CITATION.cff temp/ || true
+            [[ -f icon.png ]] && cp icon.png temp/ || true
           }
 
           case "$RELEASE_NAME" in
@@ -243,16 +113,20 @@ jobs:
 
             READMEs-Files-Package)
               [[ -f README.md ]] && cp README.md temp/main-README.md || true
-              find . -type f -iname "README.md" ! -path "./README.md" | while read -r file; do
-                dir="$(dirname "$file")"
-                name="$(basename "$dir")"
-                cp "$file" "temp/${name}-README.md"
-              done
+              while IFS= read -r -d '' file; do
+                [[ "$file" == "README.md" ]] && continue
+                name="$(basename "$(dirname "$file")")"
+                target="temp/${name}-README.md"
+                [[ ! -e "$target" ]] || { echo "::error::Duplicate README package name: $target"; exit 1; }
+                cp "$file" "$target"
+              done < <(git ls-files -z -- ':(icase,glob)**/README.md')
+              cp LICENSE.txt temp/
               ;;
 
             All-Repository-Files)
-              for dir in BlueTeam-Tools Core-ScriptLibrary ITSM-Templates-SVR ITSM-Templates-WKS SysAdmin-Tools; do
-                [[ -d "$dir" ]] && cp -r "$dir" temp/ || echo "::warning::Missing dir (skipped): $dir"
+              for dir in BlueTeam-Tools Core-ScriptLibrary ITSM-Templates-SVR ITSM-Templates-WKS ProSuite-Hub SysAdmin-Tools; do
+                [[ -d "$dir" ]] || { echo "::error::Missing dir: $dir"; exit 1; }
+                cp -r "$dir" temp/
               done
               copy_root_meta
               ;;
@@ -282,7 +156,7 @@ jobs:
           esac
 
           (cd temp && zip -r "../artifacts/${RELEASE_NAME}.zip" .)
-          sha256sum "artifacts/${RELEASE_NAME}.zip" > "artifacts/${RELEASE_NAME}.sha256.txt"
+          (cd artifacts && sha256sum "${RELEASE_NAME}.zip" > "${RELEASE_NAME}.sha256.txt" && sha256sum -c "${RELEASE_NAME}.sha256.txt")
 
       - name: Extract Changelog Section
         id: changelog
@@ -322,18 +196,21 @@ jobs:
           esac
 
           echo "source_url=${source_url}" >> "$GITHUB_OUTPUT"
-          echo "body<<EOF" >> "$GITHUB_OUTPUT"
+          delim="CHANGELOG_$(cat /proc/sys/kernel/random/uuid)"
+          echo "body<<${delim}" >> "$GITHUB_OUTPUT"
           echo "**Source:** ${source_url}" >> "$GITHUB_OUTPUT"
           echo >> "$GITHUB_OUTPUT"
           echo "$body" >> "$GITHUB_OUTPUT"
-          echo "EOF" >> "$GITHUB_OUTPUT"
+          echo "${delim}" >> "$GITHUB_OUTPUT"
 
       - name: Create or Update GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: ${{ steps.tag.outputs.version_tag }}
           name: ${{ steps.tag.outputs.version_tag }}
           body: ${{ steps.changelog.outputs.body }}
+          target_commitish: ${{ github.sha }}
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
           files: |
@@ -344,7 +221,7 @@ jobs:
 
       - name: Upload Build Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-${{ matrix.release_name }}
           path: |
@@ -354,6 +231,8 @@ jobs:
 
       - name: Publish Release Summary
         if: always()
+        env:
+          CHANGELOG_BODY: ${{ steps.changelog.outputs.body }}
         shell: bash
         run: |
           set -euo pipefail
@@ -388,16 +267,100 @@ jobs:
             echo
             echo "### Changelog"
             echo
-            if [[ -n "${{ steps.changelog.outputs.body }}" ]]; then
-              echo "${{ steps.changelog.outputs.body }}"
+            if [[ -n "$CHANGELOG_BODY" ]]; then
+              printf '%s\n' "$CHANGELOG_BODY"
             else
               echo "_No changelog section extracted._"
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
+  cleanup-github-releases:
+    name: Prune Older Generated Releases and Tags
+    needs: [prepare, update-github-releases]
+    if: github.ref == 'refs/heads/main' && needs.update-github-releases.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CURRENT_SUFFIX: ${{ needs.prepare.outputs.suffix }}
+      MANAGED_TAG_PREFIXES: >-
+        ADCS-Management-Tools
+        AD-SSO-Integrations
+        All-Repository-Files
+        BlueTeam-Tools
+        Core-ScriptLibrary
+        GPO-Templates
+        ITSM-Templates-SVR
+        ITSM-Templates-WKS
+        ProSuite-Hub
+        READMEs-Files-Package
+        SysAdmin-Tools
+        WSUS-Management-Tools
+
+    steps:
+      - name: Verify every replacement release and artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          for prefix in $MANAGED_TAG_PREFIXES; do
+            tag="$prefix-$CURRENT_SUFFIX"
+            gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets,isDraft,isPrerelease |
+              jq -e --arg zip "$prefix.zip" --arg sha "$prefix.sha256.txt" \
+                '(.isDraft == false) and (.isPrerelease == false) and
+                 ([.assets[].name] | (index($zip) != null) and (index($sha) != null))' > /dev/null
+          done
+
+      - name: Prune previously generated releases and tags
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Only the exact generated naming convention is eligible. Never prune the current replacement.
+          managed_old_tag() {
+            local tag="$1" prefix suffix
+            for prefix in $MANAGED_TAG_PREFIXES; do
+              if [[ "$tag" == "$prefix-"* ]]; then
+                suffix="${tag#"$prefix-"}"
+                [[ "$suffix" =~ ^[0-9]{8}-[a-f0-9]{7}$ && "$suffix" != "$CURRENT_SUFFIX" ]]
+                return
+              fi
+            done
+            return 1
+          }
+
+          releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft == false and .prerelease == false) | .tag_name')"
+          deleted_releases=0
+          deleted_tags=0
+          while IFS= read -r tag; do
+            if managed_old_tag "$tag"; then
+              gh release delete "$tag" --yes --repo "$GITHUB_REPOSITORY"
+              deleted_releases=$((deleted_releases + 1))
+            fi
+          done <<< "$releases"
+
+          # Retain all tags which still have a release (including drafts and prereleases).
+          remaining="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
+          for prefix in $MANAGED_TAG_PREFIXES; do
+            refs="$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$prefix-" --jq '.[].ref')"
+            while IFS= read -r ref; do
+              tag="${ref#refs/tags/}"
+              if managed_old_tag "$tag" && ! grep -Fxq -- "$tag" <<< "$remaining"; then
+                gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" > /dev/null
+                deleted_tags=$((deleted_tags + 1))
+              fi
+            done <<< "$refs"
+          done
+          {
+            echo "## Managed Release Cleanup"
+            echo "Confirmed replacement suffix: $CURRENT_SUFFIX"
+            echo "Deleted older releases: $deleted_releases"
+            echo "Deleted older tags: $deleted_tags"
+          } >> "$GITHUB_STEP_SUMMARY"
+
   summary:
     name: Weekly Release Maintenance Summary
-    needs: [cleanup-github-releases, update-github-releases]
+    needs: [prepare, update-github-releases, cleanup-github-releases]
     runs-on: ubuntu-latest
     if: always()
     steps:
@@ -413,6 +376,6 @@ jobs:
             echo "- **Rebuild job:** **${{ needs.update-github-releases.result }}**"
             echo
             echo "### Notes"
-            echo "- Cleanup deletes only managed prefixes."
+            echo "- Cleanup runs only after every replacement release succeeds and expected assets are verified. It prunes only older generated tags."
             echo "- Each matrix leg publishes its own release summary with tag, artifact size, SHA256, and changelog."
           } >> "$GITHUB_STEP_SUMMARY"

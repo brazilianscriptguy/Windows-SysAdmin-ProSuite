@@ -10,14 +10,14 @@ body:
     value: 'Use this form for reproducible defects or regressions.
 
 
-      Do **not** report security vulnerabilities publicly. Use the repository''s private Security Advisory channel instead.
+      Do **not** report security vulnerabilities publicly. Follow the repository''s Security Policy for private reporting instead.
       Remove credentials, tokens, private keys, personal data, host secrets, and other sensitive information from logs and
       screenshots.'
 - type: dropdown
   id: component
   attributes:
     label: Affected component
-    description: Select the primary module or distribution affected by the issue.
+    description: Select the primary module or distribution affected by the issue. For BlueTeam, specify the submodule in the path field.
     options:
     - ADCS-Management-Tools
     - AD-SSO-Integrations
@@ -40,7 +40,7 @@ body:
   attributes:
     label: Affected script, workflow, or repository path
     description: Provide the repository-relative path when known.
-    placeholder: SysAdmin-Tools/WSUS-Management-Tools/Example.ps1
+    placeholder: BlueTeam-Tools/Integrated-Forensic-Toolset/Example.ps1
   validations:
     required: false
 - type: textarea

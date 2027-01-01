@@ -13,7 +13,7 @@ body:
   id: component
   attributes:
     label: Target component
-    description: Select the module or repository area that should own the capability.
+    description: Select the module or repository area that should own the capability. For BlueTeam, specify the submodule in the path field.
     options:
     - ADCS-Management-Tools
     - AD-SSO-Integrations
@@ -31,6 +31,14 @@ body:
     - Not sure / Other
   validations:
     required: true
+- type: input
+  id: affected_path
+  attributes:
+    label: Related repository path
+    description: Identify the script, workflow, or BlueTeam submodule when known.
+    placeholder: BlueTeam-Tools/Integrated-Forensic-Toolset/Example.ps1
+  validations:
+    required: false
 - type: textarea
   id: problem
   attributes:

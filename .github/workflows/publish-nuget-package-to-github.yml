@@ -9,7 +9,7 @@ on:
         type: string
 
 concurrency:
-  group: publish-nuget-${{ github.ref }}
+  group: publish-nuget
   cancel-in-progress: false
 
 permissions:
@@ -19,6 +19,7 @@ permissions:
 jobs:
   publish-nuget:
     name: Publish NuGet Package (GitHub Packages)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -30,32 +31,34 @@ jobs:
       NUGET_SOURCE: "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
 
     steps:
-      - name: Checkout Repository Repository
-        uses: actions/checkout@v7
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
           submodules: recursive
 
       - name: ️ Resolve package version (manual input)
         id: ver
+        env:
+          PACKAGE_VERSION: ${{ inputs.version }}
         shell: bash
         run: |
           set -euo pipefail
 
-          ver="${{ github.event.inputs.version }}"
+          ver="$PACKAGE_VERSION"
 
           if [[ -z "${ver:-}" ]]; then
             echo "::error::Missing required input: version"
             exit 1
           fi
 
-          # Accept 1.2.3, also allow prerelease/build: 1.2.3-rc.1
-          if ! [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
-            echo "::error::Invalid version: '$ver'. Expected MAJOR.MINOR.PATCH (optionally -prerelease)."
+          # Accept 1.2.3 or a prerelease such as 1.2.3-rc.1.
+          if ! [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::Expected MAJOR.MINOR.PATCH (optionally -prerelease)."
             exit 1
           fi
 
-          echo "tag=" >> "$GITHUB_OUTPUT"
           echo "version=$ver" >> "$GITHUB_OUTPUT"
           echo "Resolved version: $ver"
 
@@ -84,6 +87,7 @@ jobs:
           [[ -f "$nuspec" ]] || { echo "::error file=$nuspec::$nuspec not found"; exit 1; }
           [[ -f "README.md" ]] || { echo "::error file=README.md::README.md not found"; exit 1; }
           [[ -f "LICENSE.txt" ]] || { echo "::error file=LICENSE.txt::LICENSE.txt not found"; exit 1; }
+          [[ -f "CHANGELOG.md" && -f "CITATION.cff" ]] || { echo "::error::Missing release metadata."; exit 1; }
           [[ -f "icon.png" ]] || { echo "::error file=icon.png::icon.png not found (required by <icon> in nuspec)"; exit 1; }
 
       - name: Prepare and stage files
@@ -94,12 +98,13 @@ jobs:
           mkdir -p "${OUT_DIR}" "${STAGE_DIR}"
           nuspec="${PKG_ID}.nuspec"
 
-          for dir in BlueTeam-Tools Core-ScriptLibrary ITSM-Templates-SVR ITSM-Templates-WKS SysAdmin-Tools; do
+          for dir in BlueTeam-Tools Core-ScriptLibrary ITSM-Templates-SVR ITSM-Templates-WKS ProSuite-Hub SysAdmin-Tools; do
             if [[ -d "$dir" ]]; then
               mkdir -p "${STAGE_DIR}/${dir}"
               cp -r "${dir}/." "${STAGE_DIR}/${dir}/"
             else
-              echo "::notice::Skipping missing directory: $dir"
+              echo "::error::Required module missing: $dir"
+              exit 1
             fi
           done
 
@@ -107,8 +112,11 @@ jobs:
           cp README.md "${STAGE_DIR}/README.md"
           cp LICENSE.txt "${STAGE_DIR}/LICENSE.txt"
           cp icon.png "${STAGE_DIR}/icon.png"
+          cp CHANGELOG.md CITATION.cff "${STAGE_DIR}/"
 
-      - name: ️ Patch .nuspec version to input version
+      - name: Patch .nuspec version to input version
+        env:
+          PACKAGE_VERSION: ${{ steps.ver.outputs.version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -116,13 +124,15 @@ jobs:
           NS="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd"
 
           xmlstarlet ed -P -L -N n="$NS" \
-            -u "//n:package/n:metadata/n:version" -v "${{ steps.ver.outputs.version }}" \
+            -u "//n:package/n:metadata/n:version" -v "$PACKAGE_VERSION" \
             "$nuspec"
 
-          echo "Nuspec version patched to: ${{ steps.ver.outputs.version }}"
+          echo "Nuspec version patched to: $PACKAGE_VERSION"
           xmlstarlet sel -N n="$NS" -t -v "normalize-space(//n:package/n:metadata/n:version)" "$nuspec" && echo ""
 
       - name: Validate .nuspec metadata (readme / repository / license / icon)
+        env:
+          PACKAGE_VERSION: ${{ steps.ver.outputs.version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -153,7 +163,7 @@ jobs:
           [[ "$repo_type" == "git" ]] || { echo "::error file=${PKG_ID}.nuspec::Expected repository type=\"git\"."; exit 1; }
 
           echo "Validated nuspec metadata:"
-          echo " version: ${{ steps.ver.outputs.version }}"
+          echo " version: $PACKAGE_VERSION"
           echo " readme: $readme"
           echo " license: type=$license_type file=$license_file"
           echo " icon: $icon"
@@ -212,7 +222,7 @@ jobs:
 
       - name: Upload packages as artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nuget-packages-${{ steps.ver.outputs.version }}
           path: |

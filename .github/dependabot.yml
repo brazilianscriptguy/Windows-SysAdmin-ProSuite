@@ -1,11 +1,29 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# Dependency version updates; each manifest directory is verified in the repository.
+# Updates are reviewed through pull requests, not applied automatically.
 version: 2
 updates:
-  - package-ecosystem: "" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: "github-actions"
+    directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/NodeJS-API"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "pip"
+    directory: "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/Flask-API"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "composer"
+    directory: "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3

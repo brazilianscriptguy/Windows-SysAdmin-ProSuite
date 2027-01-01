@@ -50,26 +50,28 @@ permissions:
 
 jobs:
   prettier:
-    name: " Prettier Code Format Validation"
+    name: Prettier Code Format Validation
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     env:
-      # "true"  => report only (never fail CI)
+      # "true"  => report formatting issues; execution failures still fail
       # "false" => enforce formatting (fail CI on issues)
       ALLOW_WARNINGS: "true"
 
       # If Prettier is missing from devDependencies, CI can install a pinned version temporarily.
       BOOTSTRAP_PRETTIER_IF_MISSING: "true"
-      PRETTIER_VERSION: "3.3.3"
+      PRETTIER_VERSION: "3.2.5"
 
       PRETTIER_REPORT: "prettier-report.txt"
       PRETTIER_SUMMARY: "prettier-summary.md"
       NPM_DEBUG_LOG: "npm-debug.log"
 
     steps:
-      - name: " Checkout Repository Repository"
-        uses: actions/checkout@v7
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: " Detect Package Manager + Tooling"
         id: pm
@@ -94,7 +96,7 @@ jobs:
           fi
 
       - name: "️ Set Up Node.js (LTS) + Cache"
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "20"
           cache: "${{ steps.pm.outputs.manager }}"
@@ -110,18 +112,18 @@ jobs:
           if [[ "$mgr" == "pnpm" ]]; then
             corepack enable
             pnpm --version
-            pnpm install --frozen-lockfile
+            pnpm install --frozen-lockfile --ignore-scripts
           elif [[ "$mgr" == "yarn" ]]; then
             corepack enable
             yarn --version
             # Yarn Berry uses --immutable; Yarn classic ignores it but won't break
-            yarn install --immutable || yarn install
+            yarn install --immutable
           else
             if [[ -f package-lock.json ]]; then
-              npm ci
+              npm ci --ignore-scripts
             else
               echo "::warning::No lockfile found. Using 'npm install' (non-deterministic)."
-              npm install
+              npm install --ignore-scripts
             fi
           fi
 
@@ -145,7 +147,7 @@ jobs:
 
           echo "::notice::Prettier not found in node_modules. Bootstrapping Prettier v${PRETTIER_VERSION} for CI-only run."
           # CI-only install (runner workspace only; no commits)
-          npm install --no-save "prettier@${PRETTIER_VERSION}"
+          npm install --ignore-scripts --no-save "prettier@${PRETTIER_VERSION}"
 
           if [[ -x "node_modules/.bin/prettier" ]]; then
             echo "prettier_present=true" >> "$GITHUB_OUTPUT"
@@ -202,8 +204,14 @@ jobs:
 
           # Run local prettier directly (avoid npx ambiguity)
           set +e
-          cat prettier-files.txt | xargs -0 node_modules/.bin/prettier --ignore-unknown --check > "$report" 2>&1
-          ec="$?"
+          # Capture Prettier's native status instead of xargs' aggregate exit code.
+          mapfile -d '' -t files < prettier-files.txt
+          ec=0
+          for ((offset=0; offset<${#files[@]}; offset+=100)); do
+            node_modules/.bin/prettier --ignore-unknown --check -- "${files[@]:offset:100}" >> "$report" 2>&1
+            batch_status=$?
+            if (( batch_status > ec )); then ec="$batch_status"; fi
+          done
           set -e
 
           echo "exit_code=$ec" >> "$GITHUB_OUTPUT"
@@ -258,8 +266,10 @@ jobs:
               echo '```bash'
               echo 'npm i -D prettier'
               echo '```'
-            elif [[ "$exit_code" != "0" ]]; then
-              echo "️ Formatting issues detected."
+            elif [[ "$exit_code" != "0" && "$exit_code" != "1" ]]; then
+              echo "Prettier did not complete successfully; review the report."
+            elif [[ "$exit_code" == "1" ]]; then
+              echo "Formatting issues detected."
               echo
               echo "**Top 120 lines:**"
               echo
@@ -281,7 +291,7 @@ jobs:
 
       - name: " Upload Report Artifacts"
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: prettier-format-report
           path: |
@@ -297,18 +307,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${ALLOW_WARNINGS}" == "true" ]]; then
-            echo "ALLOW_WARNINGS=true -> report only mode. Passing."
-            exit 0
-          fi
-
           prettier_present="${{ steps.ensure_prettier.outputs.prettier_present }}"
           exit_code="${{ steps.run_prettier.outputs.exit_code }}"
 
           if [[ "${prettier_present}" != "true" ]]; then
-            echo " Enforced mode requires Prettier available in node_modules."
+            echo "::error::Prettier is not available; formatting was not checked."
             echo " Add it: npm i -D prettier"
             exit 1
+          fi
+
+          if [[ "$exit_code" != "0" && "$exit_code" != "1" ]]; then
+            echo "::error::Prettier execution failed or was incomplete."
+            exit 1
+          fi
+
+          if [[ "${ALLOW_WARNINGS}" == "true" ]]; then
+            echo "Report-only mode. Review formatting findings in artifacts."
+            exit 0
           fi
 
           if [[ "$exit_code" != "0" ]]; then

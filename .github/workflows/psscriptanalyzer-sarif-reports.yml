@@ -8,6 +8,7 @@ on:
       - "**/*.psm1"
       - "**/*.psd1"
       - ".psscriptanalyzer.psd1"
+      - ".psscriptanalyzer.json"
       - ".github/workflows/psscriptanalyzer-sarif-reports.yml"
   pull_request:
     branches: [main, develop]
@@ -16,6 +17,7 @@ on:
       - "**/*.psm1"
       - "**/*.psd1"
       - ".psscriptanalyzer.psd1"
+      - ".psscriptanalyzer.json"
       - ".github/workflows/psscriptanalyzer-sarif-reports.yml"
   workflow_dispatch:
 
@@ -58,14 +60,13 @@ jobs:
       PRUNE_DIR_REGEX: '(?i)[\\/](\.git|node_modules|dist|build|artifacts|\.next)[\\/]'
       SARIF_CATEGORY: "powershell/psscriptanalyzer"
 
-      # UI wrapper naming conventions (suppress ShouldProcess noise ONLY for these wrappers)
-      UI_WRAPPER_FN_REGEX: '^(Show-|New-.*(Form|Dialog|Window)$|Initialize-.*(UI|Form)$|Update-.*UI$|Refresh-.*UI$|Set-.*(UI|Form)$)'
 
     steps:
-      - name: Checkout Repository Repository (Sparse)
-        uses: actions/checkout@v7
+      - name: Checkout Repository (Sparse)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             BlueTeam-Tools
@@ -139,7 +140,7 @@ jobs:
           exit 0
 
       - name: Cache PowerShell modules
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             ~\Documents\PowerShell\Modules
@@ -300,6 +301,7 @@ jobs:
           exit 0
 
       - name: Run PSScriptAnalyzer + Build Reports (REPORT ONLY)
+        id: analyze
         if: always()
         shell: pwsh
         run: |
@@ -346,19 +348,25 @@ jobs:
           $useSettings  = (Test-Path $settingsPath)
           $settingsArgs = @{}
           if ($useSettings) { $settingsArgs['Settings'] = $settingsPath }
+          $complete = $true
+          if (-not $useSettings -or $count -eq 0 -or -not (Get-Command Invoke-ScriptAnalyzer -ErrorAction SilentlyContinue)) {
+            $complete = $false
+            'Analysis incomplete: missing settings, analyzer, or source files.' | Add-Content -Encoding UTF8 $failOut
+          }
 
           $results = @()
           try {
-            if ($count -gt 0) {
+            if ($complete) {
               $paths = @($files | ForEach-Object { [string]$_.FullName })
               $all = New-Object System.Collections.Generic.List[object]
 
               foreach ($p in $paths) {
                 if ([string]::IsNullOrWhiteSpace($p)) { continue }
                 try {
-                  $r = Invoke-ScriptAnalyzer -Path $p -Recurse:$false @settingsArgs
+                  $r = Invoke-ScriptAnalyzer -Path $p -Recurse:$false @settingsArgs -ErrorAction Stop
                   if ($r) { foreach ($item in @($r)) { $all.Add($item) } }
                 } catch {
+                  $complete = $false
                   $_ | Out-String | Add-Content -Encoding UTF8 $failOut
                 }
               }
@@ -366,58 +374,16 @@ jobs:
               $results = $all.ToArray()
             }
           } catch {
+            $complete = $false
             $_ | Out-String | Add-Content -Encoding UTF8 $failOut
             $results = @()
           }
 
           if (-not $results) { $results = @() }
 
-          # Corporate-defensible suppression: suppress ShouldProcess only inside UI wrapper function names
-          $uiWrapperRx = [regex]::new($env:UI_WRAPPER_FN_REGEX, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
-
-          function Get-ContainingFunctionName {
-            param(
-              [Parameter(Mandatory=$true)][string]$Path,
-              [Parameter(Mandatory=$true)][int]$Line
-            )
-            try {
-              if (-not (Test-Path $Path)) { return $null }
-              $lines = Get-Content -LiteralPath $Path -ErrorAction Stop
-              if ($Line -lt 1 -or $Line -gt $lines.Count) { return $null }
-              for ($i = $Line; $i -ge 1; $i--) {
-                $t = $lines[$i-1]
-                if ($t -match '^\s*function\s+([A-Za-z_][\w\-]*)\s*(\(|\{|\s)') {
-                  return $Matches[1]
-                }
-              }
-              return $null
-            } catch { return $null }
-          }
-
-          $filtered = New-Object System.Collections.Generic.List[object]
-          foreach ($r in @($results)) {
-            if ([string]$r.RuleName -ne 'PSUseShouldProcessForStateChangingFunctions') {
-              $filtered.Add($r)
-              continue
-            }
-
-            $scriptPath = [string]$r.ScriptName
-            $lineNum    = 0
-            try { $lineNum = [int]$r.Line } catch { $lineNum = 0 }
-
-            $fn = $null
-            if (-not [string]::IsNullOrWhiteSpace($scriptPath) -and $lineNum -gt 0) {
-              $fn = Get-ContainingFunctionName -Path $scriptPath -Line $lineNum
-            }
-
-            if ($fn -and $uiWrapperRx.IsMatch($fn)) { continue }
-            $filtered.Add($r)
-          }
-
-          $results = $filtered.ToArray()
-
+          # Preserve all analyzer findings. Review narrowly justified suppressions in source, not by function-name heuristic.
           # Reports
-          $results | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $jsonOut
+          ConvertTo-Json -InputObject @($results) -Depth 8 | Set-Content -Encoding UTF8 $jsonOut
           $results | Select-Object RuleName, Severity, Message, ScriptName, Line, Column |
             Export-Csv -Path $csvOut -NoTypeInformation -Encoding UTF8
 
@@ -427,7 +393,8 @@ jobs:
           $md = New-Object System.Collections.Generic.List[string]
           $md.Add("# PSScriptAnalyzer Report (Report-Only)")
           $md.Add("")
-          $md.Add("Files scanned: $count")
+          $md.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
+          $md.Add("Files selected: $count")
           $md.Add("Settings file used: $useSettings ($($env:SETTINGS_FILE))")
           $md.Add("Total findings: $(@($results).Count)")
           $md.Add("")
@@ -449,7 +416,8 @@ jobs:
 
           $summary = New-Object System.Collections.Generic.List[string]
           $summary.Add("PSScriptAnalyzer (Report-Only)")
-          $summary.Add("Files scanned: $count")
+          $summary.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
+          $summary.Add("Files selected: $count")
           $summary.Add("Settings file used: $useSettings ($($env:SETTINGS_FILE))")
           $summary.Add("Total findings: $(@($results).Count)")
           foreach ($g in $bySev) { $summary.Add("  $($g.Name): $($g.Count)") }
@@ -485,7 +453,7 @@ jobs:
             foreach ($r in $results) {
               $scriptRel = [string]$r.ScriptName
               if (-not [string]::IsNullOrWhiteSpace($scriptRel)) {
-                $scriptRel = $scriptRel.Replace("$env:GITHUB_WORKSPACE\", '').Replace("$env:GITHUB_WORKSPACE/", '')
+                $scriptRel = $scriptRel.Replace("$env:GITHUB_WORKSPACE\", '').Replace("$env:GITHUB_WORKSPACE/", '').Replace('\', '/')
               }
 
               $sarif.runs[0].results += @{
@@ -497,8 +465,8 @@ jobs:
                     physicalLocation = @{
                       artifactLocation = @{ uri = $scriptRel }
                       region           = @{
-                        startLine   = [int]$r.Line
-                        startColumn = [int]$r.Column
+                        startLine   = [Math]::Max(1, [int]$r.Line)
+                        startColumn = [Math]::Max(1, [int]$r.Column)
                       }
                     }
                   }
@@ -508,9 +476,15 @@ jobs:
 
             $sarif | ConvertTo-Json -Depth 12 | Set-Content -Encoding UTF8 $sarifOut
           } catch {
+            $complete = $false
             $_ | Out-String | Add-Content -Encoding UTF8 $failOut
           }
 
+          "complete=$($complete.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          if (-not $complete) {
+            Remove-Item -LiteralPath $sarifOut -ErrorAction SilentlyContinue
+            Write-Warning "Incomplete analyzer execution; see $failOut. Findings are not certified."
+          }
           exit 0
 
       - name: Publish Workflow Summary
@@ -546,7 +520,7 @@ jobs:
             ""
             "**Event:** ``$($env:GITHUB_EVENT_NAME)``"
             "**Ref:** ``$($env:GITHUB_REF)``"
-            "**Findings:** $findings"
+            "**Findings:** $findings (review execution status below)"
             ""
             "### Summary"
             ""
@@ -577,38 +551,9 @@ jobs:
             "- ``$($env:OUT_DIR)/$($env:OUT_FAILTXT)``"
           ) | Add-Content -LiteralPath $summaryFile -Encoding UTF8
 
-      - name: Pre-upload diagnostics (ensure SARIF exists)
-        if: always()
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Continue'
-          $outDir   = Join-Path $env:GITHUB_WORKSPACE $env:OUT_DIR
-          $sarifOut = Join-Path $outDir $env:OUT_SARIF
-
-          Write-Host "GITHUB_WORKSPACE=$env:GITHUB_WORKSPACE"
-          Write-Host "OUT_DIR=$outDir"
-
-          if (Test-Path $outDir) {
-            Get-ChildItem -Recurse -Force $outDir | Format-Table FullName, Length
-          } else {
-            New-Item -ItemType Directory -Force -Path $outDir | Out-Null
-          }
-
-          if (-not (Test-Path $sarifOut)) {
-            Write-Host "SARIF missing - creating baseline now."
-            $baseline = @{
-              '$schema' = 'https://json.schemastore.org/sarif-2.1.0.json'
-              version   = '2.1.0'
-              runs      = @(@{ tool = @{ driver = @{ name = 'PSScriptAnalyzer'; version = '0' } }; results = @() })
-            }
-            $baseline | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $sarifOut
-          }
-
-          exit 0
-
       - name: Upload Static Analysis Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: powershell-lint-reports
           path: ${{ env.OUT_DIR }}/**
@@ -616,8 +561,14 @@ jobs:
           retention-days: 30
 
       - name: Upload SARIF to GitHub Code Scanning
-        if: always() && hashFiles(format('{0}/{1}', env.OUT_DIR, env.OUT_SARIF)) != ''
-        uses: github/codeql-action/upload-sarif@v4
+        if: always() && steps.analyze.outputs.complete == 'true' && hashFiles(format('{0}/{1}', env.OUT_DIR, env.OUT_SARIF)) != ''
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: ${{ env.OUT_DIR }}/${{ env.OUT_SARIF }}
           category: ${{ env.SARIF_CATEGORY }}
+
+      - name: Verify analyzer execution
+        if: always() && steps.analyze.outputs.complete != 'true'
+        shell: pwsh
+        run: |
+          throw 'PSScriptAnalyzer execution was incomplete; review the diagnostics artifact.'
