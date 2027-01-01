@@ -114,6 +114,8 @@ All notable repository changes are documented in this file.
 - Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
 - Update copyright year in LICENSE file (`fd30c75`)
 - Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
+- Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
+- Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 
 ### Security
 
@@ -240,6 +242,8 @@ All notable repository changes are documented in this file.
 - Updated applicable workstation automation assets, including `All-Certificates-Install.vbs`.
 - Aligned release packaging and CHANGELOG handling with the canonical distribution model.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
+- Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 
 ### Security
 
@@ -294,6 +298,8 @@ All notable repository changes are documented in this file.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
 - Harden all five AD GC integrations with CA-validated TLS (#103) (`d8c1a10`)
+- Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
+- Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 
 ### Security
 
