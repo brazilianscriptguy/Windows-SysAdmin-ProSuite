@@ -108,6 +108,7 @@ All notable repository changes are documented in this file.
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
+- promote Integrated-Forensic-Toolset to standalone module (#93) (`4bb6b9b`)
 
 ### Security
 
@@ -137,6 +138,7 @@ All notable repository changes are documented in this file.
 - Update EventID307-PrintingAudit.ps1 (`b818c06`)
 - Enhance printing audit script with share name and fixes (`8045470`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- promote Integrated-Forensic-Toolset to standalone module (#93) (`4bb6b9b`)
 
 ### Security
 
