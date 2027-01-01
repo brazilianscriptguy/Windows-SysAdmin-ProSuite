@@ -82,6 +82,7 @@ All notable repository changes are documented in this file.
 - Add Inventory-ADComputers-by-Domain PowerShell script (`f170a50`)
 - Delete SysAdmin-Tools/ActiveDirectory-Management/Inventory-ADDomainComputers.ps1 (`25e25ce`)
 - Add files via upload (`c2aa286`)
+- Add files via upload (`2fdc5dc`)
 
 ### Changed
 
@@ -237,6 +238,7 @@ All notable repository changes are documented in this file.
 - Added UX and desktop-layout standardization components where applicable.
 - Added suite-level README documentation covering deployment and operational usage.
 - Add files via upload (`c2aa286`)
+- Add files via upload (`2fdc5dc`)
 
 ### Changed
 
