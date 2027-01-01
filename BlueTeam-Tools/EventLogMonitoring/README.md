@@ -1,14 +1,38 @@
-## 🔵 BlueTeam-Tools: EventLog Monitoring Suite
+<div align="center">
+
+# EventLogMonitoring
 
 ### Log Analysis · Threat Detection · Audit Readiness
 
-[![BlueTeam](https://img.shields.io/badge/BlueTeam-Event%20Log%20Analysis-orange?style=for-the-badge\&logo=protonmail\&logoColor=white)]()
-[![PowerShell](https://img.shields.io/badge/PowerShell-Primary-5391FE?style=for-the-badge\&logo=powershell\&logoColor=white)]()
-[![Windows](https://img.shields.io/badge/Windows-Server%202019%20%7C%2010%20%7C%2011-0078D6?style=for-the-badge\&logo=windows\&logoColor=white)]()
-[![Forensics](https://img.shields.io/badge/Domain-Digital%20Forensics-black?style=for-the-badge)]()
-[![Security](https://img.shields.io/badge/Domain-Cybersecurity-critical?style=for-the-badge)]()
+[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools)
+
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools/EventLogMonitoring) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+
+</div>
+
+**Explore this documentation:**
+
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
+[![Core Capabilities](https://img.shields.io/badge/Core%20Capabilities-3978AD?style=flat-square)](#core-capabilities)
+[![Repository File Inventory](https://img.shields.io/badge/Repository%20File%20Inventory-3978AD?style=flat-square)](#repository-file-inventory)
+[![Windows Event IDs Covered by the Toolkit](https://img.shields.io/badge/Windows%20Event%20IDs%20Covered%20by%20the%20Toolkit-3978AD?style=flat-square)](#windows-event-ids-covered-by-the-toolkit)
+[![How to Use](https://img.shields.io/badge/How%20to%20Use-3978AD?style=flat-square)](#how-to-use)
+[![Technical Requirements](https://img.shields.io/badge/Technical%20Requirements-3978AD?style=flat-square)](#technical-requirements)
+[![Outputs](https://img.shields.io/badge/Outputs-3978AD?style=flat-square)](#outputs)
+[![Forensic Processing Architecture](https://img.shields.io/badge/Forensic%20Processing%20Architecture-3978AD?style=flat-square)](#forensic-processing-architecture)
+[![Supporting Material](https://img.shields.io/badge/Supporting%20Material-3978AD?style=flat-square)](#supporting-material)
+[![Operational Recommendations](https://img.shields.io/badge/Operational%20Recommendations-3978AD?style=flat-square)](#operational-recommendations)
+[![Intended Usage](https://img.shields.io/badge/Intended%20Usage-3978AD?style=flat-square)](#intended-usage)
+[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
+
+> [!IMPORTANT]
+> Preserve original EVTX files and exported evidence; work on verified copies, record collection scope and hash evidence where required. Treat decoded content and security logs as sensitive.
+
+<a name="overview"></a>
+
+## 🧭 Overview
 
 The **EventLogMonitoring** folder contains a forensic-oriented collection of **PowerShell scripts**, reference documentation, and support files designed to analyze and audit **Windows Event Logs (`.evtx`)**.
 
@@ -24,7 +48,9 @@ The toolkit prioritizes **forensic preservation, deterministic log parsing, and 
 
 ---
 
-# 🔎 Core Capabilities
+<a name="core-capabilities"></a>
+
+## 🔎 Core Capabilities
 
 The scripts support multiple operational security and forensic workflows:
 
@@ -48,36 +74,40 @@ All scripts are structured for **Windows Server 2019 environments using PowerShe
 
 ---
 
-# 📦 Repository File Inventory
+<a name="repository-file-inventory"></a>
+
+## 📦 Repository File Inventory
 
 | File                                                             | Purpose                                                                                                                |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **2017 - Audit of Event Logs - Master's Thesis.pdf**             | Academic reference related to Windows event log auditing and the conceptual foundation of the toolkit.                 |
-| **EventID-Count-AllEvtx-Events.ps1**                             | Counts all Event IDs across selected `.evtx` files and exports a frequency summary to `.csv`.                          |
-| **EventID1102-EventLogCleared.ps1**                              | Detects clearing of the Windows Security Event Log (Event ID 1102), often associated with anti-forensic activity.      |
-| **EventID307-PrintingAudit.ps1**                                 | Audits print activity using PrintService Operational logging and Event ID 307.                                         |
-| **EventID4624-4634-ADUserSessionAudit.ps1**                   | Correlates logon and logoff activity (Event IDs 4624 and 4634) to reconstruct user session timelines.                  |
-| **EventID4625-ADUserLoginAccountFailed.ps1**                     | Captures failed authentication attempts (Event ID 4625) with contextual failure information.                           |
-| **EventID4648-ExplicitCredentialsLogon.ps1**                     | Detects explicit credential usage (Event ID 4648), commonly linked to lateral movement attempts.                       |
-| **EventID4663-TrackingObjectDeletions.ps1**                      | Tracks object deletion activity via Event ID 4663 with deletion access masks.                                          |
-| **EventID4672-AdminPrivilegesAssigned.ps1**                      | Detects assignment of special administrative privileges during logon (Event ID 4672).                                  |
-| **EventID4698-ScheduledTaskCreated.ps1**                         | Detects scheduled task creation events (Event ID 4698), often associated with persistence techniques.                  |
-| **EventID4720to4756-PrivilegedAccessTracking.ps1**               | Monitors privileged account operations including account creation, deletion, group membership, and delegation changes. |
-| **EventID4768-KerberosTGTRequest.ps1**                           | Analyzes Kerberos Ticket Granting Ticket (TGT) request events (Event ID 4768).                                         |
-| **EventID4769-KerberosServiceTicket.ps1**                        | Analyzes Kerberos service ticket requests (Event ID 4769).                                                             |
-| **EventID4771-KerberosPreAuthFailed.ps1**                        | Detects Kerberos pre-authentication failures (Event ID 4771), often linked to password guessing attacks.               |
-| **EventID4800and4801-WorkstationLockStatus.ps1**                 | Records workstation lock and unlock activity to infer user presence and workstation usage.                             |
-| **EventID5136-5137and5141-ADChanges-and-ObjectDeletions.ps1**    | Audits Active Directory object modification, creation, and deletion events.                                            |
-| **EventID6005-6006-6008-6009-6013-1074-1076-SystemRestarts.ps1** | Attributes system startups, shutdowns, crashes, uptime events, and user-initiated restart operations.                  |
-| **EventID7045-ServiceInstalled.ps1**                             | Detects installation of new Windows services (Event ID 7045), commonly associated with persistence mechanisms.         |
-| **Extract-Evidences-FileServer-Tool.ps1** | Extracts forensic evidence from FileServer shares using NTFS permissions and Event ID 4663 access logs to identify access activity and involved files or folders. |
-| **Migrate-WinEvtStructure-Tool.ps1**                             | Migrates Windows Event Log storage structure and updates the associated registry configuration.                        |
+| `2017 - Audit of Event Logs - Master's Thesis.pdf` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/2017%20-%20Audit%20of%20Event%20Logs%20-%20Master's%20Thesis.pdf)             | Academic reference related to Windows event log auditing and the conceptual foundation of the toolkit.                 |
+| `EventID-Count-AllEvtx-Events.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID-Count-AllEvtx-Events.ps1)                             | Counts all Event IDs across selected `.evtx` files and exports a frequency summary to `.csv`.                          |
+| `EventID1102-EventLogCleared.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID1102-EventLogCleared.ps1)                              | Detects clearing of the Windows Security Event Log (Event ID 1102), often associated with anti-forensic activity.      |
+| `EventID307-PrintingAudit.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID307-PrintingAudit.ps1)                                 | Audits print activity using PrintService Operational logging and Event ID 307.                                         |
+| `EventID4624-4634-ADUserSessionAudit.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4624-4634-ADUserSessionAudit.ps1)                   | Correlates logon and logoff activity (Event IDs 4624 and 4634) to reconstruct user session timelines.                  |
+| `EventID4625-ADUserLoginAccountFailed.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4625-ADUserLoginAccountFailed.ps1)                     | Captures failed authentication attempts (Event ID 4625) with contextual failure information.                           |
+| `EventID4648-ExplicitCredentialsLogon.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4648-ExplicitCredentialsLogon.ps1)                     | Detects explicit credential usage (Event ID 4648), commonly linked to lateral movement attempts.                       |
+| `EventID4663-TrackingObjectDeletions.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4663-TrackingObjectDeletions.ps1)                      | Tracks object deletion activity via Event ID 4663 with deletion access masks.                                          |
+| `EventID4672-AdminPrivilegesAssigned.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4672-AdminPrivilegesAssigned.ps1)                      | Detects assignment of special administrative privileges during logon (Event ID 4672).                                  |
+| `EventID4698-ScheduledTaskCreated.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4698-ScheduledTaskCreated.ps1)                         | Detects scheduled task creation events (Event ID 4698), often associated with persistence techniques.                  |
+| `EventID4720to4756-PrivilegedAccessTracking.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4720to4756-PrivilegedAccessTracking.ps1)               | Monitors privileged account operations including account creation, deletion, group membership, and delegation changes. |
+| `EventID4768-KerberosTGTRequest.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4768-KerberosTGTRequest.ps1)                           | Analyzes Kerberos Ticket Granting Ticket (TGT) request events (Event ID 4768).                                         |
+| `EventID4769-KerberosServiceTicket.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4769-KerberosServiceTicket.ps1)                        | Analyzes Kerberos service ticket requests (Event ID 4769).                                                             |
+| `EventID4771-KerberosPreAuthFailed.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4771-KerberosPreAuthFailed.ps1)                        | Detects Kerberos pre-authentication failures (Event ID 4771), often linked to password guessing attacks.               |
+| `EventID4800and4801-WorkstationLockStatus.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID4800and4801-WorkstationLockStatus.ps1)                 | Records workstation lock and unlock activity to infer user presence and workstation usage.                             |
+| `EventID5136-5137and5141-ADChanges-and-ObjectDeletions.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID5136-5137and5141-ADChanges-and-ObjectDeletions.ps1)    | Audits Active Directory object modification, creation, and deletion events.                                            |
+| `EventID6005-6006-6008-6009-6013-1074-1076-SystemRestarts.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID6005-6006-6008-6009-6013-1074-1076-SystemRestarts.ps1) | Attributes system startups, shutdowns, crashes, uptime events, and user-initiated restart operations.                  |
+| `EventID7045-ServiceInstalled.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/EventID7045-ServiceInstalled.ps1)                             | Detects installation of new Windows services (Event ID 7045), commonly associated with persistence mechanisms.         |
+| `Extract-Evidences-FileServer-Tool.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/Extract-Evidences-FileServer-Tool.ps1) | Extracts forensic evidence from FileServer shares using NTFS permissions and Event ID 4663 access logs to identify access activity and involved files or folders. |
+| `Migrate-WinEvtStructure-Tool.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/Migrate-WinEvtStructure-Tool.ps1)                             | Migrates Windows Event Log storage structure and updates the associated registry configuration.                        |
 | **PrintService-Operational-EventLogs.md**                        | Documentation describing how to enable and configure PrintService Operational logging.                                 |
-| **PrintService-Operational-EventLogs.reg**                       | Registry configuration used to enable or configure PrintService Operational logging.                                   |
+| `PrintService-Operational-EventLogs.reg` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/PrintService-Operational-EventLogs.reg)                       | Registry configuration used to enable or configure PrintService Operational logging.                                   |
 
 ---
 
-# 🧠 Windows Event IDs Covered by the Toolkit
+<a name="windows-event-ids-covered-by-the-toolkit"></a>
+
+## 🧠 Windows Event IDs Covered by the Toolkit
 
 This toolkit provides forensic-oriented PowerShell utilities for:
 
@@ -103,7 +133,9 @@ All tools support:
 
 ---
 
-# 🔐 Authentication and Logon Events
+<a name="authentication-and-logon-events"></a>
+
+### 🔐 Authentication and Logon Events
 
 ```text
 4624  Successful Logon
@@ -120,7 +152,9 @@ All tools support:
 
 ---
 
-# 👑 Privileged Access and Persistence Monitoring
+<a name="privileged-access-and-persistence-monitoring"></a>
+
+### 👑 Privileged Access and Persistence Monitoring
 
 ```text
 4672  Special Privileges Assigned
@@ -136,7 +170,9 @@ All tools support:
 
 ---
 
-# 🏛 Active Directory Changes and Object Tracking
+<a name="active-directory-changes-and-object-tracking"></a>
+
+### 🏛 Active Directory Changes and Object Tracking
 
 ```text
 5136  Directory Object Modified
@@ -146,7 +182,9 @@ All tools support:
 
 ---
 
-# 📂 File Server and Object Access Monitoring
+<a name="file-server-and-object-access-monitoring"></a>
+
+### 📂 File Server and Object Access Monitoring
 
 ```text
 4663  Object Access / Deletion Activity
@@ -161,7 +199,9 @@ Additional forensic extraction workflows support:
 
 ---
 
-# 🖨 Print Monitoring
+<a name="print-monitoring"></a>
+
+### 🖨 Print Monitoring
 
 ```text
 307  Print Job Activity
@@ -169,7 +209,9 @@ Additional forensic extraction workflows support:
 
 ---
 
-# 🛡 Log Integrity and Restart Attribution
+<a name="log-integrity-and-restart-attribution"></a>
+
+### 🛡 Log Integrity and Restart Attribution
 
 ```text
 1102  Security Log Cleared
@@ -186,7 +228,9 @@ Additional forensic extraction workflows support:
 
 ---
 
-# 📦 EVTX Inventory and Bulk Analysis
+<a name="evtx-inventory-and-bulk-analysis"></a>
+
+### 📦 EVTX Inventory and Bulk Analysis
 
 The toolkit also supports:
 
@@ -197,9 +241,13 @@ The toolkit also supports:
 
 ---
 
-# 🚀 How to Use
+<a name="how-to-use"></a>
 
-## 1️⃣ Execute the Desired Script
+## 🚀 How to Use
+
+<a name="1-execute-the-desired-script"></a>
+
+### 1️⃣ Execute the Desired Script
 
 ### GUI Execution
 
@@ -208,12 +256,14 @@ The toolkit also supports:
 ### Console Execution
 
 ```powershell
-powershell.exe -ExecutionPolicy Bypass -File .\ScriptName.ps1
+powershell.exe -File .\ScriptName.ps1
 ```
 
 ---
 
-## 2️⃣ Choose the Analysis Mode
+<a name="2-choose-the-analysis-mode"></a>
+
+### 2️⃣ Choose the Analysis Mode
 
 ### Live Log Mode
 
@@ -235,7 +285,9 @@ powershell.exe -ExecutionPolicy Bypass -File .\ScriptName.ps1
 
 ---
 
-## 3️⃣ Review Exported Artifacts
+<a name="3-review-exported-artifacts"></a>
+
+### 3️⃣ Review Exported Artifacts
 
 | File Type | Purpose |
 |---|---|
@@ -244,9 +296,13 @@ powershell.exe -ExecutionPolicy Bypass -File .\ScriptName.ps1
 
 ---
 
-# 🛠 Technical Requirements
+<a name="technical-requirements"></a>
 
-## PowerShell
+## 🛠 Technical Requirements
+
+<a name="powershell"></a>
+
+### PowerShell
 
 PowerShell **5.1 or later**
 
@@ -256,7 +312,9 @@ $PSVersionTable.PSVersion
 
 ---
 
-## Administrative Privileges
+<a name="administrative-privileges"></a>
+
+### Administrative Privileges
 
 Scripts should be executed with:
 
@@ -265,7 +323,9 @@ Scripts should be executed with:
 
 ---
 
-## Microsoft Log Parser 2.2
+<a name="microsoft-log-parser-2-2"></a>
+
+### Microsoft Log Parser 2.2
 
 Required by scripts using:
 
@@ -275,7 +335,9 @@ Required by scripts using:
 
 ---
 
-## Windows Event Logs
+<a name="windows-event-logs"></a>
+
+### Windows Event Logs
 
 Supported evidence sources:
 
@@ -285,9 +347,13 @@ Supported evidence sources:
 
 ---
 
-# 📊 Outputs
+<a name="outputs"></a>
 
-## Execution Logs
+## 📊 Outputs
+
+<a name="execution-logs"></a>
+
+### Execution Logs
 
 Execution traces are written to:
 
@@ -297,7 +363,9 @@ C:\Logs-TEMP
 
 ---
 
-## CSV Reports
+<a name="csv-reports"></a>
+
+### CSV Reports
 
 Structured reports are exported by default to:
 
@@ -317,7 +385,9 @@ Generated artifacts are suitable for:
 
 ---
 
-# 🧬 Forensic Processing Architecture
+<a name="forensic-processing-architecture"></a>
+
+## 🧬 Forensic Processing Architecture
 
 The toolkit implements:
 
@@ -332,9 +402,13 @@ The toolkit implements:
 
 ---
 
-# 📘 Supporting Material
+<a name="supporting-material"></a>
 
-## Academic Reference
+## 📘 Supporting Material
+
+<a name="academic-reference"></a>
+
+### Academic Reference
 
 ### `2017 - Audit of Event Logs - Master's Thesis.pdf`
 
@@ -347,7 +421,9 @@ Provides conceptual background for:
 
 ---
 
-## Print Monitoring Support
+<a name="print-monitoring-support"></a>
+
+### Print Monitoring Support
 
 ### Supporting Files
 
@@ -362,7 +438,9 @@ These files assist with:
 
 ---
 
-# 💡 Operational Recommendations
+<a name="operational-recommendations"></a>
+
+## 💡 Operational Recommendations
 
 For enterprise and forensic deployments:
 
@@ -377,7 +455,9 @@ For enterprise and forensic deployments:
 
 ---
 
-# ⚖️ Intended Usage
+<a name="intended-usage"></a>
+
+## ⚖️ Intended Usage
 
 This toolkit is intended for:
 
@@ -392,4 +472,15 @@ This toolkit is intended for:
 
 ---
 
-© 2026 Luiz Hamilton Roberto da Silva — All rights reserved.
+<a name="contributing-reuse"></a>
+
+## 🤝 Contributing & Reuse
+
+| Area | Guidance | Resource |
+| --- | --- | --- |
+| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
+| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
+| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
+| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+
+© 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

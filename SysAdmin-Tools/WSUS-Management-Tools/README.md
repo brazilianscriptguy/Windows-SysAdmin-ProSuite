@@ -1,12 +1,34 @@
-# ⚙️ WSUS Management Tools
+<div align="center">
 
-![WSUS](https://img.shields.io/badge/WSUS-Management-blue?style=for-the-badge\&logo=microsoft)
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1+-5391FE?style=for-the-badge\&logo=powershell\&logoColor=white)
-![Windows Server](https://img.shields.io/badge/Platform-Windows%20Server-0078D6?style=for-the-badge\&logo=windows)
-![GUI](https://img.shields.io/badge/Interface-GUI%20%7C%20Automation-4CAF50?style=for-the-badge)
-![Database](https://img.shields.io/badge/SUSDB-WID%20%7C%20SQL-9C27B0?style=for-the-badge)
+# WSUS-Management-Tools
+
+### WSUS Management Tools
+
+[![WSUS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/WSUS-Management-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/WSUS-Management-Tools)
+
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/WSUS-Management-Tools) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=WSUS-Management-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+
+</div>
+
+**Explore this documentation:**
+
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
+[![Key Capabilities](https://img.shields.io/badge/Key%20Capabilities-3978AD?style=flat-square)](#key-capabilities)
+[![Prerequisites](https://img.shields.io/badge/Prerequisites-3978AD?style=flat-square)](#prerequisites)
+[![Script Inventory](https://img.shields.io/badge/Script%20Inventory-3978AD?style=flat-square)](#script-inventory)
+[![Usage (Recommended Workflow)](https://img.shields.io/badge/Usage%20(Recommended%20Workflow)-3978AD?style=flat-square)](#usage-recommended-workflow)
+[![Output Structure](https://img.shields.io/badge/Output%20Structure-3978AD?style=flat-square)](#output-structure)
+[![Corporate Operational Best Practices](https://img.shields.io/badge/Corporate%20Operational%20Best%20Practices-3978AD?style=flat-square)](#corporate-operational-best-practices)
+[![Optional Policy: Legacy Platform Decline (Allowlist-Based)](https://img.shields.io/badge/Optional%20Policy%3A%20Legacy%20Platform%20Decline%20(Allowlist--Based)-3978AD?style=flat-square)](#optional-policy-legacy-platform-decline-allowlist-based)
+[![Security & Scheduling](https://img.shields.io/badge/Security%20%26%20Scheduling-3978AD?style=flat-square)](#security-scheduling)
+[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
+
+> [!IMPORTANT]
+> Verify WSUS endpoint, WID/SQL instance, database backups and update classification. Separate assessment from decline, cleanup or reindex operations and verify results in a controlled maintenance window.
+
+<a name="overview"></a>
 
 ## 📝 Overview
 
@@ -41,6 +63,8 @@ A hardened, consolidated GUI that integrates:
 * StrictMode-compliant UI configuration handling
 
 ---
+
+<a name="key-capabilities"></a>
 
 ## ✅ Key Capabilities
 
@@ -169,6 +193,8 @@ Includes:
 
 ---
 
+<a name="prerequisites"></a>
+
 ## 🛠️ Prerequisites
 
 ### 1️⃣ PowerShell
@@ -223,23 +249,25 @@ np:\\.\pipe\MICROSOFT##WID\tsql\query
 
 ---
 
-### 5️⃣ Execution Policy (Session Scope Recommended)
+### 5️⃣ Execution Policy (Verify Effective Policy)
 
 ```powershell
-Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+Get-ExecutionPolicy -List
 ```
 
 ---
+
+<a name="script-inventory"></a>
 
 ## 📜 Script Inventory
 
 | Script                              | Purpose                                                                                                                                                                                          |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Check-WSUS-AdminAssembly.ps1**    | Validates availability and loading of the Microsoft WSUS Administration assembly required for WSUS API operations.                                                                               |
-| **Generate-WSUS-ReindexScript.ps1** | Generates SQL reindexing and database-maintenance scripts for WSUS SUSDB optimization.                                                                                                           |
-| **Inventory-WSUS-Environment.ps1**  | Inventories the WSUS environment and collects operational information about the server, services, database, and supporting components.                                                           |
-| **Inventory-WSUSConfigs-Tool.ps1**  | Collects WSUS configuration, patch status, and repository metrics for administration and auditing.                                                                                               |
-| **Maintenance-WSUS-Admin-Tool.ps1** | Consolidated enterprise WSUS GUI: preflight validation, inventory export, decline & cleanup operations, SQL generation, SUSDB maintenance (WID/SQL), sequencing controls, and safety guardrails. |
+| `Check-WSUS-AdminAssembly.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/WSUS-Management-Tools/Check-WSUS-AdminAssembly.ps1)    | Validates availability and loading of the Microsoft WSUS Administration assembly required for WSUS API operations.                                                                               |
+| `Generate-WSUS-ReindexScript.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/WSUS-Management-Tools/Generate-WSUS-ReindexScript.ps1) | Generates SQL reindexing and database-maintenance scripts for WSUS SUSDB optimization.                                                                                                           |
+| `Inventory-WSUS-Environment.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/WSUS-Management-Tools/Inventory-WSUS-Environment.ps1)  | Inventories the WSUS environment and collects operational information about the server, services, database, and supporting components.                                                           |
+| `Inventory-WSUSConfigs-Tool.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/WSUS-Management-Tools/Inventory-WSUSConfigs-Tool.ps1)  | Collects WSUS configuration, patch status, and repository metrics for administration and auditing.                                                                                               |
+| `Maintenance-WSUS-Admin-Tool.ps1` [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/WSUS-Management-Tools/Maintenance-WSUS-Admin-Tool.ps1) | Consolidated enterprise WSUS GUI: preflight validation, inventory export, decline & cleanup operations, SQL generation, SUSDB maintenance (WID/SQL), sequencing controls, and safety guardrails. |
 
 ### Tool Roles
 
@@ -250,6 +278,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 * **`Inventory-WSUSConfigs-Tool.ps1`** — WSUS configuration, update, and repository inventory
 
 ---
+
+<a name="usage-recommended-workflow"></a>
 
 ## 🚀 Usage (Recommended Workflow)
 
@@ -272,6 +302,8 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
 9. Review logs and generated SQL output
 
 ---
+
+<a name="output-structure"></a>
 
 ## 📁 Output Structure
 
@@ -305,6 +337,8 @@ C:\Scripts\SUSDB\
 
 ---
 
+<a name="corporate-operational-best-practices"></a>
+
 ## 💡 Corporate Operational Best Practices
 
 * Schedule maintenance during off-peak hours
@@ -321,6 +355,8 @@ C:\Scripts\SUSDB\
 
 ---
 
+<a name="optional-policy-legacy-platform-decline-allowlist-based"></a>
+
 ## 🧩 Optional Policy: Legacy Platform Decline (Allowlist-Based)
 
 Declining legacy platform updates requires strict allowlisting.
@@ -333,6 +369,8 @@ If enabled:
 
 ---
 
+<a name="security-scheduling"></a>
+
 ## 🔒 Security & Scheduling
 
 * Task Scheduler compatible
@@ -343,4 +381,15 @@ If enabled:
 
 ---
 
-© 2026 **Luiz Hamilton Silva** (@brazilianscriptguy). All rights reserved.
+<a name="contributing-reuse"></a>
+
+## 🤝 Contributing & Reuse
+
+| Area | Guidance | Resource |
+| --- | --- | --- |
+| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
+| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
+| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
+| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+
+© 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

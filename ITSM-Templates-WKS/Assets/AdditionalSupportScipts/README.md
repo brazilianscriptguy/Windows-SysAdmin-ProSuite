@@ -1,177 +1,97 @@
-﻿<div>
-  <h1>🛠️ ScriptsAdditionalSupport Suite</h1>
+<div align="center">
 
-  <h2>📄 Overview</h2>
-  <p>
-    The <strong>ScriptsAdditionalSupport</strong> folder provides a robust collection of PowerShell tools tailored to address system configuration issues, maintenance, and administrative troubleshooting, especially for <strong>L1 Service Support Operators</strong>. 
-  </p>
-  <p>
-    Each script in this suite includes:
-    <ul>
-      <li><strong>Advanced error handling</strong></li>
-      <li><strong>Consistent logging to <code>C:\ITSM-Logs-WKS\</code></strong></li>
-      <li><strong>GUI interfaces</strong> (when appropriate) for intuitive use</li>
-    </ul>
-  </p>
+# AdditionalSupportScipts
 
-  <hr />
+### Workstation Troubleshooting · L1/L2 Support · ITSM Operations
 
-  <h2>📋 Script Descriptions</h2>
-  <table border="1" style="border-collapse: collapse; width: 100%;">
-    <thead>
-      <tr>
-        <th style="padding: 8px; text-align: left;">Script Name</th>
-        <th style="padding: 8px; text-align: left;">Description</th>
-      </tr>
-    </thead>
-    <tbody>
+[![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS)
 
-      <tr>
-        <td><strong>Activate-All-AdminShares.ps1</strong></td>
-        <td>
-          Activates administrative shares, Remote Desktop, disables Defender and Firewall to restore full IT support access.
-        </td>
-      </tr>
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-WKS) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
-      <tr>
-        <td><strong>Exports-CustomThemes-Files.ps1</strong></td>
-        <td>
-          Exports Windows themes like <code>LayoutModification.xml</code>, <code>.deskthemepack</code>, etc., to standardize desktop appearance across workstations.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Fix-PrinterDriver-Issues.ps1</strong></td>
-        <td>
-          Provides a GUI tool for resetting the spooler, clearing print queues, and removing printer drivers.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>PsGetsid64.exe</strong></td>
-        <td>
-          Utility to map usernames to SIDs and vice versa. Useful for profile cleanup or SID resolution in enterprise environments.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Inventory-InstalledSoftwareList.ps1</strong></td>
-        <td>
-          Generates a CSV report of all installed applications for software audits and compliance.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>LegacyWorkstationIngress.ps1</strong></td>
-        <td>
-          Enables legacy OS (e.g., Windows 7) to rejoin the domain with the same hostname by setting <code>NetJoinLegacyAccountReuse</code> registry key.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>RenameDiskVolumes.ps1</strong></td>
-        <td>
-          Renames drive letters:
-          <ul>
-            <li><code>C:\</code> becomes the hostname</li>
-            <li><code>D:\</code> becomes <code>Personal-Files</code></li>
-          </ul>
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>System-Maintenance-Workstations.ps1</strong></td>
-        <td>
-          Executes system repair and reconfiguration routines:
-          <ul>
-            <li>Runs <code>SFC</code> and <code>DISM</code></li>
-            <li>Clears GPO registry/folder</li>
-            <li>Resets Windows Update cache</li>
-            <li>Deletes avatar .DAT files</li>
-            <li>Optionally reboots the system</li>
-          </ul>
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Unjoin-ADComputer-and-Cleanup.ps1</strong></td>
-        <td>
-          GUI-assisted domain unjoin script that:
-          <ul>
-            <li>Requests admin credentials</li>
-            <li>Unjoins from AD</li>
-            <li>Clears DNS cache and domain profiles</li>
-            <li>Resets environment variables</li>
-            <li>Logs all actions</li>
-          </ul>
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Update-KasperskyAgent.ps1</strong></td>
-        <td>
-          Reassigns Kaspersky agent to correct administration server and refreshes local certificates.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Workstation-ConfigReport.ps1</strong></td>
-        <td>
-          Collects detailed BIOS, OS, memory, and IP configuration into a CSV file for diagnostics or asset tracking. ANSI-compliant log included.
-        </td>
-      </tr>
-
-      <tr>
-        <td><strong>Workstation-TimeSync.ps1</strong></td>
-        <td>
-          Forces immediate synchronization of workstation time, date, and time zone with domain controllers.
-        </td>
-      </tr>
-
-    </tbody>
-  </table>
-
-  <hr />
-
-  <h2>🚀 How to Use</h2>
-  <ol>
-    <li>Open <code>PowerShell</code> as administrator.</li>
-    <li>Navigate to: <code>C:\ITSM-Templates-WKS\Assets\AdditionalSupportScipts</code></li>
-    <li>Run the script you need: <code>.\ScriptName.ps1</code></li>
-  </ol>
-
-  <hr />
-
-  <h2>📝 Logging & Output</h2>
-  <ul>
-    <li><strong>Logs:</strong> Saved in <code>C:\ITSM-Logs-WKS\</code> with timestamped entries.</li>
-    <li><strong>CSV Reports:</strong> For scripts like <code>Workstation-ConfigReport.ps1</code>, outputs are saved in the same directory as the script.</li>
-  </ul>
-
-  <hr />
-
-  <h2>📚 Reference & Support</h2>
-  <ul>
-    <li>
-      <a href="https://github.com/brazilianscriptguy/PowerShell-codes-for-Windows-Server-Administrators/blob/main/ITSM-Templates-WKS/README.md" target="_blank">
-        <img src="https://img.shields.io/badge/View%20Documentation-ITSM--Templates--WKS-blue?style=flat-square&logo=github" />
-      </a>
-    </li>
-    <li>Need help? Contact your <strong>L1 Support Coordinator</strong> or check the <code>README.md</code> in each script folder.</li>
-  </ul>
-
-  <hr />
-
-  <h2>❤️ Contribute or Support</h2>
-  <div align="center">
-    <a href="mailto:luizhamilton.lhr@gmail.com" target="_blank">
-      <img src="https://img.shields.io/badge/Email-luizhamilton.lhr@gmail.com-D14836?style=for-the-badge&logo=gmail" />
-    </a>
-    <a href="https://www.patreon.com/brazilianscriptguy" target="_blank">
-      <img src="https://img.shields.io/badge/Support%20Me-Patreon-red?style=for-the-badge&logo=patreon" />
-    </a>
-    <a href="https://github.com/brazilianscriptguy/BlueTeam-Tools/issues" target="_blank">
-      <img src="https://img.shields.io/badge/Report%20Issues-GitHub-blue?style=for-the-badge&logo=github" />
-    </a>
-  </div>
 </div>
+
+**Explore this documentation:**
+
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
+[![Key Capabilities](https://img.shields.io/badge/Key%20Capabilities-3978AD?style=flat-square)](#key-capabilities)
+[![Script Catalog](https://img.shields.io/badge/Script%20Catalog-3978AD?style=flat-square)](#script-catalog)
+[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
+[![Logging & Reporting](https://img.shields.io/badge/Logging%20%26%20Reporting-3978AD?style=flat-square)](#logging-reporting)
+[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+
+---
+
+> [!IMPORTANT]
+> These tools include privileged and potentially disruptive maintenance, domain unjoin, legacy account reuse and security-control changes. Do not disable Defender, firewall or other protections as a routine support action; preserve evidence and user data and follow approved change procedures.
+
+<a name="overview"></a>
+
+## 🧭 Overview
+
+The `AdditionalSupportScipts` folder (the existing repository spelling) contains PowerShell support utilities and a SID lookup executable for L1/L2 troubleshooting, system administration and maintenance. The tools are intended for authorized operators working under institutional procedures.
+
+<a name="key-capabilities"></a>
+
+## 🌟 Key Capabilities
+
+| Capability | Operational scope |
+| --- | --- |
+| Administrative troubleshooting | Targeted system configuration, printer repair and domain lifecycle support. |
+| Inventory | Software, hardware and network configuration reports. |
+| Structured outputs | Tool-specific logs, including the documented `C:\ITSM-Logs-WKS\` location; CSV exports where implemented. |
+| Guided execution | GUI interfaces where implemented; inspect the individual source and requirements. |
+
+<a name="script-catalog"></a>
+
+## 📋 Script Catalog
+
+| Script / Utility | Purpose | Source |
+| --- | --- | --- |
+| `Activate-All-AdminShares.ps1` | Administrative-share and Remote Desktop configuration; legacy behavior may relax endpoint protections. Review only under explicitly approved exceptions. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/ActivateAllAdminShare/Activate-All-AdminShares.ps1) |
+| `Exports-CustomThemes-Files.ps1` | Exports Windows theme resources, layouts and desktop packaging for standardization. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/ExportCustomThemesFiles/Exports-CustomThemes-Files.ps1) |
+| `Fix-PrinterDriver-Issues.ps1` | GUI-assisted spooler reset, print queue cleanup, and printer driver removal. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/FixPrinterDriverIssues/Fix-PrinterDriver-Issues.ps1) |
+| `PsGetsid64.exe` | Sysinternals utility for resolving account or computer SIDs; verify binary provenance. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/GetSID/PsGetsid64.exe) |
+| `Inventory-InstalledSoftwareList.ps1` | Exports installed applications to CSV for inventory and compliance. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/InventoryInstalledSoftwareList/Inventory-InstalledSoftwareList.ps1) |
+| `LegacyWorkstationIngress.ps1` | Legacy domain-join account reuse configuration; not recommended as an alternative to supported secure account reuse. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/LegacyWorkstationIngress/LegacyWorkstationIngress.ps1) |
+| `RenameDiskVolumes.ps1` | Sets C: volume label to the hostname and D: to Personal-Files where applicable. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/RenameDiskVolumes/RenameDiskVolumes.ps1) |
+| `System-Maintenance-Workstations.ps1` | System repair (SFC/DISM), GPO and update-cache remediation, user image cleanup and possible reboot. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/SystemMaintenanceWorkstations/System-Maintenance-Workstations.ps1) |
+| `Unjoin-ADComputer-and-Cleanup.ps1` | GUI-assisted domain unjoin and local cleanup; validate delegated access, profile/data retention and DNS state. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/UnjoinADComputer-and-Cleanup/Unjoin-ADComputer-and-Cleanup.ps1) |
+| `Update-KasperskyAgent.ps1` | Reassigns endpoint-management agent configuration and refreshes local certificates where applicable. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/Update-KasperskyAgent/Update-KasperskyAgent.ps1) |
+| `Workstation-ConfigReport.ps1` | Exports BIOS, OS, hardware and network details to CSV for inventory and diagnostics. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/WorkStationConfigReport/Workstation-ConfigReport.ps1) |
+| `Workstation-TimeSync.ps1` | Synchronizes workstation time, date and time-zone configuration with domain infrastructure. | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/Assets/AdditionalSupportScipts/WorkstationTimeSync/Workstation-TimeSync.ps1) |
+
+<a name="getting-started"></a>
+
+## 🚀 Getting Started
+
+1. Locate the required tool in the catalog; scripts are in separate tool subdirectories.
+2. Review the code, target scope, permissions, dependencies and institutional approval requirements.
+3. Open an approved PowerShell session, navigate to that tool directory and run only the reviewed script. Do not launch every tool as administrator.
+4. Confirm the result and retain logs and reports according to the applicable retention policy.
+
+<a name="logging-reporting"></a>
+
+## 📝 Logging & Reporting
+
+| Artifact | Location / guidance |
+| --- | --- |
+| Logs | `C:\ITSM-Logs-WKS\` is the documented workstation log location; check the selected script for its actual path. |
+| CSV reports | Tool-specific outputs, including workstation configuration and installed-software reports. |
+| Support | Consult the L1 support coordinator and the parent documentation for workflow guidance. |
+
+[![Workstation README](https://img.shields.io/badge/Workstation%20README-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/README.md) [![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:luizhamilton.lhr@gmail.com) [![Patreon](https://img.shields.io/badge/Patreon-B45C26?style=flat-square&logo=patreon&logoColor=white)](https://www.patreon.com/brazilianscriptguy)
+
+---
+
+<a name="contributing-reuse"></a>
+
+## 🤝 Contributing & Reuse
+
+| Area | Guidance | Resource |
+| --- | --- | --- |
+| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
+| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
+| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
+| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+
+© 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite
