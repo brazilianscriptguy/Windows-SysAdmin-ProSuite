@@ -149,22 +149,22 @@ Ten specialized functional modules — independently usable and collectively int
 
 ## 📦 Distribution Architecture
 
-The GitHub Actions release pipeline manages **12 canonical distribution packages** using synchronized CHANGELOG headings, managed tag prefixes, release matrices, ZIP archives, SHA256 manifests, and GitHub Releases.
+The GitHub Actions release pipeline manages **12 canonical distribution packages** using synchronized CHANGELOG headings, managed tag prefixes, release matrices, ZIP archives, SHA256 manifests, and GitHub Releases. Select a package badge to open the corresponding release search, where published ZIP archives and SHA256 manifests can be located.
 
 | Distribution Package | Classification |
 |----------------------|----------------|
-| `ADCS-Management-Tools` | Functional module |
-| `AD-SSO-Integrations` | Functional module |
-| `All-Repository-Files` | Aggregate repository distribution |
-| `BlueTeam-Tools` | Functional module |
-| `Core-ScriptLibrary` | Functional module |
-| `GPO-Templates` | Functional module |
-| `ITSM-Templates-SVR` | Functional module |
-| `ITSM-Templates-WKS` | Functional module |
-| `ProSuite-Hub` | Functional module |
-| `READMEs-Files-Package` | Aggregate documentation distribution |
-| `SysAdmin-Tools` | Functional module |
-| `WSUS-Management-Tools` | Functional module |
+| [![ADCS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ADCS-Management-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ADCS-Management-Tools) | Functional module |
+| [![AD-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/161b271b2d1454e7b8cee089846a4f86af18694f/assets/distribution-badges/AD-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) | Functional module |
+| [![All-Repository-Files](https://raw.githubusercontent.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/161b271b2d1454e7b8cee089846a4f86af18694f/assets/distribution-badges/All-Repository-Files.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=All-Repository-Files) | Aggregate repository distribution |
+| [![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) | Functional module |
+| [![Core-ScriptLibrary](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/Core-ScriptLibrary.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=Core-ScriptLibrary) | Functional module |
+| [![GPO-Templates](https://raw.githubusercontent.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/161b271b2d1454e7b8cee089846a4f86af18694f/assets/distribution-badges/GPO-Templates.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=GPO-Templates) | Functional module |
+| [![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) | Functional module |
+| [![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-WKS) | Functional module |
+| [![ProSuite-Hub](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ProSuite-Hub.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub) | Functional module |
+| [![READMEs-Files-Package](https://raw.githubusercontent.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/161b271b2d1454e7b8cee089846a4f86af18694f/assets/distribution-badges/READMEs-Files-Package.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=READMEs-Files-Package) | Aggregate documentation distribution |
+| [![SysAdmin-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/SysAdmin-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=SysAdmin-Tools) | Functional module |
+| [![WSUS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/WSUS-Management-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=WSUS-Management-Tools) | Functional module |
 
 The module badges use the exact repository directory names. The distribution identifiers `AD-SSO-Integrations` and `GPO-Templates` correspond to the directories `ActiveDirectory-SSO-Integrations` and `GroupPolicyObjects-Templates`, respectively; release package names are intentionally unchanged.
 
@@ -178,17 +178,19 @@ Nested components under `SysAdmin-Tools` retain dedicated release identities whi
 
 The suite follows a common engineering and operational-safety contract:
 
-- ✅ **PowerShell 5.1 first** — PowerShell 7.x compatibility maintained where applicable
-- ✅ **Explicit administrative intent** — potentially disruptive operations require controlled execution and appropriate confirmation semantics
-- ✅ **Validation-first execution** — prerequisites, dependencies, targets, and operational state are validated before applicable changes
-- ✅ **Idempotent behavior where practical** — repeated execution should converge toward the intended state without unnecessary changes
-- ✅ **Structured logging and reporting** — significant operations produce traceable `.log`, `.csv`, or equivalent structured output where applicable
-- ✅ **No silent failures** — actionable errors, warnings, and validation results are surfaced to the operator
-- ✅ **Credential hygiene by design** — production secrets and credentials are externalized rather than embedded in source code
-- ✅ **Least-privilege administration** — privileged operations are constrained to the access required for the requested task
-- ✅ **Post-change verification** — applicable administrative operations validate resulting state after execution
-- ✅ **ITSM-aligned change management** — provisioning, maintenance, remediation, and lifecycle workflows emphasize repeatability and auditability
-- ✅ **Deterministic release engineering** — managed packages use canonical names, automated ZIP creation, SHA256 integrity manifests, and component-specific release metadata
+| Engineering Principle | Implementation & Operational Safeguards | Expected Outcome |
+| --- | --- | --- |
+| **PowerShell 5.1 first** | Target Windows PowerShell 5.1 as the primary runtime; validate PowerShell 7.x compatibility where applicable and document component-specific dependencies. | Predictable compatibility across supported Windows environments. |
+| **Explicit administrative intent** | Require controlled execution for potentially disruptive operations. Use appropriate confirmation, dry-run, `-WhatIf`, or equivalent safeguards where supported. | Reduced risk of unintended infrastructure changes. |
+| **Validation-first execution** | Validate prerequisites, dependencies, permissions, targets, and operational state before applicable changes; surface unmet requirements to the operator. | Earlier detection of misconfiguration and safer execution. |
+| **Idempotent behavior where practical** | Evaluate existing state and avoid unnecessary changes; design repeated execution to converge toward the intended configuration where practical. | Repeatable automation with reduced configuration drift. |
+| **Structured logging and reporting** | Record significant operations and results in traceable `.log`, `.csv`, or equivalent structured output where applicable; exclude secrets and sensitive material. | Actionable audit trails, operational visibility, and troubleshooting evidence. |
+| **No silent failures** | Surface actionable errors, warnings, and validation results; distinguish failed, skipped, and completed operations where applicable. | Faster diagnosis and improved accountability for execution outcomes. |
+| **Credential hygiene by design** | Externalize production secrets and credentials rather than embedding them in source code; avoid secret exposure in logs and generated reports. | Reduced credential-exposure and source-code leakage risk. |
+| **Least-privilege administration** | Constrain privileged operations to the permissions and scope required for the task; elevate only when necessary. | Reduced administrative attack surface and tighter authorization boundaries. |
+| **Post-change verification** | Validate the resulting state after applicable administrative operations, compare against the intended outcome, and report any discrepancies. | Evidence-based confirmation of changes and improved remediation readiness. |
+| **ITSM-aligned change management** | Organize provisioning, maintenance, remediation, and lifecycle workflows around repeatability, controlled execution, documentation, and auditability. | Consistent, supportable operational processes and change records. |
+| **Deterministic release engineering** | Preserve canonical package and release identities; create ZIP archives and SHA256 integrity manifests through the managed release automation with component-specific metadata. | Reproducible distribution structure, integrity checks, and traceable release delivery. |
 
 > Repository quality and security controls are continuously evaluated through **PSScriptAnalyzer, SARIF reporting, Gitleaks, formatting controls, GitHub Actions CI, and CodeQL where configured**, with findings feeding controlled remediation and engineering cycles.
 
