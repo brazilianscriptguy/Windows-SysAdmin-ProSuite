@@ -53,7 +53,8 @@
 *.zsh      text eol=lf
 *.bat      text eol=crlf
 *.cmd      text eol=crlf
-*.reg      text eol=crlf
+# Registry exports may be ASCII/UTF-8 or UTF-16; let Git detect binary safely.
+*.reg      text=auto eol=crlf
 
 *.exe      binary
 *.dll      binary
@@ -76,6 +77,11 @@
 *.webp     binary
 *.ico      binary
 *.bmp      binary
+*.docx     binary
+*.lnk      binary
+*.deskthemepack binary
+*.msstyles binary
+*.bgi      binary
 
 *.svg      text eol=lf
 
@@ -88,6 +94,11 @@
 *.der      binary
 *.key      binary
 *.kdbx     binary
+*.ppk      binary
+*.pvk      binary
+*.p8       binary
+*.jks      binary
+*.keystore binary
 
 *.woff     binary
 *.woff2    binary

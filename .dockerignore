@@ -14,14 +14,15 @@
 *.sdf
 *.vsconfig
 
-*.log
-*.tmp
-*.temp
-*.bak
-*.old
+**/*.log
+**/*.log.txt
+**/*.tmp
+**/*.temp
+**/*.bak
+**/*.old
 .cache/
-Logs/
-Logs-TEMP/
+**/Logs/
+**/Logs-TEMP/
 temp/
 tmp/
 
@@ -45,32 +46,43 @@ drafts/
 *.md.bak
 *.bak.md
 
-.env
-.env.*
-!.env.example
-!.env.template
-secrets.*
-credentials.*
-*.pfx
-*.p12
-*.key
-*.kdbx
+# Exclude secrets at every depth; retain non-secret templates.
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+**/*.pfx
+**/*.p12
+**/*.key
+**/*.kdbx
+**/*.ppk
+**/*.pvk
+**/*.p8
+**/*.jks
+**/*.keystore
+**/id_rsa
+**/id_dsa
+**/id_ecdsa
+**/id_ed25519
+**/secrets.*
+**/credentials.*
 
-node_modules/
+**/node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-__pycache__/
+**/__pycache__/
 *.py[cod]
-.venv/
-venv/
-env/
-.mypy_cache/
-.pytest_cache/
+**/.venv/
+**/venv/
+**/env/
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
 
-vendor/
+**/vendor/
 
 **/target/
 **/bin/

@@ -1,5 +1,12 @@
 # Dependencies and generated outputs
 node_modules/
+vendor/
+.venv/
+venv/
+__pycache__/
+bin/
+obj/
+out/
 dist/
 build/
 coverage/
@@ -10,6 +17,12 @@ NuGetPackageContent/
 
 # Archives and package outputs
 *.zip
+*.7z
+*.tar
+*.gz
+*.tgz
+*.cab
+*.iso
 *.nupkg
 *.snupkg
 
@@ -32,6 +45,8 @@ Icon?
 *.psm1
 *.psd1
 *.ps1xml
+*.psc1
+*.pssc
 *.vbs
 *.vbe
 *.wsf
@@ -52,9 +67,40 @@ Icon?
 *.gif
 *.webp
 *.ico
+*.bmp
+*.docx
+*.lnk
+*.deskthemepack
+*.msstyles
+*.bgi
 *.pfx
 *.p12
 *.cer
 *.crt
 *.der
 *.key
+*.p7b
+*.p7c
+*.kdbx
+*.ppk
+*.pvk
+*.p8
+*.jks
+*.keystore
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.otf
+
+# Local secret-bearing files are excluded from formatting, not secret scanning.
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.*
+credentials.*
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
