@@ -74,10 +74,11 @@ jobs:
           Write-Host "Git core.longpaths=$value"
 
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           path: r
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Validate Native Runtime
         shell: pwsh
@@ -785,16 +786,20 @@ jobs:
 
       - name: Upload Report Artifacts
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: vbscript-syntax-reports
-          path: r/${{ env.OUT_DIR }}/**
+          path: |
+            r/${{ env.OUT_DIR }}/${{ env.OUT_SARIF }}
+            r/${{ env.OUT_DIR }}/${{ env.OUT_MD }}
+            r/${{ env.OUT_DIR }}/${{ env.OUT_RAW }}
+            r/${{ env.OUT_DIR }}/${{ env.OUT_JSON }}
           if-no-files-found: warn
           retention-days: 30
 
       - name: Upload SARIF to GitHub Code Scanning
-        if: always() && hashFiles(format('r/{0}/{1}', env.OUT_DIR, env.OUT_SARIF)) != ''
-        uses: github/codeql-action/upload-sarif@v4
+        if: always() && steps.scan.outcome == 'success' && hashFiles(format('r/{0}/{1}', env.OUT_DIR, env.OUT_SARIF)) != ''
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           sarif_file: r/${{ env.OUT_DIR }}/${{ env.OUT_SARIF }}
           checkout_path: r
@@ -806,6 +811,10 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+
+          if ('${{ steps.scan.outcome }}' -ne 'success') {
+              throw 'VBScript/HTA validation did not complete; review diagnostics.'
+          }
 
           $findings = [int]'${{ steps.scan.outputs.findings || '0' }}'
           $limitations = [int]'${{ steps.scan.outputs.validator_limitations || '0' }}'

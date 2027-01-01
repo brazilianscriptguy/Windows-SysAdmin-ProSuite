@@ -9,6 +9,14 @@ on:
       - "**/*.ps1"
       - "**/*.psm1"
       - "**/*.psd1"
+      - "**/*.vbs"
+      - "**/*.hta"
+      - "**/*.bat"
+      - "**/*.cmd"
+      - "**/*.reg"
+      - "**/.env.example"
+      - "**/.env.template"
+      - ".github/workflows/editorconfig-check.yml"
       - "**/*.md"
       - "**/*.yml"
       - "**/*.yaml"
@@ -22,6 +30,14 @@ on:
       - "**/*.ps1"
       - "**/*.psm1"
       - "**/*.psd1"
+      - "**/*.vbs"
+      - "**/*.hta"
+      - "**/*.bat"
+      - "**/*.cmd"
+      - "**/*.reg"
+      - "**/.env.example"
+      - "**/.env.template"
+      - ".github/workflows/editorconfig-check.yml"
       - "**/*.md"
       - "**/*.yml"
       - "**/*.yaml"
@@ -51,7 +67,7 @@ jobs:
 
       # Enterprise compromise:
       # - true  => fail ONLY on push to main (after publishing reports)
-      # - false => never fail (pure report only)
+      # - false => report violations without blocking; tool failures remain failures.
       ENFORCE_ON_MAIN: "false"
 
       # How much to show inline in Workflow Summary
@@ -59,7 +75,9 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
       - name: Prepare Report Directory
         if: always()
@@ -76,8 +94,9 @@ jobs:
 
           URL="https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v${EC_VERSION}/ec-linux-amd64.tar.gz"
           TMPDIR="$(mktemp -d)"
+          trap 'rm -rf "$TMPDIR"' EXIT
 
-          curl -fsSL "${URL}" -o "${TMPDIR}/ec.tar.gz"
+          curl -fsSL --retry 3 "${URL}" -o "${TMPDIR}/ec.tar.gz"
           mkdir -p "${TMPDIR}/ec"
           tar -xzf "${TMPDIR}/ec.tar.gz" -C "${TMPDIR}/ec"
 
@@ -85,7 +104,7 @@ jobs:
           if [[ -z "${BIN:-}" ]]; then
             echo " ec binary not found."
             find "${TMPDIR}/ec" -maxdepth 6 -print
-            # Mark tool install as failed but do not crash the whole job here; summary will show it.
+            # Installation failure is distinct from formatting violations.
             exit 2
           fi
 
@@ -147,10 +166,10 @@ jobs:
           {
             echo "# EditorConfig Report"
             echo
-            echo "- **Workflow:** \`${{ github.workflow }}\`"
-            echo "- **Event:** \`${{ github.event_name }}\`"
-            echo "- **Ref:** \`${{ github.ref }}\`"
-            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Workflow:** \`${GITHUB_WORKFLOW}\`"
+            echo "- **Event:** \`${GITHUB_EVENT_NAME}\`"
+            echo "- **Ref:** \`${GITHUB_REF}\`"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
             echo "- **EC version:** \`${EC_VERSION}\`"
             echo "- **Exit code:** \`${EXIT_CODE}\`"
             echo "- **Status:** \`${STATUS}\`"
@@ -178,8 +197,8 @@ jobs:
             echo
             echo "- **Status:** \`${STATUS}\`"
             echo "- **Exit code:** \`${EXIT_CODE}\`"
-            echo "- **Ref:** \`${{ github.ref }}\`"
-            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Ref:** \`${GITHUB_REF}\`"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
             echo
             if [[ "${STATUS}" == "tool_failure" ]]; then
               echo " **Tool failure** - EC did not run cleanly. Output below:"
@@ -202,7 +221,7 @@ jobs:
 
       - name: Upload Report Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: editorconfig-check
           path: ${{ env.OUT_DIR }}/**
@@ -217,27 +236,27 @@ jobs:
 
           STATUS="${{ steps.classify.outputs.status }}"
 
-          # Never block PRs; enforcement is only meaningful on main pushes.
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+          if [[ "${STATUS}" == "tool_failure" ]]; then
+            echo "::error::EditorConfig analysis was incomplete."
+            exit 1
+          fi
+
+          # Formatting violations do not block PRs; enforcement is only meaningful on main pushes.
+          if [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
             echo "PR run -> never fail. Reports already published."
             exit 0
           fi
 
-          # If enforcement is disabled, always pass.
+          # If enforcement is disabled, report formatting violations.
           if [[ "${ENFORCE_ON_MAIN}" != "true" ]]; then
             echo "ENFORCE_ON_MAIN!=true -> report only mode. Passing."
             exit 0
           fi
 
           # Enforce only on main.
-          if [[ "${{ github.ref }}" != "refs/heads/main" ]]; then
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
             echo "Not main -> report only mode. Passing."
             exit 0
-          fi
-
-          if [[ "${STATUS}" == "tool_failure" ]]; then
-            echo " Tool failure. Failing on main."
-            exit 1
           fi
 
           if [[ "${STATUS}" == "violations" ]]; then

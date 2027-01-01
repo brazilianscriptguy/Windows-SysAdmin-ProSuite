@@ -18,13 +18,13 @@ permissions:
 jobs:
   update-changelog:
     name: Update Component Changelog
-    if: github.actor != 'github-actions[bot]'
+    if: github.ref == 'refs/heads/main' && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
@@ -34,9 +34,9 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [[ "${{ github.event_name }}" == "push" ]]; then
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
             before="${{ github.event.before }}"
-            after="${{ github.sha }}"
+            after="${GITHUB_SHA}"
 
             if [[ -z "$before" || "$before" == "0000000000000000000000000000000000000000" ]]; then
               before="$(git rev-list --max-parents=0 "$after" | tail -n 1)"
@@ -62,7 +62,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          changed_files="$(git diff --name-only "${BEFORE_SHA}" "${AFTER_SHA}" || true)"
+          changed_files="$(git diff --name-only --no-renames "${BEFORE_SHA}" "${AFTER_SHA}")"
 
           echo "Changed files:"
           printf '%s\n' "$changed_files"
@@ -71,6 +71,11 @@ jobs:
 
           while IFS= read -r file; do
             [[ -z "$file" ]] && continue
+
+            # README changes affect documentation packages independently of their module.
+            if [[ "$file" == "README.md" || "$file" == */README.md ]]; then
+              selected["READMEs-Files-Package"]=1
+            fi
 
             case "$file" in
               SysAdmin-Tools/ActiveDirectory-SSO-Integrations/*)
@@ -127,7 +132,12 @@ jobs:
                 selected["All-Repository-Files"]=1
                 ;;
 
-              README.md|*/README.md)
+              README.md)
+                selected["All-Repository-Files"]=1
+                selected["READMEs-Files-Package"]=1
+                ;;
+
+              */README.md)
                 selected["READMEs-Files-Package"]=1
                 ;;
 
@@ -265,6 +275,7 @@ jobs:
                   "diff-tree",
                   "--no-commit-id",
                   "--name-only",
+                  "--no-renames",
                   "-r",
                   sha,
               )
@@ -309,10 +320,13 @@ jobs:
                   result.update({"ITSM-Templates-WKS", "All-Repository-Files"})
               elif path.startswith("ProSuite-Hub/"):
                   result.update({"ProSuite-Hub", "All-Repository-Files"})
-              elif path == "README.md" or path.endswith("/README.md"):
-                  result.add("READMEs-Files-Package")
+              elif path == "README.md":
+                  result.add("All-Repository-Files")
               elif path in {"LICENSE", "LICENSE.txt"}:
                   result.add("All-Repository-Files")
+
+              if path == "README.md" or path.endswith("/README.md"):
+                  result.add("READMEs-Files-Package")
 
               return result
 

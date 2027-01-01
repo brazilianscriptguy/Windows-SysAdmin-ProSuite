@@ -29,6 +29,8 @@ Fixes #123
 - [ ] Repository governance / CI / metadata
 - [ ] Other
 
+Repository-relative path(s), including the BlueTeam submodule when applicable:
+
 ## Type of Change
 
 - [ ] Bug fix
@@ -83,6 +85,7 @@ Describe:
 - [ ] High-impact operations include appropriate confirmation or safety controls.
 - [ ] Security-sensitive behavior is documented.
 - [ ] Any new external dependency or GitHub Action was reviewed.
+- [ ] Workflow inputs, token permissions, and generated artifacts were reviewed where applicable.
 
 ## Documentation and Release Governance
 
@@ -100,7 +103,7 @@ Describe:
 - [ ] I reviewed my own changes.
 - [ ] New warnings or errors were not introduced without explanation.
 - [ ] Applicable local tests pass.
-- [ ] Applicable CI checks pass or remaining findings are explained below.
+- [ ] Applicable CI checks completed; report-only findings and any incomplete or skipped checks are explained below.
 
 ## Additional Notes
 

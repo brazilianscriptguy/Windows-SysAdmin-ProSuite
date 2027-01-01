@@ -52,8 +52,12 @@ Treat `.github/workflows/**`, `.github/agents/**`, `.github/instructions/**`, `.
 
 For GitHub Actions changes:
 
-- Apply least privilege to `GITHUB_TOKEN` permissions.
+- Apply least privilege to `GITHUB_TOKEN` permissions; do not persist checkout credentials for jobs that do not need Git writes.
+- Treat context values as data, not shell source. Pass untrusted or generated values through environment variables and validate them before use.
+- Keep older managed release assets until all replacement packages succeed. Never dispatch publishing or cleanup to validate a proposed change.
+- Report-only findings are not clean attestations. Distinguish tool failure or incomplete coverage from a completed zero-finding run.
 - Review triggers, fork/PR behavior, secrets, token scope, third-party actions, artifact handling, package publication, SARIF uploads, and release behavior.
+- Pin GitHub Actions to verified full commit SHAs and retain version comments for Dependabot review.
 - Do not remove or bypass existing security, analysis, formatting, or release-integrity gates merely to make a workflow pass.
 - Preserve deterministic CI/CD as the authority for validation.
 
@@ -62,6 +66,8 @@ Never claim that PSScriptAnalyzer, Gitleaks, CodeQL, Prettier, syntax validation
 ## Documentation and Release Governance
 
 Keep implementation and documentation synchronized. Update relevant README files, comment-based help, examples, prerequisites, security notes, and `CHANGELOG.md` when behavior or release-relevant functionality changes.
+
+The integrated forensic toolset is a peer submodule at `BlueTeam-Tools/Integrated-Forensic-Toolset`, not an independent release identity.
 
 Preserve the repository's canonical module, package, CHANGELOG, release-tag, ZIP, SHA256, and release-metadata naming conventions. Do not invent a competing release taxonomy or changelog structure.
 

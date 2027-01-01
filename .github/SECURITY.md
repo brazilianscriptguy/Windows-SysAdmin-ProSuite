@@ -1,5 +1,7 @@
 # Security Policy
 
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+
 Windows-SysAdmin-ProSuite contains enterprise administration and security automation for Windows environments, including PowerShell, VBScript, Active Directory, IAM, AD CS/PKI, Group Policy, WSUS/SUSDB, Windows Server, ITSM, Blue Team, and DFIR components.
 
 This policy defines supported project scope, vulnerability reporting, disclosure expectations, and repository security controls.
@@ -14,7 +16,7 @@ Security reports are accepted for the repository's 10 functional Suite Modules:
 |---|---|
 | `ADCS-Management-Tools` | AD CS, CA administration, certificates, PKI lifecycle, repository handling |
 | `AD-SSO-Integrations` | LDAP/LDAPS, SSO, authentication integration, credential/configuration handling |
-| `BlueTeam-Tools` | Monitoring, DFIR, incident response, forensic collection |
+| `BlueTeam-Tools` | EventLogMonitoring, Integrated-Forensic-Toolset, IncidentResponse; evidence preservation, forensic collection and correlation |
 | `Core-ScriptLibrary` | Shared PowerShell framework, packaging, reusable execution patterns |
 | `GPO-Templates` | Group Policy, security baselines, domain/forest configuration |
 | `ITSM-Templates-SVR` | Windows Server provisioning, maintenance, hardening, lifecycle operations |
@@ -55,9 +57,7 @@ Users are responsible for validating vendor support, patch level, prerequisites,
 
 Do **not** open a public GitHub Issue for a suspected vulnerability.
 
-Report security concerns privately to:
-
-**luizhamilton.lhr@gmail.com**
+Report security concerns privately using [![Private Security Advisory](https://img.shields.io/badge/Private%20Security%20Advisory-B45C26?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/advisories/new) when private vulnerability reporting is available. Otherwise, email **luizhamilton.lhr@gmail.com**.
 
 Include, when applicable:
 
@@ -96,14 +96,14 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 
 - PSScriptAnalyzer
 - SARIF reporting and GitHub code scanning
-- CodeQL where applicable
+- SARIF upload through the CodeQL action; this does not imply a separate CodeQL analysis workflow is configured.
 - EditorConfig and Prettier
 - VBScript validation where applicable
 
 ### Secret and Credential Controls
 
 - Gitleaks scanning
-- Narrow allowlists for explicit documentation placeholders
+- Built-in Gitleaks rules; no repository-wide exemptions for README files or environment templates. Introduce only narrowly scoped, reviewed exceptions for verified false positives.
 - Policy prohibiting hardcoded production credentials and private key material
 - Ignore/package rules for common secret-bearing files
 
@@ -112,10 +112,13 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 - Canonical 12-package release taxonomy
 - Component-specific CHANGELOG extraction
 - Scoped GitHub Actions permissions
+- GitHub Actions pinned to verified full commit SHAs; reviewed dependency updates through Dependabot
 - ZIP artifact generation
 - SHA256 integrity manifests
 - MIT license inclusion in distributed software artifacts
 - Deterministic package naming and release traceability
+- Publish and verify replacement releases before deleting older generated tags
+- Report-only findings require review; tool failures or incomplete scans are not evidence of a clean result
 
 ### Administrative Safety Controls
 
@@ -158,6 +161,7 @@ Additional scrutiny is expected for changes involving Active Directory privilege
 
 | Version | Date | Changes |
 |---|---|---|
+| 4.1 | 2027-01-01 | Aligned private reporting, integrated forensic module, secret scanning, release retention and report-only interpretation |
 | 4.0 | 2026-08-23 | Aligned security scope with 10 functional modules, 12-package release governance, AD CS/PKI, WSUS/SUSDB, supply-chain controls, and current repository engineering standards |
 | 3.0 | 2026-02-03 | Refreshed tag/release support policy and CI/security measures |
 | 2.8 | 2025-07-21 | Added Active Directory integration tooling |

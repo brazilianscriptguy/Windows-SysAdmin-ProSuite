@@ -4,94 +4,89 @@ on:
   workflow_dispatch:
     inputs:
       search_term:
-        description: "Term to search for across the repository"
+        description: "Literal term to search in tracked files; do not enter secrets"
         required: true
         default: "TODO"
+        type: string
       retention_days:
         description: "How many days to keep the artifact (1–90)"
         required: false
         default: "14"
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   search-keyword:
-    name: Search Keyword in Files
+    name: Search Keyword in Tracked Files
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SEARCH_TERM: ${{ inputs.search_term }}
+      RETENTION_DAYS: ${{ inputs.retention_days || '14' }}
 
     steps:
-      - name: Checkout Repository Repository
-        uses: actions/checkout@v7
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-      - name: Initialize search term
+      - name: Validate input
+        id: input
         shell: bash
         run: |
           set -euo pipefail
-          echo "SEARCH_TERM=${{ github.event.inputs.search_term }}" >> "$GITHUB_ENV"
+          if [[ -z "$SEARCH_TERM" || "$SEARCH_TERM" == *$'\n'* || "$SEARCH_TERM" == *$'\r'* ]]; then
+            echo "::error::Enter a nonempty single-line search term."
+            exit 1
+          fi
+          if ! [[ "$RETENTION_DAYS" =~ ^[1-9][0-9]?$ ]] || (( RETENTION_DAYS > 90 )); then
+            echo "::error::Artifact retention must be an integer from 1 to 90."
+            exit 1
+          fi
+          echo "retention=$RETENTION_DAYS" >> "$GITHUB_OUTPUT"
 
       - name: Search and generate report files
         shell: bash
         run: |
           set -euo pipefail
-
           mkdir -p results
-
-          echo " Searching for '${SEARCH_TERM}' in repository files..."
-          # Console output (nice for runtime visibility)
-          grep -rIn --exclude-dir=.git --color=never "${SEARCH_TERM}" . || true
-
-          # Persisted outputs (artifact)
+          # Literal matching, tracked text only; do not echo matches to public logs.
+          set +e
+          git grep --no-color -I -n -F -e "$SEARCH_TERM" -- > results/matches.txt
+          status=$?
+          set -e
+          if (( status > 1 )); then
+            echo "::error::git grep failed (exit $status)."
+            exit "$status"
+          fi
           {
             echo "Keyword Search Report"
-            echo "===================="
-            echo "Repository: ${{ github.repository }}"
-            echo "Ref: ${{ github.ref }}"
-            echo "Run: ${{ github.run_id }}"
-            echo "Search: ${SEARCH_TERM}"
-            echo "Timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"
-            echo
-            echo "Matches:"
-            echo "--------"
+            echo "Repository: $GITHUB_REPOSITORY"
+            echo "Ref: $GITHUB_REF"
+            echo "Run: $GITHUB_RUN_ID"
+            echo "Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Matching lines: $(wc -l < results/matches.txt)"
           } > results/report.txt
 
-          if grep -rIn --exclude-dir=.git --color=never "${SEARCH_TERM}" . > results/matches.txt; then
-            echo " Matches found: $(wc -l < results/matches.txt)" | tee -a results/report.txt
-            echo >> results/report.txt
-            cat results/matches.txt >> results/report.txt
-          else
-            echo " No matches found." | tee -a results/report.txt
-            : > results/matches.txt
-          fi
-
-      - name: Publish a permanent job summary (visible after the run)
+      - name: Publish workflow summary
         shell: bash
         run: |
           set -euo pipefail
-          echo "## Keyword Search Results" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Search term:** \`${SEARCH_TERM}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Artifact retention:** \`${{ github.event.inputs.retention_days }} day(s)\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          if [ -s results/matches.txt ]; then
-            echo "**Matches:** $(wc -l < results/matches.txt)" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "<details><summary>Preview (first 200 lines)</summary>" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo '```text' >> "$GITHUB_STEP_SUMMARY"
-            head -n 200 results/matches.txt >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            echo "</details>" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "**Matches:** 0" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "⬇️ Download the **keyword-search-results** artifact from this workflow run page (Artifacts section)." >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "## Keyword Search Results"
+            echo
+            echo "**Matching lines:** $(wc -l < results/matches.txt)"
+            echo "**Artifact retention:** $RETENTION_DAYS days"
+            echo
+            echo "Review the keyword-search-results artifact; matching file contents are not printed in the summary."
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload results as an artifact (time-limited, not only runtime)
-        uses: actions/upload-artifact@v4
+      - name: Upload results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: keyword-search-results
           path: results/
           if-no-files-found: error
-          retention-days: ${{ github.event.inputs.retention_days }}
+          retention-days: ${{ steps.input.outputs.retention }}

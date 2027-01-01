@@ -1,5 +1,7 @@
 # Contributing to Windows-SysAdmin-ProSuite
 
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+
 Thank you for your interest in contributing to **Windows-SysAdmin-ProSuite**.
 
 The repository is an enterprise-oriented Windows automation platform covering Active Directory, IAM, LDAP/SSO, AD CS and enterprise PKI, Group Policy, Windows Server, Windows 10/11, WSUS and SUSDB, ITSM-aligned lifecycle automation, Blue Team operations, and DFIR.
@@ -12,16 +14,20 @@ Contributions are welcome when they preserve the repository's engineering, secur
 
 The project currently maintains **10 functional Suite Modules**:
 
-- `ADCS-Management-Tools`
-- `AD-SSO-Integrations`
-- `BlueTeam-Tools`
-- `Core-ScriptLibrary`
-- `GPO-Templates`
-- `ITSM-Templates-SVR`
-- `ITSM-Templates-WKS`
-- `ProSuite-Hub`
-- `SysAdmin-Tools`
-- `WSUS-Management-Tools`
+| Suite module | Repository location |
+| --- | --- |
+| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md) | `SysAdmin-Tools/ADCS-Management-Tools/` |
+| [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
+| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../BlueTeam-Tools/README.md) | `BlueTeam-Tools/` |
+| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=for-the-badge&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md) | `Core-ScriptLibrary/` |
+| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md) | `SysAdmin-Tools/GroupPolicyObjects-Templates/` |
+| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md) | `ITSM-Templates-SVR/` |
+| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md) | `ITSM-Templates-WKS/` |
+| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ProSuite-Hub/README.md) | `ProSuite-Hub/` |
+| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/README.md) | `SysAdmin-Tools/` |
+| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md) | `SysAdmin-Tools/WSUS-Management-Tools/` |
+
+The BlueTeam module contains the peer submodules EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
 
 GitHub Actions manages **12 distribution packages**: the 10 modules above plus:
 
@@ -108,8 +114,8 @@ Before submission:
 - Run PSScriptAnalyzer with repository settings.
 - Run Prettier checks for supported Markdown, YAML, JSON, and web/configuration assets.
 - Respect `.editorconfig`, `.gitattributes`, `.prettierrc`, and `.prettierignore`.
-- Ensure Gitleaks does not identify committed secrets.
-- Review relevant SARIF or code-scanning findings.
+- Review Gitleaks findings. Do not commit secrets or use broad documentation exceptions.
+- Review relevant SARIF, tool execution status, and code-scanning findings. A successful report-only workflow does not certify that findings are absent.
 
 ### 5. Documentation and Release Governance
 
@@ -163,6 +169,17 @@ Do not test destructive operations against production systems without authorizat
 - [ ] Applicable CI checks pass.
 
 ---
+
+## Automation and Distribution Safety
+
+| Control | Contributor expectation |
+| --- | --- |
+| CI reporting | Preserve report-only defaults; distinguish completed analyses, findings and tool failures. |
+| Workflow inputs | Pass untrusted context through environment variables; validate values and quote arguments. |
+| Release maintenance | Keep previous generated releases until the complete replacement matrix succeeds. Do not run destructive maintenance to test a PR. |
+| Package publication | Validate staging against the nuspec and publish only from main through the explicit manual workflow. |
+| Dependency updates | Review Dependabot PRs against the relevant manifest and runtime compatibility baseline. Pin GitHub Actions to verified full commit SHAs with the version tag documented in a comment. |
+| Evidence and logs | Review artifacts for sensitive data; never publish raw production credentials or case evidence. |
 
 ## Licensing and Reuse
 
