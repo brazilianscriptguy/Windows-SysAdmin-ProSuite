@@ -50,6 +50,7 @@ All notable repository changes are documented in this file.
 - Separated authentication logic, environment-specific configuration, and sensitive credential material.
 - Aligned CHANGELOG headings, workflow detection, release tags, artifacts, and repository links with the canonical component name.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
 
 ### Security
 
@@ -106,6 +107,7 @@ All notable repository changes are documented in this file.
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
 
 ### Security
 
@@ -324,6 +326,7 @@ All notable repository changes are documented in this file.
 - Update Manage-Disabled-Expired-ADUserAccounts.ps1 to v4.2.4 (`0431a60`)
 - Upgrade Cleanup-InactiveADComputersAccounts.ps1 to v1.5.0 (`2e06e72`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
 
 ### Security
 
