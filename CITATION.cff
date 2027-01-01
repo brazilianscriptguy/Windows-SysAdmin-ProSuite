@@ -26,7 +26,6 @@ version: "1.8.8"
 date-released: "2026-02-03"
 
 license: "MIT"
-license-url: "https://opensource.org/licenses/MIT"
 
 abstract: >
   Windows-SysAdmin-ProSuite is an enterprise-oriented collection of
@@ -38,11 +37,14 @@ abstract: >
   integration, Group Policy administration, Windows Server and Windows 10/11
   management, WSUS administration, system configuration and deployment,
   Blue Team and Digital Forensics and Incident Response (DFIR) operations,
+  including event log monitoring, integrated forensic tooling, and incident response,
   security hardening, ITSM-aligned standardization, and infrastructure
   administration. The repository emphasizes modularity, repeatability,
   least-privilege administration, structured logging, operational
   traceability, controlled change management, security governance,
   maintainability, and automation suitable for enterprise environments.
+  The distribution model includes component-level and aggregate archives,
+  SHA256 integrity manifests, and structured package metadata.
 
 keywords:
   - PowerShell
@@ -74,6 +76,9 @@ keywords:
   - Digital Forensics
   - DFIR
   - Incident Response
+  - Windows Event Logs
+  - EVTX
+  - Evidence Preservation
   - Security Hardening
   - ITSM
   - Governance

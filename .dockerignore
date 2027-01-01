@@ -98,3 +98,15 @@ Icon?
 *.dotCover
 *.ncrunch*
 _ReSharper*/
+
+# Root-level CI reports and package staging (generated, never source).
+nupkg-out/
+tmp-sysadmin-prosuite/
+lint-reports/
+secret-scan-reports/
+editorconfig-reports/
+vbscript-reports/
+results/
+prettier-report.txt
+prettier-summary.md
+prettier-files.txt
