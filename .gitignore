@@ -9,7 +9,6 @@
 *.bak
 *.swo
 *.swp
-*.lock
 *.directory
 *.ps1~
 *.md.bak
@@ -44,16 +43,26 @@ NuGetPackageContent/
 
 # Keep *.nuspec under version control as package source-of-truth.
 
+# Local secrets and private-key containers; examples remain versioned.
 .env
 .env.*
 !.env.example
 !.env.template
-secrets.*
-credentials.*
 *.pfx
 *.p12
 *.key
 *.kdbx
+*.ppk
+*.pvk
+*.p8
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+secrets.*
+credentials.*
 
 # Public certificate formats are intentionally not ignored globally.
 # Non-secret public certificates may be valid repository content.
@@ -86,7 +95,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Lock files remain versioned for reproducible dependency resolution.
+# Dependency lockfiles remain versioned for reproducible builds.
 
 **/__pycache__/
 *.py[cod]

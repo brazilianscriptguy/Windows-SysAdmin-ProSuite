@@ -9,6 +9,8 @@
 .prettierignore
 .prettierrc
 .dockerignore
+.psscriptanalyzer.json
+.psscriptanalyzer.psd1
 
 .vscode/
 .idea/
@@ -39,6 +41,8 @@ drafts/
 bin/
 obj/
 out/
+dist/
+build/
 artifacts/
 *.dll
 *.exe
@@ -58,16 +62,38 @@ NuGet/
 .nuget/
 NuGetPackageContent/
 
+# Private material must never enter package payloads.
 .env
 .env.*
 !.env.example
 !.env.template
-secrets.*
-credentials.*
 *.pfx
 *.p12
 *.key
 *.kdbx
+*.ppk
+*.pvk
+*.p8
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+secrets.*
+credentials.*
+
+# Dependency and interpreter caches
+node_modules/
+vendor/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
 
 Thumbs.db
 .DS_Store

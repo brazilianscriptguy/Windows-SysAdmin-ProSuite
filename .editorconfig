@@ -15,7 +15,7 @@ charset = utf-8-bom
 indent_style = space
 indent_size = 4
 
-[*.psd1]
+[*.{psd1,pssc,psc1}]
 charset = utf-8
 indent_style = space
 indent_size = 4
@@ -38,10 +38,6 @@ indent_size = 2
 indent_style = space
 indent_size = 2
 
-[*.lock]
-indent_style = space
-indent_size = 2
-
 [*.{md,rst}]
 indent_style = space
 indent_size = 2
@@ -54,7 +50,10 @@ indent_size = 2
 [*.env]
 indent_style = space
 indent_size = 2
-insert_final_newline = true
+
+[.env.*]
+indent_style = space
+indent_size = 2
 
 [*.csv]
 charset = utf-8
@@ -67,7 +66,8 @@ end_of_line = lf
 trim_trailing_whitespace = false
 
 [*.reg]
-charset = utf-16le
+# Preserve the existing registry export encoding; do not force conversion.
+charset = unset
 end_of_line = crlf
 indent_style = space
 indent_size = 4

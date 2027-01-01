@@ -1,9 +1,6 @@
 {
   "IncludeDefaultRules": false,
-  "Severity": [
-    "Error",
-    "Warning"
-  ],
+  "Severity": ["Error", "Warning"],
   "IncludeRules": [
     "PSAvoidUsingInvokeExpression",
     "PSAvoidUsingPlainTextForPassword",
@@ -13,7 +10,9 @@
     "PSAvoidUsingWriteHost",
     "PSAvoidUsingCmdletAliases",
     "PSUseShouldProcessForStateChangingFunctions",
-    "PSAvoidUsingWMICmdlet"
+    "PSAvoidUsingWMICmdlet",
+    "PSAvoidUsingBrokenHashAlgorithms",
+    "PSUseCompatibleSyntax"
   ],
   "Rules": {
     "PSAvoidUsingInvokeExpression": { "Enable": true },
@@ -27,6 +26,7 @@
     "PSAvoidUsingWMICmdlet": { "Enable": true },
     "PSUseConsistentWhitespace": { "Enable": false },
     "PSUseConsistentIndentation": { "Enable": false },
-    "PSAvoidGlobalVars": { "Enable": false }
+    "PSAvoidGlobalVars": { "Enable": false },
+    "PSUseCompatibleSyntax": { "Enable": true, "TargetVersions": ["5.1"] }
   }
 }

@@ -15,7 +15,9 @@
         'PSAvoidUsingWriteHost',
         'PSAvoidUsingCmdletAliases',
         'PSUseShouldProcessForStateChangingFunctions',
-        'PSAvoidUsingWMICmdlet'
+        'PSAvoidUsingWMICmdlet',
+        'PSAvoidUsingBrokenHashAlgorithms',
+        'PSUseCompatibleSyntax'
     )
 
     Rules = @{
@@ -28,6 +30,10 @@
         PSAvoidUsingCmdletAliases = @{ Enable = $true }
         PSUseShouldProcessForStateChangingFunctions = @{ Enable = $true }
         PSAvoidUsingWMICmdlet = @{ Enable = $true }
+        PSUseCompatibleSyntax = @{
+            Enable = $true
+            TargetVersions = @('5.1')
+        }
 
         # Formatting is delegated to EditorConfig and dedicated formatters.
         PSUseConsistentWhitespace = @{ Enable = $false }
