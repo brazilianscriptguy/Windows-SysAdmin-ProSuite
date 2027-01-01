@@ -123,12 +123,7 @@ jobs:
           ) | Set-Content -Encoding UTF8 $ps51Out
           '' | Set-Content -Encoding UTF8 $failOut
 
-          $baselineSarif = @{
-            '$schema' = 'https://json.schemastore.org/sarif-2.1.0.json'
-            version   = '2.1.0'
-            runs      = @(@{ tool = @{ driver = @{ name = 'PSScriptAnalyzer'; version = '0' } }; results = @() })
-          }
-          $baselineSarif | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 $sarifOut
+          Remove-Item -LiteralPath $sarifOut -ErrorAction SilentlyContinue
 
           exit 0
 
@@ -349,6 +344,14 @@ jobs:
           $settingsArgs = @{}
           if ($useSettings) { $settingsArgs['Settings'] = $settingsPath }
           $complete = $true
+          $analyzedCount = 0
+          $parseRejectedCount = 0
+          try {
+            Import-Module PSScriptAnalyzer -RequiredVersion $env:PSA_VERSION -Force -ErrorAction Stop
+          } catch {
+            $complete = $false
+            $_ | Out-String | Add-Content -Encoding UTF8 $failOut
+          }
           if (-not $useSettings -or $count -eq 0 -or -not (Get-Command Invoke-ScriptAnalyzer -ErrorAction SilentlyContinue)) {
             $complete = $false
             'Analysis incomplete: missing settings, analyzer, or source files.' | Add-Content -Encoding UTF8 $failOut
@@ -363,8 +366,29 @@ jobs:
               foreach ($p in $paths) {
                 if ([string]::IsNullOrWhiteSpace($p)) { continue }
                 try {
+                  # Parse source without executing it. Invalid syntax is a source finding,
+                  # not an analyzer crash; rule analysis requires a valid AST.
+                  $tokens = $null
+                  $parseErrors = $null
+                  $null = [System.Management.Automation.Language.Parser]::ParseFile($p, [ref]$tokens, [ref]$parseErrors)
+                  if ($parseErrors) {
+                    $parseRejectedCount++
+                    foreach ($parseError in $parseErrors) {
+                      $all.Add([pscustomobject]@{
+                        RuleName = 'PSParserError'
+                        Severity = 'Error'
+                        Message = [string]$parseError.Message
+                        ScriptName = [IO.Path]::GetFileName($p)
+                        ScriptPath = $p
+                        Line = [int]$parseError.Extent.StartLineNumber
+                        Column = [int]$parseError.Extent.StartColumnNumber
+                      })
+                    }
+                    continue
+                  }
                   $r = Invoke-ScriptAnalyzer -Path $p -Recurse:$false @settingsArgs -ErrorAction Stop
                   if ($r) { foreach ($item in @($r)) { $all.Add($item) } }
+                  $analyzedCount++
                 } catch {
                   $complete = $false
                   $_ | Out-String | Add-Content -Encoding UTF8 $failOut
@@ -380,6 +404,7 @@ jobs:
           }
 
           if (-not $results) { $results = @() }
+          if (($analyzedCount + $parseRejectedCount) -ne $count) { $complete = $false }
 
           # Preserve all analyzer findings. Review narrowly justified suppressions in source, not by function-name heuristic.
           # Reports
@@ -395,6 +420,9 @@ jobs:
           $md.Add("")
           $md.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
           $md.Add("Files selected: $count")
+          $md.Add("Files analyzed by PSScriptAnalyzer: $analyzedCount")
+          $md.Add("Files rejected by syntax parser (rule analysis unavailable): $parseRejectedCount")
+          $md.Add("Syntax errors are reported as PSParserError findings; review and correct the affected source files.")
           $md.Add("Settings file used: $useSettings ($($env:SETTINGS_FILE))")
           $md.Add("Total findings: $(@($results).Count)")
           $md.Add("")
@@ -418,6 +446,8 @@ jobs:
           $summary.Add("PSScriptAnalyzer (Report-Only)")
           $summary.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
           $summary.Add("Files selected: $count")
+          $summary.Add("Files analyzed by PSScriptAnalyzer: $analyzedCount")
+          $summary.Add("Files rejected by syntax parser (rule analysis unavailable): $parseRejectedCount")
           $summary.Add("Settings file used: $useSettings ($($env:SETTINGS_FILE))")
           $summary.Add("Total findings: $(@($results).Count)")
           foreach ($g in $bySev) { $summary.Add("  $($g.Name): $($g.Count)") }
@@ -451,7 +481,8 @@ jobs:
             }
 
             foreach ($r in $results) {
-              $scriptRel = [string]$r.ScriptName
+              $scriptRel = [string]$r.ScriptPath
+              if ([string]::IsNullOrWhiteSpace($scriptRel)) { $scriptRel = [string]$r.ScriptName }
               if (-not [string]::IsNullOrWhiteSpace($scriptRel)) {
                 $scriptRel = $scriptRel.Replace("$env:GITHUB_WORKSPACE\", '').Replace("$env:GITHUB_WORKSPACE/", '').Replace('\', '/')
               }
@@ -483,6 +514,7 @@ jobs:
           "complete=$($complete.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
           if (-not $complete) {
             Remove-Item -LiteralPath $sarifOut -ErrorAction SilentlyContinue
+            "Final status: INCOMPLETE. See $failOut." | Add-Content -Encoding UTF8 $sumOut
             Write-Warning "Incomplete analyzer execution; see $failOut. Findings are not certified."
           }
           exit 0

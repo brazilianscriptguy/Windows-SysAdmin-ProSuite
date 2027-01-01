@@ -98,7 +98,7 @@ jobs:
       - name: "️ Set Up Node.js (LTS) + Cache"
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          node-version: "20"
+          node-version: "24"
           cache: "${{ steps.pm.outputs.manager }}"
 
       - name: " Install Dependencies (only if package.json exists)"
