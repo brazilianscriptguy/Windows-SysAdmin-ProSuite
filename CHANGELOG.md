@@ -110,6 +110,7 @@ All notable repository changes are documented in this file.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 - align repository dotfiles and secure configuration defaults (#92) (`41425e9`)
 - promote Integrated-Forensic-Toolset to standalone module (#93) (`4bb6b9b`)
+- Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
 
 ### Security
 
@@ -288,6 +289,7 @@ All notable repository changes are documented in this file.
 - tabulate engineering principles and link distribution package badges (`35c1de2`)
 - simplify distribution catalog and expand contribution governance table (`5508cc9`)
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- Align root repository files with 2027 ProSuite governance (#101) (`3513cbc`)
 
 ### Security
 
