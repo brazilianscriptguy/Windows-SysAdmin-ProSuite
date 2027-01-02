@@ -2,9 +2,9 @@
 
 # BlueTeam-Tools
 
-### DFIR · Forensic Readiness · Security Visibility
+**DFIR · Forensic Readiness · Security Visibility**
 
-[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Release Assets](https://img.shields.io/badge/Release%20Assets-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 ## 🧭 Overview
 
-![Purpose](https://img.shields.io/badge/Purpose-Forensic%20Operations-blue?style=for-the-badge) ![Design](https://img.shields.io/badge/Design-Auditable-success?style=for-the-badge) ![Execution](https://img.shields.io/badge/Execution-Deterministic-6A5ACD?style=for-the-badge)
+![Purpose](https://img.shields.io/badge/Purpose-Forensic%20Operations-blue?style=flat-square) ![Design](https://img.shields.io/badge/Design-Auditable-success?style=flat-square) ![Execution](https://img.shields.io/badge/Execution-Deterministic-6A5ACD?style=flat-square)
 
 The **BlueTeam-Tools Suite** is a **forensic-grade PowerShell toolkit** designed for **Blue Team**, **DFIR**, and **Cybersecurity Operations** within Windows enterprise and public-sector environments.
 
@@ -41,7 +41,7 @@ All tools follow the same engineering principles applied across **Windows-SysAdm
 
 ## 🧪 Core Capabilities
 
-![Forensics](https://img.shields.io/badge/Forensics-Ready-black?style=for-the-badge) ![Logging](https://img.shields.io/badge/Logging-Structured-success?style=for-the-badge) ![Reports](https://img.shields.io/badge/Reports-CSV%20%7C%20LOG-informational?style=for-the-badge) ![GUI](https://img.shields.io/badge/GUI-Available-blueviolet?style=for-the-badge)
+![Forensics](https://img.shields.io/badge/Forensics-Ready-black?style=flat-square) ![Logging](https://img.shields.io/badge/Logging-Structured-success?style=flat-square) ![Reports](https://img.shields.io/badge/Reports-CSV%20%7C%20LOG-informational?style=flat-square) ![GUI](https://img.shields.io/badge/GUI-Available-blueviolet?style=flat-square)
 
 - 🔍 **Forensic Automation**  
   Extraction of Windows Event Logs, registry artifacts, network sessions, user activity, and volatile system state.
@@ -58,13 +58,13 @@ All tools follow the same engineering principles applied across **Windows-SysAdm
 
 ## 🧩 Script Categories & Architecture
 
-![Architecture](https://img.shields.io/badge/Architecture-Modular-008080?style=for-the-badge) ![Integration](https://img.shields.io/badge/Integration-IR%20Pipelines-4B0082?style=for-the-badge) ![Structure](https://img.shields.io/badge/Structure-Folder%20Based-2F4F4F?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/Architecture-Modular-008080?style=flat-square) ![Integration](https://img.shields.io/badge/Integration-IR%20Pipelines-4B0082?style=flat-square) ![Structure](https://img.shields.io/badge/Structure-Folder%20Based-2F4F4F?style=flat-square)
 
-| Component | Operational purpose | Documentation |
-| --- | --- | --- |
-| [![EventLogMonitoring](https://img.shields.io/badge/EventLogMonitoring-3978AD?style=for-the-badge)](./EventLogMonitoring/) | Focused event-specific auditing, live/archived log analysis, EVTX counting, and supporting log-management utilities. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./EventLogMonitoring/README.md) |
-| [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-6A5ACD?style=for-the-badge)](./Integrated-Forensic-Toolset/) | Integrated EVTX evidence reconstruction, multi-event timelines, identity correlation, SQL-first parsing and schema intelligence. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./Integrated-Forensic-Toolset/README.md) |
-| [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-B45C26?style=for-the-badge)](./IncidentResponse/) | Live-response and post-incident utilities for volatile artifacts, active sessions, system metadata and threat indicators. | [![README](https://img.shields.io/badge/README-0A66C2?style=for-the-badge&logo=github&logoColor=white)](./IncidentResponse/README.md) |
+| Component | Operational purpose |
+| --- | --- |
+| [![EventLogMonitoring](https://img.shields.io/badge/EventLogMonitoring-3978AD?style=flat-square&logo=github&logoColor=white)](./EventLogMonitoring/README.md) | Focused event-specific auditing, live/archived log analysis, EVTX counting, and supporting log-management utilities. |
+| [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-3978AD?style=flat-square&logo=github&logoColor=white)](./Integrated-Forensic-Toolset/README.md) | Integrated EVTX evidence reconstruction, multi-event timelines, identity correlation, SQL-first parsing and schema intelligence. |
+| [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-3978AD?style=flat-square&logo=github&logoColor=white)](./IncidentResponse/README.md) | Live-response and post-incident utilities for volatile artifacts, active sessions, system metadata and threat indicators. |
 
 > Folder structure reflects **operational separation**, not execution order.
 
@@ -74,7 +74,7 @@ All tools follow the same engineering principles applied across **Windows-SysAdm
 
 ## 🏛️ Scope & Target Audience
 
-![Audience](https://img.shields.io/badge/Audience-Blue%20Team-orange?style=for-the-badge) ![Audience](https://img.shields.io/badge/Audience-DFIR-darkred?style=for-the-badge) ![Audience](https://img.shields.io/badge/Audience-Public%20Sector-0047AB?style=for-the-badge) ![Audience](https://img.shields.io/badge/Audience-Enterprise%20SOC-2E8B57?style=for-the-badge)
+![Audience](https://img.shields.io/badge/Audience-Blue%20Team-orange?style=flat-square) ![Audience](https://img.shields.io/badge/Audience-DFIR-darkred?style=flat-square) ![Audience](https://img.shields.io/badge/Audience-Public%20Sector-0047AB?style=flat-square) ![Audience](https://img.shields.io/badge/Audience-Enterprise%20SOC-2E8B57?style=flat-square)
 
 Designed for professionals operating in:
 
@@ -90,7 +90,7 @@ Designed for professionals operating in:
 
 ## ⚙️ Requirements & Environment
 
-![PS](https://img.shields.io/badge/PowerShell-Minimum%205.1-5391FE?style=for-the-badge&logo=powershell) ![Privileges](https://img.shields.io/badge/Privileges-Administrator-critical?style=for-the-badge) ![Compatibility](https://img.shields.io/badge/Compatibility-Windows%20Native-success?style=for-the-badge)
+![PS](https://img.shields.io/badge/PowerShell-Minimum%205.1-5391FE?style=flat-square&logo=powershell) ![Privileges](https://img.shields.io/badge/Privileges-Administrator-critical?style=flat-square) ![Compatibility](https://img.shields.io/badge/Compatibility-Windows%20Native-success?style=flat-square)
 
 - **PowerShell**  
   Minimum **5.1** (PowerShell 7+ supported)
@@ -123,7 +123,7 @@ Get-ExecutionPolicy -List
 
 ## 🚀 Getting Started
 
-![Clone](https://img.shields.io/badge/Access-Git%20Clone-181717?style=for-the-badge&logo=github) ![Workflow](https://img.shields.io/badge/Workflow-Review%20→%20Execute-blue?style=for-the-badge)
+![Clone](https://img.shields.io/badge/Access-Git%20Clone-181717?style=flat-square&logo=github) ![Workflow](https://img.shields.io/badge/Workflow-Review%20→%20Execute-blue?style=flat-square)
 
 ```powershell
 git clone https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite.git
@@ -147,7 +147,7 @@ cd Windows-SysAdmin-ProSuite/BlueTeam-Tools
 
 ## 🔗 Integration & Interoperability
 
-![Integration](https://img.shields.io/badge/Integration-GPO-blue?style=for-the-badge) ![Integration](https://img.shields.io/badge/Integration-Scheduled%20Tasks-4682B4?style=for-the-badge) ![Integration](https://img.shields.io/badge/Integration-SIEM-informational?style=for-the-badge)
+![Integration](https://img.shields.io/badge/Integration-GPO-blue?style=flat-square) ![Integration](https://img.shields.io/badge/Integration-Scheduled%20Tasks-4682B4?style=flat-square) ![Integration](https://img.shields.io/badge/Integration-SIEM-informational?style=flat-square)
 
 BlueTeam tools are designed to integrate with:
 
@@ -163,7 +163,7 @@ BlueTeam tools are designed to integrate with:
 
 ## 🤝 Support & Community
 
-[![Email](https://img.shields.io/badge/Email-luizhamilton.lhr@gmail.com-D14836?style=for-the-badge&logo=gmail)](mailto:luizhamilton.lhr@gmail.com) [![Patreon](https://img.shields.io/badge/Support-Patreon-red?style=for-the-badge&logo=patreon)](https://patreon.com/brazilianscriptguy) [![BuyMeACoffee](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-yellow?style=for-the-badge&logo=buymeacoffee)](https://buymeacoffee.com/brazilianscriptguy) [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-blue?style=for-the-badge&logo=kofi)](https://ko-fi.com/brazilianscriptguy) [![GoFundMe](https://img.shields.io/badge/Support-GoFundMe-green?style=for-the-badge&logo=gofundme)](https://gofundme.com/f/brazilianscriptguy)
+[![Suite Contact & Support](https://img.shields.io/badge/Suite%20Contact%20%26%20Support-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/README.md#support)
 
 ---
 
@@ -175,11 +175,8 @@ BlueTeam tools are designed to integrate with:
 
 ## 🤝 Contributing & Reuse
 
-| Area | Guidance | Resource |
-| --- | --- | --- |
-| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
-| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
-| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
-| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
+
+[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

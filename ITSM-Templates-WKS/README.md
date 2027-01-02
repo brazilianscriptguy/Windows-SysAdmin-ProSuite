@@ -2,9 +2,9 @@
 
 # ITSM-Templates-WKS
 
-### Enterprise Workstation Standardization · Windows 10/11 · PowerShell Automation
+**Enterprise Workstation Standardization · Windows 10/11 · PowerShell Automation**
 
-[![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![PowerShell](https://img.shields.io/badge/Windows%20PowerShell-5.1-3978AD?style=for-the-badge&logo=powershell&logoColor=white)](ITSM-Templates-WKS.ps1) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](../LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Operator Console](https://img.shields.io/badge/Operator%20Console-3978AD?style=flat-square&logo=powershell&logoColor=white)](ITSM-Templates-WKS.ps1) [![Release Assets](https://img.shields.io/badge/Release%20Assets-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-WKS)
 
 </div>
 
@@ -21,13 +21,13 @@ ITSM-Templates-WKS is the public, US-English workstation provisioning model main
 
 | Layer | Purpose | Source |
 | --- | --- | --- |
-| Operator console | Phase-aware WinForms UI, hostname preparation, controlled reboot, evidence | [![Console](https://img.shields.io/badge/Console-3978AD?style=for-the-badge&logo=powershell)](ITSM-Templates-WKS.ps1) |
-| Before domain join | Eligibility, baseline application, convergence | [![Pre--domain](https://img.shields.io/badge/Pre--domain-3978AD?style=for-the-badge)](BeforeJoinDomain/) |
-| After domain join | Forest, secure channel, DNS, Group Policy and CA/WSUS checks | [![Post--domain](https://img.shields.io/badge/Post--domain-3978AD?style=for-the-badge)](AfterJoinDomain/) |
-| Components | Security, network, hostname, appearance, PKI, WSUS and package integrity | [![Scripts](https://img.shields.io/badge/Scripts-3978AD?style=for-the-badge)](Assets/Scripts/) |
-| Configuration | Explicit opt-in for organization-specific settings | [![Profile](https://img.shields.io/badge/Profile-3978AD?style=for-the-badge)](Config/Deployment.example.json) |
-| Integrity | All shipped module files SHA-256 checks | [![Manifest](https://img.shields.io/badge/Manifest-3978AD?style=for-the-badge)](MANIFEST-SHA256.json) |
-| L1 procedure | Preparation, validation and escalation | [![Guide](https://img.shields.io/badge/Operator%20Guide-3978AD?style=for-the-badge)](PREPARATION-ITSM-Templates-L1.html) |
+| Operator console | Phase-aware WinForms UI, hostname preparation, controlled reboot, evidence | [![Console](https://img.shields.io/badge/Console-3978AD?style=flat-square&logo=powershell)](ITSM-Templates-WKS.ps1) |
+| Before domain join | Eligibility, baseline application, convergence | [![Pre--domain](https://img.shields.io/badge/Pre--domain-3978AD?style=flat-square)](BeforeJoinDomain/) |
+| After domain join | Forest, secure channel, DNS, Group Policy and CA/WSUS checks | [![Post--domain](https://img.shields.io/badge/Post--domain-3978AD?style=flat-square)](AfterJoinDomain/) |
+| Components | Security, network, hostname, appearance, PKI, WSUS and package integrity | [![Scripts](https://img.shields.io/badge/Scripts-3978AD?style=flat-square)](Assets/Scripts/) |
+| Configuration | Explicit opt-in for organization-specific settings | [![Profile](https://img.shields.io/badge/Profile-3978AD?style=flat-square)](Config/Deployment.example.json) |
+| Integrity | All shipped module files SHA-256 checks | [![Manifest](https://img.shields.io/badge/Manifest-3978AD?style=flat-square)](MANIFEST-SHA256.json) |
+| L1 procedure | Preparation, validation and escalation | [![Guide](https://img.shields.io/badge/Operator%20Guide-3978AD?style=flat-square)](PREPARATION-ITSM-Templates-L1.html) |
 
 ## Deployment
 
@@ -86,31 +86,29 @@ Neither domain joining nor unjoining is performed by this provisioning pipeline.
 | Evidence | Transcripts in `%ProgramData%\BrazilianScriptGuy-ITSM-Templates-WKS\Logs`; state and selected backups below the same protected root |
 | Pilot | Fresh image, optional profiles, RDP recovery, hostname reboot, domain join, current/new user appearance and effective management policy |
 
-[![Test Plan](https://img.shields.io/badge/Test%20Plan-3978AD?style=for-the-badge)](Tests/README.md) [![Migration Notes](https://img.shields.io/badge/Migration%20Notes-3978AD?style=for-the-badge)](Assets/MainDocs/Migration-Guide.md)
+[![Test Plan](https://img.shields.io/badge/Test%20Plan-3978AD?style=flat-square)](Tests/README.md) [![Migration Notes](https://img.shields.io/badge/Migration%20Notes-3978AD?style=flat-square)](Assets/MainDocs/Migration-Guide.md)
 
 ## Operational Documentation
 
 | Reference | Purpose |
 | --- | --- |
-| [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | 2027.02 · Ten units, 24 Linux subsections, 37-page US-English guide · [![PDF](https://img.shields.io/badge/PDF-B23A48?style=for-the-badge)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![DOCX](https://img.shields.io/badge/DOCX-2456A6?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) |
-| [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [![PDF](https://img.shields.io/badge/PDF-3978AD?style=flat-square&logo=github&logoColor=white)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
-| [![File Reconciliation](https://img.shields.io/badge/File%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/File-Migration-Reconciliation.csv) | Disposition of all 129 source files |
-| [![Registry Reconciliation](https://img.shields.io/badge/Registry%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/Registry-Policy-Reconciliation.csv) | Inventory of 71 original directives |
-| [![Appearance Builder](https://img.shields.io/badge/Appearance%20Builder-3978AD?style=for-the-badge)](Assets/Themes/Build-PublicAppearanceAssets.ps1) | Generate neutral public images and a Windows theme cabinet locally |
-| [![Desktop Profile](https://img.shields.io/badge/Desktop%20Profile-3978AD?style=for-the-badge)](Config/DesktopPayload.example.json) | Examples for application, web and shared-folder shortcuts |
+| [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=flat-square)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | 2027.02 · Ten units, 24 Linux subsections, 37-page US-English guide · [![PDF](https://img.shields.io/badge/PDF-B23A48?style=flat-square)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![DOCX](https://img.shields.io/badge/DOCX-2456A6?style=flat-square)](Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) |
+| [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=flat-square)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [![PDF](https://img.shields.io/badge/PDF-3978AD?style=flat-square&logo=github&logoColor=white)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
+| [![File Reconciliation](https://img.shields.io/badge/File%20Reconciliation-3978AD?style=flat-square)](Assets/MainDocs/File-Migration-Reconciliation.csv) | Disposition of all 129 source files |
+| [![Registry Reconciliation](https://img.shields.io/badge/Registry%20Reconciliation-3978AD?style=flat-square)](Assets/MainDocs/Registry-Policy-Reconciliation.csv) | Inventory of 71 original directives |
+| [![Appearance Builder](https://img.shields.io/badge/Appearance%20Builder-3978AD?style=flat-square)](Assets/Themes/Build-PublicAppearanceAssets.ps1) | Generate neutral public images and a Windows theme cabinet locally |
+| [![Desktop Profile](https://img.shields.io/badge/Desktop%20Profile-3978AD?style=flat-square)](Config/DesktopPayload.example.json) | Examples for application, web and shared-folder shortcuts |
 
 ## Standalone Support
 
 The existing independent utilities remain isolated from the deployment workflow. The retired security-reducing tools are not executable in the active module.
 
-[![Support Utilities](https://img.shields.io/badge/Support%20Utilities-3978AD?style=for-the-badge)](Assets/AdditionalSupportScipts/README.md)
+[![Support Utilities](https://img.shields.io/badge/Support%20Utilities-3978AD?style=flat-square)](Assets/AdditionalSupportScipts/README.md)
 
 ## Contributing & Reuse
 
-| Area | Guidance |
-| --- | --- |
-| Contributions | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square)](../.github/CONTRIBUTING.md) Submit focused changes with test evidence. |
-| Security | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square)](../.github/SECURITY.md) Report privately; never commit live infrastructure or credentials. |
-| License | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square)](../LICENSE.txt) Preserve license and attribution. |
+Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
+
+[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · BrazilianScriptGuy · Windows-SysAdmin-ProSuite

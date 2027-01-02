@@ -1,6 +1,6 @@
 # Contributor Covenant Code of Conduct
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
 
 ## Our Pledge
 

@@ -1,6 +1,6 @@
 # Security Policy
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
 
 Windows-SysAdmin-ProSuite contains enterprise administration and security automation for Windows environments, including PowerShell, VBScript, Active Directory, IAM, AD CS/PKI, Group Policy, WSUS/SUSDB, Windows Server, ITSM, Blue Team, and DFIR components.
 
@@ -57,7 +57,7 @@ Users are responsible for validating vendor support, patch level, prerequisites,
 
 Do **not** open a public GitHub Issue for a suspected vulnerability.
 
-Report security concerns privately using [![Private Security Advisory](https://img.shields.io/badge/Private%20Security%20Advisory-B45C26?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/advisories/new) when private vulnerability reporting is available. Otherwise, email **luizhamilton.lhr@gmail.com**.
+Report security concerns privately using [![Private Security Advisory](https://img.shields.io/badge/Private%20Security%20Advisory-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/advisories/new) when private vulnerability reporting is available. Otherwise, email **luizhamilton.lhr@gmail.com**.
 
 Include, when applicable:
 
@@ -149,10 +149,10 @@ Additional scrutiny is expected for changes involving Active Directory privilege
 
 - [![Repository](https://img.shields.io/badge/Repository-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite)
 - [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ADCS-Management-Tools)
-- [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
+- [![ActiveDirectory-SSO-Integrations](https://img.shields.io/badge/ActiveDirectory--SSO--Integrations-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations)
 - [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools)
 - [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/Core-ScriptLibrary)
-- [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/GroupPolicyObjects-Templates)
+- [![GroupPolicyObjects-Templates](https://img.shields.io/badge/GroupPolicyObjects--Templates-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/GroupPolicyObjects-Templates)
 - [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR)
 - [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS)
 - [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub)
