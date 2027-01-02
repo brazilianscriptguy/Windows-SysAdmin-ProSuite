@@ -137,10 +137,11 @@ Ten canonical modules — collectively organized through a common engineering, d
 
 ### Blue Team component architecture
 
-The three peer components below are part of `BlueTeam-Tools`, not additional standalone release identities.
+The four peer folders below are part of `BlueTeam-Tools`, not additional standalone release identities.
 
 | Component | Operational Scope |
 | --- | --- |
+| [![Endpoint-Protection](https://img.shields.io/badge/Endpoint--Protection-315A8A?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/Endpoint-Protection/README.md) | Endpoint security and containment; pending operational validation. |
 | [![EventLogMonitoring](https://img.shields.io/badge/EventLogMonitoring-315A8A?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/EventLogMonitoring/README.md) | Windows event-log monitoring, security audit visibility, and event analysis. |
 | [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-315A8A?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/README.md) | Incident triage, investigation, collection, and response support. |
 | [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-315A8A?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/Integrated-Forensic-Toolset/README.md) | Integrated forensic collection, examination, and evidence-oriented workflows. |

@@ -27,7 +27,7 @@ The project maintains **10 canonical Suite Modules**. ITSM-Templates-SVR is docu
 | [![SysAdmin-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/SysAdmin-Tools.svg)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
 | [![WSUS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/WSUS-Management-Tools.svg)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
 
-The BlueTeam module contains the peer submodules EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
+The BlueTeam module contains the peer folders Endpoint-Protection (pending operational validation), EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
 
 GitHub Actions manages **12 distribution packages**: the 10 modules above plus:
 
