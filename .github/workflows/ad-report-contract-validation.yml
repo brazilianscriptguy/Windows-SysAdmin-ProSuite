@@ -1,0 +1,51 @@
+name: AD Inventory Contract Validation
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "SysAdmin-Tools/ActiveDirectory-Management/**"
+      - ".github/workflows/ad-report-contract-validation.yml"
+  push:
+    branches: [main, develop]
+    paths:
+      - "SysAdmin-Tools/ActiveDirectory-Management/**"
+      - ".github/workflows/ad-report-contract-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ad-report-contract-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-contract:
+    name: Synthetic AD report contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: python3 SysAdmin-Tools/ActiveDirectory-Management/Tests/test_ad_report_contract.py
+
+  windows-synthetic:
+    name: Windows PowerShell 5.1 synthetic AD evidence
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: SysAdmin-Tools/ActiveDirectory-Management
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {
+            throw 'Expected Windows PowerShell 5.1.'
+          }
+          $source = Join-Path $env:GITHUB_WORKSPACE 'SysAdmin-Tools/ActiveDirectory-Management'
+          & (Join-Path $source 'Tests/Test-InventoryEvidence.ps1') -SourceDirectory $source
+          & (Join-Path $source 'Tests/Test-ADReportEvidence.ps1') -SourceDirectory $source

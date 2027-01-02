@@ -1,9 +1,9 @@
 ﻿<##
 .SYNOPSIS
-    PowerShell Script for Retrieving Active Directory User Attributes with Filters for Active, Inactive, and inetOrgPerson Accounts.
+    PowerShell Script for Retrieving Active Directory User Attributes with Filters for Enabled, Disabled, and inetOrgPerson Accounts.
 
 .DESCRIPTION
-    This script retrieves detailed user attributes from Active Directory, providing administrators the option to filter by active, inactive, and inetOrgPerson accounts. The script maintains a user-friendly GUI for easy operation and ensures detailed logging for troubleshooting and audit purposes.
+    This script retrieves detailed user attributes from Active Directory, providing administrators the option to filter by enabled, disabled, and inetOrgPerson accounts. The script maintains a user-friendly GUI for easy operation and ensures detailed logging for troubleshooting and audit purposes.
 
 .AUTHOR
     Luiz Hamilton Silva - @brazilianscriptguy
@@ -63,7 +63,7 @@ function Log-Message {
 
 function Get-AllDomainFQDNs {
     try {
-        $domains = (Get-ADForest).Domains
+        $domains = (Get-ADForest -ErrorAction Stop).Domains
         Log-Message "Retrieved domain FQDNs: $($domains -join ', ')" "DEBUG"
         return $domains
     } catch {
@@ -88,21 +88,26 @@ function Export-ADUserAttributes {
         }
 
         switch ($UserStatus) {
-            "Active" { $filter = "(&" + $filter + "(!(userAccountControl:1.2.840.113556.1.4.803:=2)))" }
-            "Inactive" { $filter = "(&" + $filter + "(userAccountControl:1.2.840.113556.1.4.803:=2))" }
+            { $_ -in @('Enabled','Active') } { $filter = "(&" + $filter + "(!(userAccountControl:1.2.840.113556.1.4.803:=2)))" }
+            { $_ -in @('Disabled','Inactive') } { $filter = "(&" + $filter + "(userAccountControl:1.2.840.113556.1.4.803:=2))" }
         }
 
         Log-Message "Using LDAP filter: $filter" "DEBUG"
         Log-Message "Querying domain: $DomainFQDN" "INFO"
 
-        $users = Get-ADUser -LDAPFilter $filter -Properties $Attributes -Server $DomainFQDN -ErrorAction Stop
-
-        if ($users.Count -eq 0) {
-            Log-Message "No users found in domain $DomainFQDN using provided filters." "WARNING"
-            return $false
+        # Preserve selected attributes, appending source domain, stable ID and DN.
+        $properties = @($Attributes) + @('ObjectGUID','DistinguishedName')
+        $users = @(Get-ADUser -LDAPFilter $filter -Properties $properties -Server $DomainFQDN -ErrorAction Stop)
+        if (@($users | Where-Object { -not $_.ObjectGUID -or -not $_.DistinguishedName }).Count -gt 0) {
+            throw 'User query returned a record without stable identity.'
         }
-
-        $users | Select-Object -Property $Attributes | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
+        $columns = @($Attributes) + @(@{Name='Domain';Expression={$DomainFQDN}},'ObjectGUID','DistinguishedName')
+        if ($users.Count -eq 0) {
+            Log-Message "No users found in domain $DomainFQDN using provided filters; exporting empty report." "INFO"
+            ('"' + ((@($Attributes) + @('Domain','ObjectGUID','DistinguishedName')) -join '","') + '"') | Set-Content -LiteralPath $OutputPath -Encoding UTF8 -ErrorAction Stop
+        } else {
+            $users | Select-Object -Property $columns | Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
+        }
         Log-Message "Export completed successfully. File saved at: $OutputPath" "INFO"
         return $true
     } catch {
@@ -127,7 +132,7 @@ function Show-ExportForm {
     $comboBoxStatus = New-Object System.Windows.Forms.ComboBox
     $comboBoxStatus.Location = '10,110'; $comboBoxStatus.Size = '380,20'
     $comboBoxStatus.DropDownStyle = 'DropDownList'
-    $comboBoxStatus.Items.AddRange(@("All", "Active", "Inactive")); $comboBoxStatus.SelectedIndex = 0
+    $comboBoxStatus.Items.AddRange(@("All", "Enabled", "Disabled")); $comboBoxStatus.SelectedIndex = 0
     $form.Controls.Add($comboBoxStatus)
 
     $checkBoxInetOrgPerson = New-Object System.Windows.Forms.CheckBox
@@ -146,6 +151,7 @@ function Show-ExportForm {
             $domain = $comboBoxDomain.SelectedItem
             $status = $comboBoxStatus.SelectedItem
             $includeInetOrg = $checkBoxInetOrgPerson.Checked
+            $timestamp = Get-Date -Format 'yyyyMMdd_HHmmssfff'
             $output = "$([Environment]::GetFolderPath('MyDocuments'))\${scriptName}_${domain}_${status}_${timestamp}.csv"
 
             if ($attrs.Count -eq 0 -or [string]::IsNullOrWhiteSpace($domain)) {

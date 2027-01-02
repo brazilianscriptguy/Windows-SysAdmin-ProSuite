@@ -1,11 +1,12 @@
 ﻿<#
 .SYNOPSIS
-    PowerShell Script for Gathering Elevated Account Information in AD Forest.
+    PowerShell Script for Read-only Selected-domain Account/Group Name-based Review.
 
 .DESCRIPTION
-    This script gathers information on elevated accounts and privileged groups across 
-    the AD forest to assist in monitoring privileged users and maintaining security 
-    compliance.
+    This script gathers account and group candidates from one selected AD domain.
+    The forest is used for domain selection only. Name/description matching is
+    heuristic, not an authoritative privileged-account inventory or a complete
+    account classification. Query failures prevent report export.
 
 .AUTHOR
     Luiz Hamilton Silva - @brazilianscriptguy
@@ -72,6 +73,7 @@ if (-not (Test-Path $logDir)) {
 $global:logBox = New-Object System.Windows.Forms.ListBox
 $global:results = @{}  # Initialize a hashtable to store results
 $global:selectedDomain = ""
+$global:resultsCollectedAtUtc = $null
 
 # Centralized logging function
 function Write-Log {
@@ -84,7 +86,7 @@ function Write-Log {
     try {
         Add-Content -Path $logPath -Value "$logEntry`r`n" -ErrorAction Stop
         if ($global:logBox -ne $null) {
-            $global:logBox.Invoke([Action] {
+            [void]$global:logBox.Invoke([Action] {
                     $global:logBox.Items.Add($logEntry)
                     $global:logBox.TopIndex = $global:logBox.Items.Count - 1
                 })
@@ -92,7 +94,6 @@ function Write-Log {
     } catch {
         Write-Error "Failed to write to log: $_"
     }
-    Write-Output $logEntry
 }
 
 # Unified error handling
@@ -101,14 +102,14 @@ function Handle-Error {
         [Parameter(Mandatory = $true)][string]$ErrorMessage
     )
     Write-Log -Message "ERROR: $ErrorMessage" -Type "ERROR"
-    [System.Windows.Forms.MessageBox]::Show($ErrorMessage, "Error", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
+    [void][System.Windows.Forms.MessageBox]::Show($ErrorMessage, "Error", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Error)
 }
 
 # Function to create the GUI
 function Create-GUI {
     # Create the form
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = "AD Forest Elevated Accounts Info"
+    $form.Text = "Selected-domain Account/Group Review (heuristic)"
     $form.Size = New-Object System.Drawing.Size(800, 600)
     $form.StartPosition = "CenterScreen"
 
@@ -136,7 +137,7 @@ function Create-GUI {
 
     # Try to set the current domain, but handle it gracefully if it can't be determined
     try {
-        $global:selectedDomain = (Get-ADDomain).DNSRoot
+        $global:selectedDomain = (Get-ADDomain -ErrorAction Stop).DNSRoot
         $comboDomain.Items.Add($global:selectedDomain)
         $comboDomain.SelectedIndex = 0
     } catch {
@@ -159,6 +160,11 @@ function Create-GUI {
     # Add event for domain change
     $comboDomain.add_SelectedIndexChanged({
             $global:selectedDomain = $comboDomain.SelectedItem
+            # Results belong only to the domain of the completed collection.
+            $global:results = @{}
+            $global:resultsCollectedAtUtc = $null
+            $buttonSave.Enabled = $false
+            $textBox.Clear()
             Write-Log -Message "Domain changed to: $global:selectedDomain" -Type "INFO"
         })
 
@@ -193,6 +199,8 @@ function Create-GUI {
 
             $buttonStart.Enabled = $false
             $buttonSave.Enabled = $false
+            $global:results = @{}
+            $global:resultsCollectedAtUtc = $null
             $textBox.Clear()
             $textBox.Text = "Gathering information for domain: $global:selectedDomain, please wait..."
 
@@ -205,10 +213,14 @@ function Create-GUI {
                 $displayResults = $global:results.GetEnumerator() | ForEach-Object {
                     "$($_.Key): $($_.Value -join ', ')"
                 }
-                $textBox.Text = $displayResults -join "`r`n"
+                $global:resultsCollectedAtUtc = [DateTime]::UtcNow.ToString("o")
+                $textBox.Text = "Selected domain: $global:selectedDomain (name/description heuristic; not authoritative privilege evidence)`r`n" + ($displayResults -join "`r`n")
                 $buttonSave.Enabled = $true
                 Write-Log -Message "Information gathering completed successfully for domain '$global:selectedDomain'." -Type "INFO"
             } catch {
+                $global:results = @{}
+                $global:resultsCollectedAtUtc = $null
+                $textBox.Text = "Collection failed; no complete report available."
                 Handle-Error "An error occurred during information gathering: $_"
             } finally {
                 $buttonStart.Enabled = $true
@@ -236,10 +248,13 @@ function Create-GUI {
                         $row | Add-Member -MemberType NoteProperty -Name $domainName -Value ($global:results[$category][$domain] -join ', ')
                     }
 
+                    $row | Add-Member -MemberType NoteProperty -Name "SourceDomain" -Value $domain
+                    $row | Add-Member -MemberType NoteProperty -Name "CollectedAtUtc" -Value $global:resultsCollectedAtUtc
+                    $row | Add-Member -MemberType NoteProperty -Name "EvidenceScope" -Value "Selected-domain name/description heuristic; not authoritative privilege evidence"
                     $csvData += $row
                 }
 
-                $csvData | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8
+                $csvData | Export-Csv -LiteralPath $csvPath -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
                 [System.Windows.Forms.MessageBox]::Show("Results saved to " + $csvPath, "Save Successful", [System.Windows.Forms.MessageBoxButtons]::OK, [System.Windows.Forms.MessageBoxIcon]::Information)
                 Write-Log -Message "Results saved to CSV file: $csvPath" -Type "INFO"
             } catch {
@@ -260,10 +275,9 @@ function Get-ADForestInfo {
     $results = @{}
 
     try {
-        $domainInfo = Get-ADDomain -Identity $SelectedDomain -ErrorAction Stop
+        $domainInfo = Get-ADDomain -Identity $SelectedDomain -Server $SelectedDomain -ErrorAction Stop
     } catch {
-        Handle-Error "Failed to retrieve information for domain '$SelectedDomain': $_"
-        return $null
+        throw "Failed to retrieve information for domain '$SelectedDomain': $_"
     }
 
     $categories = @("Admins Groups", "Administrators Users Accounts into Admins Groups", "Services Accounts", "InetOrgPerson", "Builtin Admins Groups", "Service Group")
@@ -304,12 +318,18 @@ function Get-ADForestInfo {
 function Get-BuiltinAdminsGroups {
     param ($Server)
     try {
-        $builtinAdminsGroups = Get-ADGroup -Filter { Name -like "Administrators" -or Name -like "Admins" -or Name -like "*Admin*" } -Server $Server -Properties Member | 
-            Select-Object Name, DistinguishedName, @{Name = "Member"; Expression = { ($_ | Get-ADGroupMember -Recursive -Server $Server | Where-Object { $_.objectClass -eq "user" }).SamAccountName } }
+        $builtinAdminsGroups = @(Get-ADGroup -Filter { Name -like "Administrators" -or Name -like "Admins" -or Name -like "*Admin*" } -Server $Server -Properties Member -ErrorAction Stop)
+        $builtinAdminsGroups = @(foreach ($group in $builtinAdminsGroups) {
+            $members = @(Get-ADGroupMember -Identity $group.DistinguishedName -Recursive -Server $Server -ErrorAction Stop | Where-Object { $_.objectClass -eq "user" })
+            [PSCustomObject]@{
+                Name = $group.Name
+                DistinguishedName = $group.DistinguishedName
+                Member = @($members | ForEach-Object SamAccountName)
+            }
+        })
         return $builtinAdminsGroups
     } catch {
-        Handle-Error "Failed to retrieve Builtin Admins Groups from '$Server': $_"
-        return @()
+        throw "Failed to retrieve Builtin Admins Groups from '$Server': $_"
     }
 }
 
@@ -317,12 +337,18 @@ function Get-BuiltinAdminsGroups {
 function Get-AdminsGroups {
     param ($Server)
     try {
-        $adminGroups = Get-ADGroup -Filter { Name -like "*Admin*" -or Name -like "*Admins*" -or Name -like "Administrators" } -Server $Server -Properties Member |
-            Select-Object Name, DistinguishedName, @{Name = "Member"; Expression = { ($_ | Get-ADGroupMember -Recursive -Server $Server | Where-Object { $_.objectClass -eq "user" }).SamAccountName } }
+        $adminGroups = @(Get-ADGroup -Filter { Name -like "*Admin*" -or Name -like "*Admins*" -or Name -like "Administrators" } -Server $Server -Properties Member -ErrorAction Stop)
+        $adminGroups = @(foreach ($group in $adminGroups) {
+            $members = @(Get-ADGroupMember -Identity $group.DistinguishedName -Recursive -Server $Server -ErrorAction Stop | Where-Object { $_.objectClass -eq "user" })
+            [PSCustomObject]@{
+                Name = $group.Name
+                DistinguishedName = $group.DistinguishedName
+                Member = @($members | ForEach-Object SamAccountName)
+            }
+        })
         return $adminGroups
     } catch {
-        Handle-Error "Failed to retrieve Admins Groups from '$Server': $_"
-        return @()
+        throw "Failed to retrieve Admins Groups from '$Server': $_"
     }
 }
 
@@ -330,11 +356,11 @@ function Get-AdminsGroups {
 function Get-AdminsUsersRecursive {
     param ($Server)
     try {
-        $adminsGroups = Get-ADGroup -Filter { Name -like "*Admin*" -or Name -like "*Admins*" -or Name -like "Administrators" } -Server $Server
+        $adminsGroups = Get-ADGroup -Filter { Name -like "*Admin*" -or Name -like "*Admins*" -or Name -like "Administrators" } -Server $Server -ErrorAction Stop
         $adminsUsers = @()
 
         foreach ($group in $adminsGroups) {
-            $members = Get-ADGroupMember -Identity $group.DistinguishedName -Recursive -Server $Server | Where-Object { $_.objectClass -eq "user" }
+            $members = Get-ADGroupMember -Identity $group.DistinguishedName -Recursive -Server $Server -ErrorAction Stop | Where-Object { $_.objectClass -eq "user" }
             foreach ($member in $members) {
                 $adminsUsers += [PSCustomObject]@{
                     SamAccountName = $member.SamAccountName
@@ -345,8 +371,7 @@ function Get-AdminsUsersRecursive {
 
         return $adminsUsers
     } catch {
-        Handle-Error "Failed to retrieve Admins Users from '$Server': $_"
-        return @()
+        throw "Failed to retrieve Admins Users from '$Server': $_"
     }
 }
 
@@ -354,12 +379,11 @@ function Get-AdminsUsersRecursive {
 function Get-InetOrgPersons {
     param ($Server)
     try {
-        $inetOrgPersons = Get-ADObject -Filter { ObjectClass -eq "inetOrgPerson" } -Server $Server -Properties SamAccountName, DistinguishedName |
+        $inetOrgPersons = Get-ADObject -Filter { ObjectClass -eq "inetOrgPerson" } -Server $Server -Properties SamAccountName, DistinguishedName -ErrorAction Stop |
             Select-Object SamAccountName, DistinguishedName
         return $inetOrgPersons
     } catch {
-        Handle-Error "Failed to retrieve InetOrgPerson objects from '$Server': $_"
-        return @()
+        throw "Failed to retrieve InetOrgPerson objects from '$Server': $_"
     }
 }
 
@@ -375,7 +399,7 @@ function Get-ServiceAccountsAndGroups {
             (Description -like "*service*") -or 
             (SamAccountName -like "*services*") -or 
             (Description -like "*services*")
-        } -Server $Server -Properties SamAccountName, DistinguishedName
+        } -Server $Server -Properties SamAccountName, DistinguishedName -ErrorAction Stop
 
         $serviceAccountsAndGroups += $accounts | ForEach-Object {
             [PSCustomObject]@{
@@ -391,7 +415,7 @@ function Get-ServiceAccountsAndGroups {
             (Description -like "*service*") -or 
             (SamAccountName -like "*services*") -or 
             (Description -like "*services*")
-        } -Server $Server -Properties SamAccountName, DistinguishedName
+        } -Server $Server -Properties SamAccountName, DistinguishedName -ErrorAction Stop
 
         $serviceAccountsAndGroups += $groups | ForEach-Object {
             [PSCustomObject]@{
@@ -401,7 +425,7 @@ function Get-ServiceAccountsAndGroups {
             }
         }
     } catch {
-        Handle-Error "Failed to retrieve Service Accounts and Groups from '$Server': $_"
+        throw "Failed to retrieve Service Accounts and Groups from '$Server': $_"
     }
 
     return $serviceAccountsAndGroups

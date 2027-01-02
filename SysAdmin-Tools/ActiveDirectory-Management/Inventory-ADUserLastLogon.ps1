@@ -5,6 +5,8 @@
 .DESCRIPTION
     This script provides insights into the last logon times of Active Directory users, 
     aiding in identifying potentially inactive accounts and improving resource management.
+    LastLogonDate is based on the replicated lastLogonTimestamp, not an exact last logon
+    across all domain controllers.
 
 .AUTHOR
     Luiz Hamilton Silva - @brazilianscriptguy
@@ -84,7 +86,7 @@ function Show-ErrorMessage {
 # Function to retrieve all domain FQDNs in the forest
 function Get-AllDomainFQDNs {
     try {
-        $forest = Get-ADForest
+        $forest = Get-ADForest -ErrorAction Stop
         return $forest.Domains
     } catch {
         Log-Message -Message "Failed to retrieve domain FQDNs: $_" -MessageType "ERROR"
@@ -98,13 +100,21 @@ function Generate-ADUserLastLogonReport {
         [string]$DomainFQDN,
         [int]$Days
     )
-    $currentDateTime = Get-Date -Format "yyyyMMdd_HHmmss"
+    $currentDateTime = Get-Date -Format "yyyyMMdd_HHmmssfff"
     $outputPath = "$([Environment]::GetFolderPath('MyDocuments'))\Report-ADUserLastLogon_${DomainFQDN}_${Days}_$currentDateTime.csv"
 
     try {
         Log-Message -Message "Generating report for domain $DomainFQDN for inactive users within $Days days."
-        $users = Search-ADAccount -UsersOnly -AccountInactive -TimeSpan ([TimeSpan]::FromDays($Days)) -Server $DomainFQDN
-        $users | Select-Object Name, SamAccountName, LastLogonDate | Export-Csv -Path $outputPath -NoTypeInformation -Encoding UTF8
+        $users = @(Search-ADAccount -UsersOnly -AccountInactive -TimeSpan ([TimeSpan]::FromDays($Days)) -Server $DomainFQDN -ErrorAction Stop)
+        if (@($users | Where-Object { -not $_.ObjectGUID -or -not $_.DistinguishedName }).Count -gt 0) {
+            throw 'Inactive account query returned a record without stable identity.'
+        }
+        if ($users.Count -gt 0) {
+            $users | Select-Object Name, SamAccountName, LastLogonDate, @{Name='Domain';Expression={$DomainFQDN}}, ObjectGUID, DistinguishedName | Export-Csv -Path $outputPath -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
+        } else {
+            '"Name","SamAccountName","LastLogonDate","Domain","ObjectGUID","DistinguishedName"' | Set-Content -LiteralPath $outputPath -Encoding UTF8 -ErrorAction Stop
+            Log-Message -Message "No inactive users matched the filter in $DomainFQDN." -MessageType 'INFO'
+        }
         Log-Message -Message "Report generated successfully: $outputPath" -MessageType "INFO"
         Show-InfoMessage -Message "Report generated successfully. File saved at:`n$outputPath"
         return $outputPath
