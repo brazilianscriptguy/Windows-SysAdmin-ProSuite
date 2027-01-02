@@ -322,29 +322,31 @@ jobs:
             exit 1
           fi
 
-      - name: Install independently verified NuGet client
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y mono-complete curl ca-certificates
-          url="https://dist.nuget.org/win-x86-commandline/v${NUGET_VERSION}/nuget.exe"
-          curl -fsSL --retry 3 "$url" -o nuget.exe
-          printf '%s  %s\n' "$NUGET_SHA256" nuget.exe | sha256sum -c -
-          sudo install -m 0755 nuget.exe /usr/local/bin/nuget
+      - name: Set up .NET SDK for TLS-validated registry publication
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
 
       - name: Push .nupkg to GitHub Packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.actor }}
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
+          umask 077
+          config="$(mktemp "$RUNNER_TEMP/nuget-publish.XXXXXX.config")"
+          trap 'rm -f "$config"' EXIT
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration><packageSources><clear /></packageSources></configuration>' > "$config"
+
+          # GitHub's documented authenticated NuGet source; do not persist credentials.
+          dotnet nuget add source "$NUGET_SOURCE" --name github \
+            --username "$GITHUB_USERNAME" --password "$GITHUB_TOKEN" \
+            --store-password-in-clear-text --configfile "$config"
 
           for pkg_path in "${OUT_DIR}"/*.nupkg; do
             echo "Pushing: $pkg_path"
-            mono /usr/local/bin/nuget push "$pkg_path" \
-              -Source "${NUGET_SOURCE}" \
-              -ApiKey "${GITHUB_TOKEN}" \
-              -NonInteractive
+            dotnet nuget push "$pkg_path" --source github \
+              --api-key "$GITHUB_TOKEN" --configfile "$config"
           done
