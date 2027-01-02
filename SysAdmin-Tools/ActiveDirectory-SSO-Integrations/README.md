@@ -2,9 +2,9 @@
 
 # ActiveDirectory-SSO-Integrations
 
-### Global Catalog Authentication · Active Directory · PKI-Validated TLS
+**Global Catalog Authentication · Active Directory · PKI-Validated TLS**
 
-[![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: SysAdmin-Tools](https://img.shields.io/badge/Parent%3A%20SysAdmin--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/README.md) [![Release Assets](https://img.shields.io/badge/Release%20Assets-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations)
 
 </div>
 
@@ -40,13 +40,13 @@ Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC i
 
 ## 📦 Module Catalog
 
-| Module | Runtime & integration | Documentation |
-| --- | --- | --- |
-| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) |
-| [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](Flask-API/README.md) |
-| [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](NodeJS-API/README.md) |
-| [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](PHP-API/README.md) |
-| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) |
+| Module | Runtime & integration |
+| --- | --- |
+| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1. |
+| [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=flat-square&logo=github&logoColor=white)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. |
+| [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=flat-square&logo=github&logoColor=white)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. |
+| [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=flat-square&logo=github&logoColor=white)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. |
+| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7. |
 
 ---
 
@@ -140,11 +140,8 @@ Mock tests do not prove live TLS interoperability. Document non-production integ
 
 ## 🤝 Contributing & Reuse
 
-| Area | Guidance | Resource |
-| --- | --- | --- |
-| Contribution | Submit focused fixes with validation and rationale. | [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) |
-| Issue reporting | Include affected tool, runtime, reproduction steps and sanitized logs. | [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) |
-| Security | Report suspected vulnerabilities privately; never publish secrets or production data. | [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) |
-| Reuse & citation | Comply with the MIT license and use the project citation metadata for scholarly or institutional reuse. | [![MIT](https://img.shields.io/badge/MIT-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt) [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff) |
+Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
+
+[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

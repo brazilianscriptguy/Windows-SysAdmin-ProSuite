@@ -1,6 +1,6 @@
 # Contributing to Windows-SysAdmin-ProSuite
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=for-the-badge&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
 
 Thank you for your interest in contributing to **Windows-SysAdmin-ProSuite**.
 
@@ -16,16 +16,16 @@ The project maintains **10 canonical Suite Modules**. ITSM-Templates-SVR is docu
 
 | Suite module                                                                                                                                                                                      | Repository location                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md)        | `SysAdmin-Tools/ADCS-Management-Tools/`            |
-| [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
-| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../BlueTeam-Tools/README.md)                                             | `BlueTeam-Tools/`                                  |
-| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=for-the-badge&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md)                                 | `Core-ScriptLibrary/`                              |
-| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md)                  | `SysAdmin-Tools/GroupPolicyObjects-Templates/`     |
-| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md)                                | `ITSM-Templates-SVR/`                              |
-| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md)                                | `ITSM-Templates-WKS/`                              |
-| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ProSuite-Hub/README.md)                                                   | `ProSuite-Hub/`                                    |
-| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
-| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
+| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md)        | `SysAdmin-Tools/ADCS-Management-Tools/`            |
+| [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
+| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../BlueTeam-Tools/README.md)                                             | `BlueTeam-Tools/`                                  |
+| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=flat-square&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md)                                 | `Core-ScriptLibrary/`                              |
+| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md)                  | `SysAdmin-Tools/GroupPolicyObjects-Templates/`     |
+| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=flat-square&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md)                                | `ITSM-Templates-SVR/`                              |
+| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=flat-square&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md)                                | `ITSM-Templates-WKS/`                              |
+| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=flat-square&logo=github&logoColor=white)](../ProSuite-Hub/README.md)                                                   | `ProSuite-Hub/`                                    |
+| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
+| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
 
 The BlueTeam module contains the peer submodules EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
 
@@ -120,6 +120,14 @@ Before submission:
 ### 5. Documentation and Release Governance
 
 Update documentation when behavior, prerequisites, configuration, output, module inventory, security requirements, or operational impact changes.
+
+**Markdown visual standard**
+
+- Use the actual directory name once in each module or subfolder README title; add a short descriptive subtitle only when useful. Do not repeat the title as a decorative badge or link to the folder already being viewed.
+- Use compact `flat-square` Shields badges for repository/documentation navigation, grouped side-by-side. Reserve the custom large module SVGs for the root README and profile module catalogs, where they identify different destinations.
+- Use `Suite Home`, `Parent: <actual directory name>` and `Release Assets` / `Parent Releases` only when appropriate. A release alias (such as `AD-SSO-Integrations` or `GPO-Templates`) identifies a distribution, not a directory name.
+- Keep script/file references and operational details in the document body. Use the exact filename or directory name as the clickable badge in inventories; do not pair the same name with a redundant `View` or `README` badge, or repeat the same destination in two catalog columns. Centralize community/sponsorship and repeated contribution guidance in the suite README; retain concise contribution, issue, security, license and citation links.
+- Preserve Markdown anchors, code blocks, technical instructions, legal text and automated template/CHANGELOG structure. Recalculate the WKS SHA-256 manifest for any changed packaged document.
 
 Managed CHANGELOG sections must retain:
 

@@ -1,4 +1,10 @@
-# Validation Plan
+# Tests
+
+**Validation Plan**
+
+
+
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Docs: ITSM-Templates-WKS](https://img.shields.io/badge/Docs%3A%20ITSM--Templates--WKS-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/README.md)
 
 The static checks are designed for a Windows PowerShell 5.1 operator or CI runner. They parse scripts without executing provisioning and validate the managed manifest.
 
