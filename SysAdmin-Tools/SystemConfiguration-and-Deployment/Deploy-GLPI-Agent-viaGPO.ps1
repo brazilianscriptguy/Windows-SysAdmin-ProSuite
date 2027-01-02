@@ -715,7 +715,7 @@ function Invoke-GLPIAgentOnce {
 
         $process.WaitForExit()
 
-        Write-Log -Message "Immediate GLPI Agent execution result during $Context: ExitCode=$($process.ExitCode) | Success=$(($process.ExitCode -eq 0))."
+        Write-Log -Message "Immediate GLPI Agent execution result during ${Context}: ExitCode=$($process.ExitCode) | Success=$(($process.ExitCode -eq 0))."
 
         if (-not [string]::IsNullOrWhiteSpace($stdout)) {
             Write-Log -Message "GLPI Agent STDOUT: $stdout"
