@@ -20,6 +20,15 @@ on:
       - "pnpm-lock.yaml"
       - "yarn.lock"
       - ".github/workflows/prettier-code-format-check.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - "**/.prettierrc*"
+      - "**/prettier.config.*"
+      - "**/.prettierignore"
+      - "**/.editorconfig"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - ".gitattributes"
   pull_request:
     branches: [main, develop]
     paths:
@@ -39,6 +48,15 @@ on:
       - "pnpm-lock.yaml"
       - "yarn.lock"
       - ".github/workflows/prettier-code-format-check.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - "**/.prettierrc*"
+      - "**/prettier.config.*"
+      - "**/.prettierignore"
+      - "**/.editorconfig"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - ".gitattributes"
   workflow_dispatch:
 
 concurrency:
@@ -72,6 +90,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: " Detect Package Manager + Tooling"
         id: pm
@@ -193,11 +212,20 @@ jobs:
         run: |
           set -euo pipefail
 
-          git ls-files -z \
-            '*.js' '*.ts' '*.jsx' '*.tsx' \
-            '*.css' '*.json' '*.md' \
-            '*.yml' '*.yaml' \
-            > prettier-files.txt || true
+          python3 .github/scripts/test_ci_scope.py
+          python3 .github/scripts/ci_scope.py prettier --manifest prettier-scope.json --nul prettier-files.txt
+          mode="$(python3 -c 'import json; print(json.load(open("prettier-scope.json"))["mode"])')"
+          if [[ "$mode" == "full" ]]; then
+            git ls-files -z \
+              '*.js' '*.ts' '*.jsx' '*.tsx' \
+              '*.css' '*.json' '*.md' \
+              '*.yml' '*.yaml' \
+              > prettier-files.txt
+          elif [[ "$mode" != "changed" ]]; then
+            echo "::error::Unexpected CI scope mode."
+            exit 1
+          fi
+          echo "scope=$mode" >> "$GITHUB_OUTPUT"
 
           if [[ ! -s prettier-files.txt ]]; then
             echo "count=0" >> "$GITHUB_OUTPUT"
@@ -271,6 +299,7 @@ jobs:
           mgr="${{ steps.pm.outputs.manager }}"
           has_pkg="${{ steps.pm.outputs.has_package_json }}"
           files_count="${{ steps.files.outputs.count }}"
+          scope="${{ steps.files.outputs.scope }}"
 
           {
             echo "### Prettier Format Summary"
@@ -282,6 +311,7 @@ jobs:
             echo "- **Package manager:** \`${mgr}\`"
             echo "- **package.json:** \`${has_pkg}\`"
             echo "- **Files checked (tracked):** \`${files_count}\`"
+            echo "- **Scope:** \`${scope}\`"
             echo "- **Exit code:** \`${exit_code}\`"
             echo "- **ALLOW_WARNINGS:** \`${ALLOW_WARNINGS}\`"
             echo "- **Prettier available:** \`${prettier_present}\`"
@@ -329,6 +359,7 @@ jobs:
             ${{ env.PRETTIER_SUMMARY }}
             ${{ env.NPM_DEBUG_LOG }}
             prettier-files.txt
+            prettier-scope.json
           retention-days: 30
 
       - name: " Policy Gate"

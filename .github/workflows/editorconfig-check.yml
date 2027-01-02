@@ -17,6 +17,12 @@ on:
       - "**/.env.example"
       - "**/.env.template"
       - ".github/workflows/editorconfig-check.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - ".ecrc"
+      - "**/.ecrc"
+      - ".gitattributes"
+      - "**/.editorconfig-checker.json"
       - "**/*.md"
       - "**/*.yml"
       - "**/*.yaml"
@@ -38,6 +44,12 @@ on:
       - "**/.env.example"
       - "**/.env.template"
       - ".github/workflows/editorconfig-check.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - ".ecrc"
+      - "**/.ecrc"
+      - ".gitattributes"
+      - "**/.editorconfig-checker.json"
       - "**/*.md"
       - "**/*.yml"
       - "**/*.yaml"
@@ -79,6 +91,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Prepare Report Directory
         if: always()
@@ -113,6 +126,13 @@ jobs:
           sudo install -m 0755 "${BIN}" /usr/local/bin/ec
           /usr/local/bin/ec --version
 
+      - name: Select advisory scan scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/test_ci_scope.py
+          python3 .github/scripts/ci_scope.py editorconfig --manifest "$OUT_DIR/ci-scope.json" --nul "$RUNNER_TEMP/editorconfig-files.nul"
+
       - name: ▶️ Run EditorConfig Checker
         id: run
         if: always()
@@ -122,9 +142,29 @@ jobs:
 
           TXT="${OUT_DIR}/${OUT_TXT}"
 
+          mode="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["mode"])' "$OUT_DIR/ci-scope.json")"
+          : > "$TXT"
+          echo "Scope: $mode" | tee -a "$TXT"
           set +e
-          /usr/local/bin/ec . 2>&1 | tee "${TXT}"
-          EC_EXIT="${PIPESTATUS[0]}"
+          EC_EXIT=0
+          if [[ "$mode" == "full" ]]; then
+            /usr/local/bin/ec . 2>&1 | tee -a "$TXT"
+            EC_EXIT="${PIPESTATUS[0]}"
+          elif [[ "$mode" == "changed" ]]; then
+            mapfile -d '' -t files < "$RUNNER_TEMP/editorconfig-files.nul"
+            if (( ${#files[@]} == 0 )); then
+              EC_EXIT=2
+            else
+              for i in "${!files[@]}"; do files[$i]="./${files[$i]}"; done
+              for ((offset=0; offset<${#files[@]}; offset+=100)); do
+                /usr/local/bin/ec "${files[@]:offset:100}" 2>&1 | tee -a "$TXT"
+                batch_status="${PIPESTATUS[0]}"
+                if (( batch_status > EC_EXIT )); then EC_EXIT="$batch_status"; fi
+              done
+            fi
+          else
+            EC_EXIT=2
+          fi
           set -e
 
           # If the binary isn't present (install step failed), set an explicit tool failure code.

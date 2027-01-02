@@ -10,6 +10,9 @@ on:
       - ".psscriptanalyzer.psd1"
       - ".psscriptanalyzer.json"
       - ".github/workflows/psscriptanalyzer-sarif-reports.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - ".gitattributes"
   pull_request:
     branches: [main, develop]
     paths:
@@ -19,6 +22,9 @@ on:
       - ".psscriptanalyzer.psd1"
       - ".psscriptanalyzer.json"
       - ".github/workflows/psscriptanalyzer-sarif-reports.yml"
+      - ".github/scripts/ci_scope.py"
+      - ".github/scripts/test_ci_scope.py"
+      - ".gitattributes"
   workflow_dispatch:
 
 concurrency:
@@ -75,6 +81,8 @@ jobs:
             ProSuite-Hub
             SysAdmin-Tools
             .psscriptanalyzer.psd1
+            .github/scripts/ci_scope.py
+            .github/scripts/test_ci_scope.py
             !SysAdmin-Tools/GroupPolicyObjects-Templates
 
       - name: Git long paths
@@ -246,11 +254,21 @@ jobs:
           Write-Host "PSScriptAnalyzer version loaded: $((Get-Module PSScriptAnalyzer).Version)"
           exit 0
 
+      - name: Select advisory scan scope
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          python .github/scripts/test_ci_scope.py
+          if ($LASTEXITCODE -ne 0) { throw 'CI scope tests failed.' }
+          $scopeFile = Join-Path $env:GITHUB_WORKSPACE "$($env:OUT_DIR)/ci-scope.json"
+          python .github/scripts/ci_scope.py powershell --manifest $scopeFile
+          if ($LASTEXITCODE -ne 0) { throw 'CI scope selection failed.' }
+
       - name: Discover PowerShell files to analyze
         if: always()
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Continue'
+          $ErrorActionPreference = 'Stop'
 
           $root = $env:GITHUB_WORKSPACE
           $prune = [regex]::new($env:PRUNE_DIR_REGEX)
@@ -277,7 +295,30 @@ jobs:
           }
 
           $files = @($files | Sort-Object FullName -Unique)
+          $outDir = Join-Path $root $env:OUT_DIR
+          $scope = Get-Content -LiteralPath (Join-Path $outDir 'ci-scope.json') -Raw | ConvertFrom-Json
+          if ($scope.mode -eq 'changed') {
+            $byPath = @{}
+            foreach ($file in $files) {
+              $relative = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
+              $byPath[$relative] = $file
+            }
+            $files = @(foreach ($path in $scope.paths) {
+              if (-not $byPath.ContainsKey($path)) { throw "Selected PowerShell source unavailable: $path" }
+              $byPath[$path]
+            })
+          } elseif ($scope.mode -ne 'full') {
+            throw 'Unexpected CI scope mode.'
+          }
           $count = @($files).Count
+          if ($count -eq 0) { throw 'PowerShell source selection is empty.' }
+
+          # Both scans use the same exact file list; no rules or findings are filtered.
+          $selected = @($files | ForEach-Object { [IO.Path]::GetRelativePath($root, $_.FullName).Replace('\', '/') })
+          ConvertTo-Json -InputObject $selected | Set-Content -LiteralPath (Join-Path $outDir 'psa-files.json') -Encoding UTF8
+          "PSA_SCOPE=$($scope.mode)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "PSA_SCOPE_REASON=$($scope.reason)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Selected $count PowerShell files (scope: $($scope.mode))"
 
           "PSA_FILE_COUNT=$count" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
@@ -298,32 +339,13 @@ jobs:
           $outDir  = Join-Path $env:GITHUB_WORKSPACE $env:OUT_DIR
           $ps51Out = Join-Path $outDir $env:OUT_PS51
 
-          $root  = $env:GITHUB_WORKSPACE
-          $prune = [regex]::new($env:PRUNE_DIR_REGEX)
-
-          $excludeSub = ($env:EXCLUDE_SUBTREE -replace '/', [IO.Path]::DirectorySeparatorChar)
-          $excludeSubEsc = [regex]::Escape($excludeSub)
-
-          $roots = @()
-          foreach ($token in ($env:ANALYZE_ROOTS -split '\s+')) {
-            if ([string]::IsNullOrWhiteSpace($token)) { continue }
-            $p = Join-Path $root $token
-            if (Test-Path $p) { $roots += $p }
-          }
-
-          $files = @()
-          if ($roots.Count -gt 0) {
-            $files = foreach ($r in $roots) {
-              Get-ChildItem -Path $r -Recurse -File -Include *.ps1,*.psm1,*.psd1 -ErrorAction SilentlyContinue |
-                Where-Object {
-                  ($_.FullName -notmatch $prune) -and
-                  ($_.FullName -notmatch $excludeSubEsc)
-                }
-            }
-          }
-
-          $files = @($files | Sort-Object FullName -Unique)
+          $root = $env:GITHUB_WORKSPACE
+          $selectedPaths = @(Get-Content -LiteralPath (Join-Path $outDir 'psa-files.json') -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop)
+          $files = @(foreach ($path in $selectedPaths) {
+            Get-Item -LiteralPath (Join-Path $root $path) -ErrorAction Stop
+          })
           $count = @($files).Count
+          if ($count -ne [int]$env:PSA_FILE_COUNT -or $count -eq 0) { throw 'PowerShell scope changed or selection is incomplete.' }
 
           $patterns = @(
             @{ Name = 'NullCoalescingOperator';    Rx = '\?\?' },
@@ -336,6 +358,7 @@ jobs:
           $lines = New-Object System.Collections.Generic.List[string]
           $lines.Add("PS 5.1 Compatibility Scan (Report-Only)")
           $lines.Add("Files scanned: $count")
+          $lines.Add("Scope: $($env:PSA_SCOPE) ($($env:PSA_SCOPE_REASON))")
           $lines.Add("Excluded subtree: $($env:EXCLUDE_SUBTREE)")
           $lines.Add("")
 
@@ -398,32 +421,13 @@ jobs:
           $sumOut   = Join-Path $outDir $env:OUT_SUMMARY
           $ps51Out  = Join-Path $outDir $env:OUT_PS51
 
-          $root  = $env:GITHUB_WORKSPACE
-          $prune = [regex]::new($env:PRUNE_DIR_REGEX)
-
-          $excludeSub = ($env:EXCLUDE_SUBTREE -replace '/', [IO.Path]::DirectorySeparatorChar)
-          $excludeSubEsc = [regex]::Escape($excludeSub)
-
-          $roots = @()
-          foreach ($token in ($env:ANALYZE_ROOTS -split '\s+')) {
-            if ([string]::IsNullOrWhiteSpace($token)) { continue }
-            $p = Join-Path $root $token
-            if (Test-Path $p) { $roots += $p }
-          }
-
-          $files = @()
-          if ($roots.Count -gt 0) {
-            $files = foreach ($r in $roots) {
-              Get-ChildItem -Path $r -Recurse -File -Include *.ps1,*.psm1,*.psd1 -ErrorAction SilentlyContinue |
-                Where-Object {
-                  ($_.FullName -notmatch $prune) -and
-                  ($_.FullName -notmatch $excludeSubEsc)
-                }
-            }
-          }
-
-          $files = @($files | Sort-Object FullName -Unique)
+          $root = $env:GITHUB_WORKSPACE
+          $selectedPaths = @(Get-Content -LiteralPath (Join-Path $outDir 'psa-files.json') -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop)
+          $files = @(foreach ($path in $selectedPaths) {
+            Get-Item -LiteralPath (Join-Path $root $path) -ErrorAction Stop
+          })
           $count = @($files).Count
+          if ($count -ne [int]$env:PSA_FILE_COUNT -or $count -eq 0) { throw 'PowerShell scope changed or selection is incomplete.' }
 
           $settingsPath = Join-Path $env:GITHUB_WORKSPACE $env:SETTINGS_FILE
           $useSettings  = (Test-Path $settingsPath)
@@ -506,6 +510,7 @@ jobs:
           $md.Add("")
           $md.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
           $md.Add("Files selected: $count")
+          $md.Add("Scope: $($env:PSA_SCOPE) ($($env:PSA_SCOPE_REASON))")
           $md.Add("Files analyzed by PSScriptAnalyzer: $analyzedCount")
           $md.Add("Files rejected by syntax parser (rule analysis unavailable): $parseRejectedCount")
           $md.Add("Syntax errors are reported as PSParserError findings; review and correct the affected source files.")
@@ -532,6 +537,7 @@ jobs:
           $summary.Add("PSScriptAnalyzer (Report-Only)")
           $summary.Add("Status: $(if ($complete) { 'Completed' } else { 'Incomplete - see invocation diagnostics' })")
           $summary.Add("Files selected: $count")
+          $summary.Add("Scope: $($env:PSA_SCOPE) ($($env:PSA_SCOPE_REASON))")
           $summary.Add("Files analyzed by PSScriptAnalyzer: $analyzedCount")
           $summary.Add("Files rejected by syntax parser (rule analysis unavailable): $parseRejectedCount")
           $summary.Add("Settings file used: $useSettings ($($env:SETTINGS_FILE))")
