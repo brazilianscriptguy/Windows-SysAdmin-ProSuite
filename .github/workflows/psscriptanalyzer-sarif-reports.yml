@@ -127,7 +127,7 @@ jobs:
             Write-Host "Syntax validated: $path"
           }
 
-      - name: Verify scaffold compatibility under Windows PowerShell 5.1
+      - name: Verify scaffold and deployment syntax under Windows PowerShell 5.1
         shell: powershell
         run: |
           Set-StrictMode -Version Latest
@@ -176,6 +176,23 @@ jobs:
             throw 'Expected Windows platform guards missing in generator or generated scaffold.'
           }
           Write-Host 'Windows PowerShell 5.1 platform guards and both syntax checks passed.'
+
+          # Deployment-source regression guards: parse only; never run deployment.
+          foreach ($deploymentPath in @(
+            'SysAdmin-Tools/SystemConfiguration-and-Deployment/Deploy-GLPI-Agent-viaGPO.ps1',
+            'SysAdmin-Tools/SystemConfiguration-and-Deployment/Deploy-PowerShell-viaGPO.ps1'
+          )) {
+            $deploymentTokens = $null
+            $deploymentErrors = $null
+            [void][System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $env:GITHUB_WORKSPACE $deploymentPath),
+              [ref]$deploymentTokens, [ref]$deploymentErrors
+            )
+            if ($deploymentErrors.Count -gt 0) {
+              throw ("Windows PowerShell 5.1 parser rejected {0}: {1}" -f $deploymentPath, ($deploymentErrors.Message -join '; '))
+            }
+            Write-Host "Windows PowerShell 5.1 syntax validated: $deploymentPath"
+          }
 
       - name: Initialize output directory + baselines (never fail)
         if: always()
