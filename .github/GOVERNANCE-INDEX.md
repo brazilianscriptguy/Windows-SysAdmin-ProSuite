@@ -35,7 +35,7 @@ GitHub's native CodeQL default setup, secret scanning, push protection, vulnerab
 | [itsm-wks-validation.yml](workflows/itsm-wks-validation.yml)                         | WKS, Hub manifest or nuspec changes, manual     | Package integrity and Windows static validation; no production pilot                 |
 | [update-changelog.yml](workflows/update-changelog.yml)                               | Main push, manual                               | Read-only CHANGELOG preview/patch artifacts; never commits to main                   |
 | [make-update-github-releases.yml](workflows/make-update-github-releases.yml)         | Weekly, applicable PR, manual                   | Twelve candidate archives; optional explicit main prerelease publication; no pruning |
-| [publish-nuget-package-to-github.yml](workflows/publish-nuget-package-to-github.yml) | Manual main dispatch                            | Read-only build; separate opt-in package-write job; stable acceptance required       |
+| [publish-nuget-package-to-github.yml](workflows/publish-nuget-package-to-github.yml) | Applicable PR, manual main dispatch             | Read-only build; separate opt-in package-write job; stable acceptance required       |
 | [search-specific-words.yml](workflows/search-specific-words.yml)                     | Manual                                          | Literal search of tracked files; never submit secrets as search inputs               |
 
 Required checks are the Repository Governance Gate and Gitleaks Secret Gate. Other workflow gates and findings must be reviewed when relevant; path-filtered workflows are not unconditional required checks. A successful reporting workflow does not establish zero findings or operational readiness.
