@@ -27,3 +27,17 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+
+  - package-ecosystem: "nuget"
+    directories:
+      - "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API/DotNetSSO.API"
+      - "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API/DotNetSSO.Tests"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "maven"
+    directory: "/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/SpringBoot-API"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
