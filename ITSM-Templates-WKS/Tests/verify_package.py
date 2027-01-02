@@ -18,7 +18,7 @@ def digest(f):
     return hashlib.sha256(f.read_bytes()).hexdigest().upper()
 
 manifest = json.loads((root / "MANIFEST-SHA256.json").read_text(encoding="utf-8-sig"))
-actual = {f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file() and f.name != "MANIFEST-SHA256.json"}
+actual = {f.relative_to(root).as_posix(): f for f in root.rglob("*") if f.is_file() and f != root / "MANIFEST-SHA256.json"}
 seen = set()
 for row in manifest:
     path = row["path"]
