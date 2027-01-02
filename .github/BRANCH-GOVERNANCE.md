@@ -2,11 +2,11 @@
 
 The default branch is the maintained integration branch. Source changes are reviewed through pull requests; generated outputs must not bypass branch governance.
 
-## Owner activation checklist
+## Active ruleset configuration
 
-Use the existing [Protect main ruleset](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/rules/21242517) after the new checks appear on a real pull request.
+The [Protect main ruleset](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/rules/21242517) was activated and its saved configuration verified on January 1, 2027.
 
-| Setting | Recommended initial value |
+| Setting | Configured value |
 | --- | --- |
 | Target | Default branch only |
 | Block deletion | Enabled |
@@ -14,8 +14,8 @@ Use the existing [Protect main ruleset](https://github.com/brazilianscriptguy/Wi
 | Require pull request | Enabled |
 | Required approval count | 0 for a sole maintainer; reconsider when a second reviewer is available |
 | Require review conversation resolution | Enabled |
-| Required status check | Repository Governance Gate (GitHub Actions) |
-| Bypass | None by default; document any owner-controlled emergency exception |
+| Required status checks | Repository Governance Gate and Gitleaks Secret Gate (GitHub Actions) |
+| Bypass | None; no administrator or bot bypass configured |
 
 Do not require a path-filtered workflow as an unconditional check. The Governance Gate runs on every PR into main and explicitly validates core metadata, npm lockfile declarations and the ITSM deployment manifest. The other domain-specific workflows remain independently reviewable; additional required security checks must be introduced only after their job names and trigger behavior are verified.
 

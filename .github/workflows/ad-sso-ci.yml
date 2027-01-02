@@ -1,0 +1,110 @@
+name: Active Directory SSO CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "SysAdmin-Tools/ActiveDirectory-SSO-Integrations/**"
+      - ".github/workflows/ad-sso-ci.yml"
+      - ".github/dependabot.yml"
+  push:
+    branches: [main]
+    paths:
+      - "SysAdmin-Tools/ActiveDirectory-SSO-Integrations/**"
+      - ".github/workflows/ad-sso-ci.yml"
+      - ".github/dependabot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: SSO .NET
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SysAdmin-Tools/ActiveDirectory-SSO-Integrations/DotNet-API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet restore DotNetSSO.sln
+      - run: dotnet build DotNetSSO.sln --no-restore --configuration Release
+      - run: dotnet run --project DotNetSSO.Tests --configuration Release --no-build
+
+  flask:
+    name: SSO Flask
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SysAdmin-Tools/ActiveDirectory-SSO-Integrations/Flask-API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+
+  node:
+    name: SSO Node.js
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SysAdmin-Tools/ActiveDirectory-SSO-Integrations/NodeJS-API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm test
+
+  php:
+    name: SSO PHP
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SysAdmin-Tools/ActiveDirectory-SSO-Integrations/PHP-API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.3"
+          extensions: ldap, mbstring, dom, xml, xmlwriter
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer test
+
+  spring:
+    name: SSO Spring Boot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: SysAdmin-Tools/ActiveDirectory-SSO-Integrations/SpringBoot-API
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: mvn --batch-mode --no-transfer-progress verify
