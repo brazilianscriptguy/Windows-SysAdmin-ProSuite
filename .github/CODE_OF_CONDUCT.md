@@ -1,6 +1,6 @@
 # Contributor Covenant Code of Conduct
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](SECURITY.md)
 
 ## Our Pledge
 
@@ -63,7 +63,7 @@ Instances of unacceptable behavior may be reported privately to:
 
 Reports will be reviewed as promptly and fairly as practical. Maintainers will make reasonable efforts to protect the privacy and security of reporters and affected parties.
 
-Security vulnerabilities should be reported according to [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) rather than through public Issues.
+Security vulnerabilities should be reported according to [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](SECURITY.md) rather than through public Issues.
 
 ---
 

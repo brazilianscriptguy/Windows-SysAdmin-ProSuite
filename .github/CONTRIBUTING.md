@@ -1,6 +1,6 @@
 # Contributing to Windows-SysAdmin-ProSuite
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](../README.md) [![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](CONTRIBUTING.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-6A5ACD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](../README.md) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](SECURITY.md) [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-7B49AE?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](CODE_OF_CONDUCT.md)
 
 Thank you for your interest in contributing to **Windows-SysAdmin-ProSuite**.
 
@@ -16,16 +16,16 @@ The project maintains **10 canonical Suite Modules**. ITSM-Templates-SVR is docu
 
 | Suite module                                                                                                                                                                                      | Repository location                                |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md)        | `SysAdmin-Tools/ADCS-Management-Tools/`            |
-| [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
-| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../BlueTeam-Tools/README.md)                                             | `BlueTeam-Tools/`                                  |
-| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=flat-square&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md)                                 | `Core-ScriptLibrary/`                              |
-| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md)                  | `SysAdmin-Tools/GroupPolicyObjects-Templates/`     |
-| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=flat-square&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md)                                | `ITSM-Templates-SVR/`                              |
-| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=flat-square&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md)                                | `ITSM-Templates-WKS/`                              |
-| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=flat-square&logo=github&logoColor=white)](../ProSuite-Hub/README.md)                                                   | `ProSuite-Hub/`                                    |
-| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
-| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
+| [![ADCS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ADCS-Management-Tools.svg)](../SysAdmin-Tools/ADCS-Management-Tools/README.md)        | `SysAdmin-Tools/ADCS-Management-Tools/`            |
+| [![ActiveDirectory-SSO-Integrations](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ActiveDirectory-SSO-Integrations.svg)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
+| [![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](../BlueTeam-Tools/README.md)                                             | `BlueTeam-Tools/`                                  |
+| [![Core-ScriptLibrary](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/Core-ScriptLibrary.svg)](../Core-ScriptLibrary/README.md)                                 | `Core-ScriptLibrary/`                              |
+| [![GroupPolicyObjects-Templates](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/GroupPolicyObjects-Templates.svg)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md)                  | `SysAdmin-Tools/GroupPolicyObjects-Templates/`     |
+| [![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](../ITSM-Templates-SVR/README.md)                                | `ITSM-Templates-SVR/`                              |
+| [![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](../ITSM-Templates-WKS/README.md)                                | `ITSM-Templates-WKS/`                              |
+| [![ProSuite-Hub](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ProSuite-Hub.svg)](../ProSuite-Hub/README.md)                                                   | `ProSuite-Hub/`                                    |
+| [![SysAdmin-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/SysAdmin-Tools.svg)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
+| [![WSUS-Management-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/WSUS-Management-Tools.svg)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
 
 The BlueTeam module contains the peer submodules EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
 
@@ -62,7 +62,7 @@ Use the Feature Request issue form and describe the problem, proposed solution, 
 
 ### Security Vulnerabilities
 
-Do not open a public Issue for a suspected vulnerability. Follow [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md).
+Do not open a public Issue for a suspected vulnerability. Follow [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](SECURITY.md).
 
 ---
 
@@ -124,7 +124,7 @@ Update documentation when behavior, prerequisites, configuration, output, module
 **Markdown visual standard**
 
 - Use the actual directory name once in each module or subfolder README title; add a short descriptive subtitle only when useful. Do not repeat the title as a decorative badge or link to the folder already being viewed.
-- Use compact `flat-square` Shields badges for repository/documentation navigation, grouped side-by-side. Reserve the custom large module SVGs for the root README and profile module catalogs, where they identify different destinations.
+- Follow the [![Profile README](https://img.shields.io/badge/Profile%20README-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/brazilianscriptguy/blob/main/README.md) as the visual reference. Use `for-the-badge` for standalone identity, status, release, action and external-link rows; use `flat-square` for the blue same-page section index, inline links and file inventories. Group adjacent badges side-by-side, use the profile's semantic brand colors and dark label backgrounds, and reserve the custom module SVGs for canonical module catalogs. Never repeat a folder title as a decorative badge.
 - Use `Suite Home`, `Parent: <actual directory name>` and `Release Assets` / `Parent Releases` only when appropriate. A release alias (such as `AD-SSO-Integrations` or `GPO-Templates`) identifies a distribution, not a directory name.
 - Keep script/file references and operational details in the document body. Use the exact filename or directory name as the clickable badge in inventories; do not pair the same name with a redundant `View` or `README` badge, or repeat the same destination in two catalog columns. Centralize community/sponsorship and repeated contribution guidance in the suite README; retain concise contribution, issue, security, license and citation links.
 - Preserve Markdown anchors, code blocks, technical instructions, legal text and automated template/CHANGELOG structure. Recalculate the WKS SHA-256 manifest for any changed packaged document.
@@ -191,7 +191,7 @@ Do not test destructive operations against production systems without authorizat
 
 ## Licensing and Reuse
 
-Contributions are accepted under the repository-wide [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../LICENSE.txt).
+Contributions are accepted under the repository-wide [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=flat-square&logo=open-source-initiative&logoColor=white)](../LICENSE.txt).
 
 By submitting a contribution, you represent that you have the right to submit it under terms compatible with the repository's MIT License.
 
@@ -203,15 +203,15 @@ Academic or institutional citation through the repository DOI and `CITATION.cff`
 
 ## Communication and Conduct
 
-Keep discussions technical, respectful, and constructive. Read [![CODE_OF_CONDUCT.md](https://img.shields.io/badge/CODE__OF__CONDUCT.md-3978AD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md) before contributing.
+Keep discussions technical, respectful, and constructive. Read [![CODE_OF_CONDUCT.md](https://img.shields.io/badge/CODE__OF__CONDUCT.md-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](CODE_OF_CONDUCT.md) before contributing.
 
 ---
 
 ## Useful Links
 
-- [![Main repository](https://img.shields.io/badge/Main%20repository-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite)
-- [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CODE_OF_CONDUCT.md)
-- [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
-- [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
-- [![Citation metadata](https://img.shields.io/badge/Citation%20metadata-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
-- [![CHANGELOG](https://img.shields.io/badge/CHANGELOG-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md)
+- [![Main repository](https://img.shields.io/badge/Main%20repository-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite)
+- [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CODE_OF_CONDUCT.md)
+- [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
+- [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=flat-square&logo=open-source-initiative&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+- [![Citation metadata](https://img.shields.io/badge/Citation%20metadata-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+- [![CHANGELOG](https://img.shields.io/badge/CHANGELOG-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md)

@@ -3,7 +3,7 @@
 **Standalone Support Utilities — 2027.03 candidate**
 
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Docs: ITSM-Templates-WKS](https://img.shields.io/badge/Docs%3A%20ITSM--Templates--WKS-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/README.md)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Docs: ITSM-Templates-WKS](https://img.shields.io/badge/Docs%3A%20ITSM--Templates--WKS-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ITSM-Templates-WKS/README.md)
 
 These independent PowerShell 5.1 tools are not automatically launched by the Hub or the managed five-gate workflow. Launch directly from a trusted elevated local console with explicit approved options. Use `Get-Help` and review the script. The redesigned commands default to audit/read-only or require explicit input: they do not automatically reset policy, delete profiles, clear update caches, or force reboots.
 

@@ -2,9 +2,9 @@
 
 # NodeJS-API
 
-**Active Directory SSO · Node.js**
+### Active Directory SSO · Node.js
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: ActiveDirectory-SSO-Integrations](https://img.shields.io/badge/Parent%3A%20ActiveDirectory--SSO--Integrations-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: ActiveDirectory-SSO-Integrations](https://img.shields.io/badge/Parent%3A%20ActiveDirectory--SSO--Integrations-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-2088FF?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations)
 
 </div>
 
@@ -54,13 +54,13 @@ PEM CA bundle via LDAP_CA_FILE or process trust via NODE_EXTRA_CA_CERTS set befo
 
 | Resource | Repository file |
 | --- | --- |
-| app.js | [![app.js](https://img.shields.io/badge/app.js-3978AD?style=flat-square&logo=github&logoColor=white)](app.js) |
-| ldap.config.js | [![ldap.config.js](https://img.shields.io/badge/ldap.config.js-3978AD?style=flat-square&logo=github&logoColor=white)](config/ldap.config.js) |
-| ldap.config.json | [![ldap.config.json](https://img.shields.io/badge/ldap.config.json-3978AD?style=flat-square&logo=github&logoColor=white)](config/ldap.config.json) |
-| ldapAuthMiddleware.js | [![ldapAuthMiddleware.js](https://img.shields.io/badge/ldapAuthMiddleware.js-3978AD?style=flat-square&logo=github&logoColor=white)](middleware/ldapAuthMiddleware.js) |
-| package.json | [![package.json](https://img.shields.io/badge/package.json-3978AD?style=flat-square&logo=github&logoColor=white)](package.json) |
-| ldap.test.js | [![ldap.test.js](https://img.shields.io/badge/ldap.test.js-3978AD?style=flat-square&logo=github&logoColor=white)](tests/ldap.test.js) |
-| routes.test.js | [![routes.test.js](https://img.shields.io/badge/routes.test.js-3978AD?style=flat-square&logo=github&logoColor=white)](tests/routes.test.js) |
+| app.js | [![app.js](https://img.shields.io/badge/app.js-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](app.js) |
+| ldap.config.js | [![ldap.config.js](https://img.shields.io/badge/ldap.config.js-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](config/ldap.config.js) |
+| ldap.config.json | [![ldap.config.json](https://img.shields.io/badge/ldap.config.json-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](config/ldap.config.json) |
+| ldapAuthMiddleware.js | [![ldapAuthMiddleware.js](https://img.shields.io/badge/ldapAuthMiddleware.js-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](middleware/ldapAuthMiddleware.js) |
+| package.json | [![package.json](https://img.shields.io/badge/package.json-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](package.json) |
+| ldap.test.js | [![ldap.test.js](https://img.shields.io/badge/ldap.test.js-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](tests/ldap.test.js) |
+| routes.test.js | [![routes.test.js](https://img.shields.io/badge/routes.test.js-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](tests/routes.test.js) |
 
 ---
 
@@ -115,7 +115,7 @@ The response is not a session token. Do not pass credentials in URLs or command-
 | Reliability | Do not retry failed binds blindly or expose raw directory errors; test disabled/locked accounts and lockout policy. |
 | Readiness | Build/test dependencies and validate both ports with a non-production multi-domain GC before production approval. |
 
-[![GC Validation Checklist](https://img.shields.io/badge/GC%20Validation%20Checklist-3978AD?style=flat-square&logo=github&logoColor=white)](../README.md#validation-checklist)
+[![GC Validation Checklist](https://img.shields.io/badge/GC%20Validation%20Checklist-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](../README.md#validation-checklist)
 
 ---
 
@@ -125,6 +125,6 @@ The response is not a session token. Do not pass credentials in URLs or command-
 
 Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
 
-[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+[![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=256D24)](../../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=115A91)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite
