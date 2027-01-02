@@ -89,7 +89,7 @@ ${script:LogBuffer} = New-Object System.Collections.Generic.List[string]
 function Set-ConsoleVisibility {
     param([Parameter(Mandatory = $true)][bool]${Visible})
 
-    if ($PSVersionTable.Platform -ne "Win32NT") { return }
+    if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) { return }
 
     try {
         Add-Type @"
@@ -167,7 +167,7 @@ function Handle-Error {
 
     Write-Log -Message ${ErrorMessage} -Level 'ERROR'
 
-    if (${ShowMessageBox} -and $PSVersionTable.Platform -eq "Win32NT") {
+    if (${ShowMessageBox} -and [System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT) {
         try {
             Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
             [void][System.Windows.Forms.MessageBox]::Show(${ErrorMessage}, "Error", "OK", "Error")
@@ -177,11 +177,8 @@ function Handle-Error {
 
 # ---------------------------- SCAFFOLD GENERATION ----------------------------
 function New-ScriptScaffoldContent {
-    param(
-        [Parameter(Mandatory = $true)][string]${NewScriptName}
-    )
 
-    @"
+    $template = @'
 <#
 .SYNOPSIS
     <One-line purpose (imperative + outcome).>
@@ -207,22 +204,22 @@ function New-ScriptScaffoldContent {
     Luiz Hamilton Silva - @brazilianscriptguy
 
 .VERSION
-    1.0 - $(Get-Date -Format "yyyy-MM-dd")
+    1.0 - __SCAFFOLD_DATE__
 #>
 
 #Requires -RunAsAdministrator
 [CmdletBinding()]
 param(
-    [switch]`$ShowConsole
+    [switch]$ShowConsole
 )
 
 Set-StrictMode -Version Latest
-`$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 
 # ---------------------------- Hide Console (Optional) ----------------------------
 function Set-ConsoleVisibility {
-    param([Parameter(Mandatory=`$true)][bool]`$Visible)
-    if (`$PSVersionTable.Platform -ne "Win32NT") { return }
+    param([Parameter(Mandatory=$true)][bool]$Visible)
+    if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) { return }
     try {
         Add-Type @"
 using System;
@@ -240,42 +237,43 @@ public class WinConsole {
     }
 }
 "@ -ErrorAction Stop
-    [WinConsole]::SetVisible(`$Visible)
+    [WinConsole]::SetVisible($Visible)
 } catch {}
 }
 
-if (-not `$ShowConsole) { Set-ConsoleVisibility -Visible `$false }
+if (-not $ShowConsole) { Set-ConsoleVisibility -Visible $false }
 
 # ---------------------------- Logging ----------------------------
-`$scriptName = [System.IO.Path]::GetFileNameWithoutExtension(`$MyInvocation.MyCommand.Name)
-`$logDir     = 'C:\Logs-TEMP'
-if (-not (Test-Path -LiteralPath `$logDir)) { New-Item -Path `$logDir -ItemType Directory -Force | Out-Null }
-`$logPath    = Join-Path `$logDir "`$scriptName.log"
+$scriptName = [System.IO.Path]::GetFileNameWithoutExtension($MyInvocation.MyCommand.Name)
+$logDir     = 'C:\Logs-TEMP'
+if (-not (Test-Path -LiteralPath $logDir)) { New-Item -Path $logDir -ItemType Directory -Force | Out-Null }
+$logPath    = Join-Path $logDir "$scriptName.log"
 
 function Write-Log {
     param(
-        [Parameter(Mandatory = `$true)][string]`$Message,
-        [ValidateSet('INFO', 'WARN', 'ERROR', 'SUCCESS', 'DEBUG')][string]`$Level = 'INFO'
+        [Parameter(Mandatory = $true)][string]$Message,
+        [ValidateSet('INFO', 'WARN', 'ERROR', 'SUCCESS', 'DEBUG')][string]$Level = 'INFO'
     )
-    `$ts = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
-    `$entry = "[`$ts] [`$Level] `$Message"
-    Add-Content -Path `$logPath -Value `$entry -Encoding UTF8 -ErrorAction SilentlyContinue
+    $ts = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
+    $entry = "[$ts] [$Level] $Message"
+    Add-Content -Path $logPath -Value $entry -Encoding UTF8 -ErrorAction SilentlyContinue
 }
 
 Write-Log -Message "==== Session started ====" -Level 'INFO'
 
 # ---------------------------- CUSTOM_TASK ----------------------------
 try {
-    Write-Log -Message "TODO: implement main logic for ${NewScriptName}" -Level 'INFO'
+    Write-Log -Message "TODO: implement main logic for $scriptName" -Level 'INFO'
     # Place your enterprise logic here
     Write-Log -Message "Task completed." -Level 'SUCCESS'
 } catch {
-    Write-Log -Message "Unhandled error: `$(`$_.Exception.Message)" -Level 'ERROR'
+    Write-Log -Message "Unhandled error: $($_.Exception.Message)" -Level 'ERROR'
     throw
 } finally {
     Write-Log -Message "==== Session ended ====" -Level 'INFO'
 }
-"@
+'@
+    return $template.Replace('__SCAFFOLD_DATE__', (Get-Date -Format 'yyyy-MM-dd'))
 }
 
 function Write-ScaffoldToDisk {
@@ -290,7 +288,7 @@ function Write-ScaffoldToDisk {
     }
 
     ${targetPath} = Join-Path ${WorkPath} "${safeName}.ps1"
-    ${content} = New-ScriptScaffoldContent -NewScriptName ${safeName}
+    ${content} = New-ScriptScaffoldContent
 
     if (Test-Path -LiteralPath ${targetPath}) {
         Write-Log -Message "Output file already exists and will be overwritten: ${targetPath}" -Level 'WARN'
@@ -427,7 +425,7 @@ try {
     Write-Log -Message "Starting ${script:ScriptName}" -Level 'INFO'
     Write-Log -Message "Parameters - Path='${Path}', OutputName='${OutputName}', LogDir='${LogDir}', ShowConsole=${ShowConsole}" -Level 'INFO'
 
-    if ($PSVersionTable.Platform -eq "Win32NT") {
+    if ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT) {
         Show-GUI
     } else {
         Write-Warning "GUI not supported on non-Windows platforms. Running in CLI mode."

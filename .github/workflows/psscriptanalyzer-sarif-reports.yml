@@ -83,6 +83,93 @@ jobs:
         run: |
           git config --global core.longpaths true
 
+      - name: Verify remediated PowerShell source and scaffold syntax
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $paths = @(
+            'Core-ScriptLibrary/Modular-PS1-Scripts/Create-Script-MainCodeStructure-Body.ps1'
+          )
+          foreach ($path in $paths) {
+            $tokens = $null
+            $errors = $null
+            $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $env:GITHUB_WORKSPACE $path), [ref]$tokens, [ref]$errors
+            )
+            if ($errors.Count -gt 0) {
+              throw ("Parse errors in {0}: {1}" -f $path, ($errors.Message -join '; '))
+            }
+            if ($path -like '*Create-Script-MainCodeStructure-Body.ps1') {
+              $template = $ast.Find({
+                param($node)
+                $node -is [System.Management.Automation.Language.StringConstantExpressionAst] -and
+                  $node.Value.Contains('__SCAFFOLD_DATE__') -and
+                  $node.Value.Contains('#Requires -RunAsAdministrator')
+              }, $true)
+              if (-not $template) { throw 'Generated scaffold template not found.' }
+              $generatedErrors = $null
+              $generatedTokens = $null
+              [void][System.Management.Automation.Language.Parser]::ParseInput(
+                $template.Value.Replace('__SCAFFOLD_DATE__', '2027-01-01'),
+                [ref]$generatedTokens, [ref]$generatedErrors
+              )
+              if ($generatedErrors.Count -gt 0) {
+                throw ("Generated scaffold parse errors: {0}" -f ($generatedErrors.Message -join '; '))
+              }
+            }
+            Write-Host "Syntax validated: $path"
+          }
+
+      - name: Verify scaffold compatibility under Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {
+            throw 'Expected Windows PowerShell 5.1.'
+          }
+          if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) {
+            throw 'Windows platform guard failed under Windows PowerShell 5.1.'
+          }
+
+          $path = Join-Path $env:GITHUB_WORKSPACE 'Core-ScriptLibrary/Modular-PS1-Scripts/Create-Script-MainCodeStructure-Body.ps1'
+          $tokens = $null
+          $parseErrors = $null
+          $ast = [System.Management.Automation.Language.Parser]::ParseFile(
+            $path, [ref]$tokens, [ref]$parseErrors
+          )
+          if ($parseErrors.Count -gt 0) {
+            throw ('Generator parse errors: ' + ($parseErrors.Message -join '; '))
+          }
+          $template = $ast.Find({
+            param($node)
+            $node -is [System.Management.Automation.Language.StringConstantExpressionAst] -and
+              $node.Value.Contains('__SCAFFOLD_DATE__') -and
+              $node.Value.Contains('#Requires -RunAsAdministrator')
+          }, $true)
+          if (-not $template) { throw 'Generated scaffold template not found.' }
+          $generated = $template.Value.Replace('__SCAFFOLD_DATE__', '2027-01-01')
+          $generatedTokens = $null
+          $generatedErrors = $null
+          [void][System.Management.Automation.Language.Parser]::ParseInput(
+            $generated, [ref]$generatedTokens, [ref]$generatedErrors
+          )
+          if ($generatedErrors.Count -gt 0) {
+            throw ('Generated scaffold parse errors: ' + ($generatedErrors.Message -join '; '))
+          }
+
+          # Guard against reintroducing the PowerShell Core-only table property.
+          $source = [System.IO.File]::ReadAllText($path)
+          if ($source.Contains('$PSVersionTable.Platform')) {
+            throw 'Incompatible PSVersionTable.Platform reference found.'
+          }
+          $guardPattern = '\[System\.Environment\]::OSVersion\.Platform\s+-(?:eq|ne)\s+\[System\.PlatformID\]::Win32NT'
+          if ([regex]::Matches($source, $guardPattern).Count -ne 4 -or
+              [regex]::Matches($generated, $guardPattern).Count -ne 1) {
+            throw 'Expected Windows platform guards missing in generator or generated scaffold.'
+          }
+          Write-Host 'Windows PowerShell 5.1 platform guards and both syntax checks passed.'
+
       - name: Initialize output directory + baselines (never fail)
         if: always()
         shell: pwsh

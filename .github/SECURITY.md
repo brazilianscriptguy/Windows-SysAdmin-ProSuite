@@ -96,7 +96,8 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 
 - PSScriptAnalyzer
 - SARIF reporting and GitHub code scanning
-- SARIF upload through the CodeQL action; this does not imply a separate CodeQL analysis workflow is configured.
+- GitHub-native CodeQL default setup for GitHub Actions, C#, Java/Kotlin, JavaScript/TypeScript, and Python. Other languages require complementary tooling.
+- SARIF upload from custom PowerShell, VBScript/HTA and Gitleaks workflows; scanner errors, limitations, and historical results must be triaged separately.
 - EditorConfig and Prettier
 - VBScript validation where applicable
 
@@ -104,6 +105,8 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 
 - Gitleaks scanning: PR commit-range findings fail the check; full-history scans report findings for controlled remediation. Tool failures fail the check.
 - Built-in Gitleaks rules; no repository-wide exemptions for README files or environment templates. Introduce only narrowly scoped, reviewed exceptions for verified false positives.
+- GitHub-native Secret Protection and push protection complement the required Gitleaks gate.
+- On confirmed credential exposure: revoke or rotate immediately, assess access and downstream dependencies, and close the alert only after remediation is verified. Removing a file does not invalidate credentials in Git history.
 - Policy prohibiting hardcoded production credentials and private key material
 - Ignore/package rules for common secret-bearing files
 
@@ -112,7 +115,8 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 - Canonical 12-package release taxonomy
 - Component-specific CHANGELOG extraction
 - Scoped GitHub Actions permissions
-- GitHub Actions pinned to verified full commit SHAs; reviewed dependency updates through Dependabot
+- GitHub Actions pinned to verified full commit SHAs; reviewed dependency updates through Dependabot across Actions, npm, pip, Composer, NuGet, and Maven.
+- Native Dependabot vulnerability alerts and automatic security-update pull requests enabled; security updates remain subject to protected-branch checks.
 - ZIP artifact generation
 - SHA256 integrity manifests
 - MIT license inclusion in distributed software artifacts
@@ -162,6 +166,7 @@ Additional scrutiny is expected for changes involving Active Directory privilege
 
 | Version | Date | Changes |
 |---|---|---|
+| 4.3 | 2027-01-01 | Document native CodeQL, Dependabot alerts and Secret Protection; clarify incident response and scanner coverage |
 | 4.2 | 2027-01-01 | Enforce new PR secret findings, pin Gitleaks archive digest, and align release readiness and retention policy |
 | 4.1 | 2027-01-01 | Aligned private reporting, integrated forensic module, secret scanning, release retention and report-only interpretation |
 | 4.0 | 2026-08-23 | Aligned security scope with 10 functional modules, 12-package release governance, AD CS/PKI, WSUS/SUSDB, supply-chain controls, and current repository engineering standards |
