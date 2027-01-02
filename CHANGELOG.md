@@ -179,6 +179,7 @@ All notable repository changes are documented in this file.
 - Standardized script structure and common execution behavior.
 - Improved maintainability, extensibility, packaging, release readiness, validation, and operational consistency.
 - Aligned release packaging with the canonical 12-package distribution architecture.
+- Prepared the aggregate `sysadmin-prosuite` NuGet manifest for version `2.0.2`, with package identity, content and checksum validation before publication. The stable distribution acceptance gate remains in force.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
 
 ### Security
