@@ -102,7 +102,7 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 
 ### Secret and Credential Controls
 
-- Gitleaks scanning
+- Gitleaks scanning: PR commit-range findings fail the check; full-history scans report findings for controlled remediation. Tool failures fail the check.
 - Built-in Gitleaks rules; no repository-wide exemptions for README files or environment templates. Introduce only narrowly scoped, reviewed exceptions for verified false positives.
 - Policy prohibiting hardcoded production credentials and private key material
 - Ignore/package rules for common secret-bearing files
@@ -117,8 +117,9 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 - SHA256 integrity manifests
 - MIT license inclusion in distributed software artifacts
 - Deterministic package naming and release traceability
-- Publish and verify replacement releases before deleting older generated tags
+- Scheduled release candidates are build-only; explicit preview publication retains existing releases and tags. Stable publication requires operational acceptance.
 - Report-only findings require review; tool failures or incomplete scans are not evidence of a clean result
+- CI Gitleaks archive is verified against the pinned upstream SHA-256 digest before execution.
 
 ### Administrative Safety Controls
 
@@ -161,6 +162,7 @@ Additional scrutiny is expected for changes involving Active Directory privilege
 
 | Version | Date | Changes |
 |---|---|---|
+| 4.2 | 2027-01-01 | Enforce new PR secret findings, pin Gitleaks archive digest, and align release readiness and retention policy |
 | 4.1 | 2027-01-01 | Aligned private reporting, integrated forensic module, secret scanning, release retention and report-only interpretation |
 | 4.0 | 2026-08-23 | Aligned security scope with 10 functional modules, 12-package release governance, AD CS/PKI, WSUS/SUSDB, supply-chain controls, and current repository engineering standards |
 | 3.0 | 2026-02-03 | Refreshed tag/release support policy and CI/security measures |
