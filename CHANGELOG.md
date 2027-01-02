@@ -123,6 +123,7 @@ All notable repository changes are documented in this file.
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`f9ef7c4`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`0877c93`)
+- remediate 2027.03 audit findings and gate release validation (`a13c6e2`)
 
 ### Security
 
@@ -258,6 +259,7 @@ All notable repository changes are documented in this file.
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx (`607dbe8`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`f9ef7c4`)
 - Rename JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf to JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf (`0877c93`)
+- remediate 2027.03 audit findings and gate release validation (`a13c6e2`)
 
 ### Security
 
@@ -280,6 +282,7 @@ All notable repository changes are documented in this file.
 - Standardized its package identity across documentation, release automation, and distribution governance.
 - Included `ProSuite-Hub` in `All-Repository-Files`.
 - align all 25 ProSuite README files with 2027 documentation standards (`9a162fa`)
+- remediate 2027.03 audit findings and gate release validation (`a13c6e2`)
 
 ### Security
 
@@ -315,6 +318,7 @@ All notable repository changes are documented in this file.
 - Modernize ITSM-Templates-WKS with public US-English PowerShell provisioning model (`c41db9b`)
 - Complete 2027 ITSM workstation migration reconciliation (`41f9474`)
 - publish reconciled 2027.02 operational guide (`69c39fd`)
+- remediate 2027.03 audit findings and gate release validation (`a13c6e2`)
 
 ### Security
 
