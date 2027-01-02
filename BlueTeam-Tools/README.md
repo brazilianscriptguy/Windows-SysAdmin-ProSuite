@@ -64,7 +64,7 @@ All tools follow the same engineering principles applied across **Windows-SysAdm
 | --- | --- |
 | [![EventLogMonitoring](https://img.shields.io/badge/EventLogMonitoring-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventLogMonitoring/README.md) | Focused event-specific auditing, live/archived log analysis, EVTX counting, and supporting log-management utilities. |
 | [![Integrated-Forensic-Toolset](https://img.shields.io/badge/Integrated--Forensic--Toolset-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./Integrated-Forensic-Toolset/README.md) | Integrated EVTX evidence reconstruction, multi-event timelines, identity correlation, SQL-first parsing and schema intelligence. |
-| [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./IncidentResponse/README.md) | Live-response and post-incident utilities for volatile artifacts, active sessions, system metadata and threat indicators. |
+| [![IncidentResponse](https://img.shields.io/badge/IncidentResponse-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./IncidentResponse/README.md) | Browser-artifact collection and offline email analysis; legacy destructive maintenance is explicitly separated from evidence preservation. |
 
 > Folder structure reflects **operational separation**, not execution order.
 

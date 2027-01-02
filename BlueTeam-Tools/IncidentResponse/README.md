@@ -10,23 +10,20 @@
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Script Inventory](https://img.shields.io/badge/Script%20Inventory-3978AD?style=flat-square)](#script-inventory) [![How to Use](https://img.shields.io/badge/How%20to%20Use-3978AD?style=flat-square)](#how-to-use) [![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements) [![Logs and Reports](https://img.shields.io/badge/Logs%20and%20Reports-3978AD?style=flat-square)](#logs-and-reports) [![Optimization Tips](https://img.shields.io/badge/Optimization%20Tips-3978AD?style=flat-square)](#optimization-tips) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Script Inventory](https://img.shields.io/badge/Script%20Inventory-3978AD?style=flat-square)](#script-inventory) [![Operational Workflow](https://img.shields.io/badge/Operational%20Workflow-3978AD?style=flat-square)](#operational-workflow) [![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements) [![Logs and Reports](https://img.shields.io/badge/Logs%20and%20Reports-3978AD?style=flat-square)](#logs-and-reports) [![Validation & Limitations](https://img.shields.io/badge/Validation%20%26%20Limitations-3978AD?style=flat-square)](#validation-limitations) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
 > [!IMPORTANT]
-> Collect and preserve evidence before remediation. Do not schedule unattended bulk deletion against incident evidence; require authorized scope, a verified candidate list and recovery/retention approval.
+> Preserve evidence before remediation. Live acquisition, offline analysis, and destructive cleanup serve different purposes. Never run cleanup on a host or data set subject to investigation, legal hold, or evidence retention without documented authorization and completed preservation.
 
 <a name="overview"></a>
 
 ## 🧭 Overview
 
-The **IncidentResponse** folder contains focused **PowerShell scripts** designed for real-time **incident response** in **Active Directory** and **Windows Server** environments. These tools support security teams in rapid assessment, cleanup, and documentation — minimizing downtime while preserving forensic data.
+IncidentResponse contains Windows PowerShell utilities for browser-artifact collection, offline email-content analysis, and post-incident file maintenance. It is a peer submodule of BlueTeam-Tools, not an independent release package.
 
-- 🧠 **Forensic Precision:** Decodes encoded messages, logs attacker behavior, and sanitizes compromised files.  
-- 🛡️ **Rapid Cleanup:** Automates post-incident file removal and data decoding.  
-- 📝 **Audit-Friendly:** Generates `.log` and `.csv` for evidence and reports.  
-- 🎛️ **GUI-Enhanced:** User-friendly interfaces reduce analyst workload.
+The inventory below distinguishes collection and analysis from state-changing maintenance; it does not certify operational acceptance.
 
 ---
 
@@ -34,38 +31,24 @@ The **IncidentResponse** folder contains focused **PowerShell scripts** designed
 
 ## 📦 Script Inventory (Alphabetical)
 
-| Script | Description |
-|--------|-------------|
-| [![Collect-Browser-ForensicsArtifacts.ps1](https://img.shields.io/badge/Collect--Browser--ForensicsArtifacts.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Collect-Browser-ForensicsArtifacts.ps1) | Collects browser-related forensic artifacts; work within authorized scope and preserve source evidence. |
-| [![Decipher-EML-MailMessages-Tool.ps1](https://img.shields.io/badge/Decipher--EML--MailMessages--Tool.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Decipher-EML-MailMessages-Tool.ps1) | Decodes suspicious email content using ROT13, Caesar, base64, and ASCII shift to expose embedded payloads. |
-| [![Delete-FilesByExtensionBulk-Tool.ps1](https://img.shields.io/badge/Delete--FilesByExtensionBulk--Tool.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Delete-FilesByExtensionBulk-Tool.ps1) | Bulk deletes files by extension using `Delete-FilesByExtensionBulk-List.txt`. Use only for authorized remediation after evidence preservation; deletion is not secure erasure. |
+| Script | Purpose | Operational effect |
+| --- | --- | --- |
+| [![Collect-Browser-ForensicsArtifacts.ps1](https://img.shields.io/badge/Collect--Browser--ForensicsArtifacts.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Collect-Browser-ForensicsArtifacts.ps1) | Browser field triage, contextual artifacts, manifests, and hashes. | Live collection; writes evidence copies and reports to the local system. |
+| [![Decipher-EML-MailMessages-Tool.ps1](https://img.shields.io/badge/Decipher--EML--MailMessages--Tool.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Decipher-EML-MailMessages-Tool.ps1) | Offline analysis of suspicious encoded email content. | Reads an EML working copy and writes a separate text report. |
+| [![Delete-FilesByExtensionBulk-List.txt](https://img.shields.io/badge/Delete--FilesByExtensionBulk--List.txt-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Delete-FilesByExtensionBulk-List.txt) | Example extension-list input for the legacy maintenance utility. | Contains broad file classes, including potential evidence; not a safe default deletion policy. |
+| [![Delete-FilesByExtensionBulk-Tool.ps1](https://img.shields.io/badge/Delete--FilesByExtensionBulk--Tool.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/IncidentResponse/Delete-FilesByExtensionBulk-Tool.ps1) | Legacy extension-based file maintenance. | Destructive; no built-in preview or final confirmation. Do not use on incident evidence. |
 
 ---
 
-<a name="how-to-use"></a>
+<a name="operational-workflow"></a>
 
-## 🚀 How to Use
+## 🚀 Operational Workflow
 
-1. **Run the Script**  
-   Right-click → `Run with PowerShell` or execute via CLI.
-
-2. **Provide Inputs**  
-   Follow prompts or load config files as instructed by each script.
-
-3. **Review Outputs**  
-   Check `.log` and `.csv` files for validation and documentation.
-
----
-
-### 🔬 Example Scenarios
-
-- **🧩 Decipher-EML-MailMessages-Tool.ps1**
-  - Decode phishing messages and C2 beacons embedded in email headers or body.
-  - Review the log for decoded strings and match results.
-
-- **🧹 Delete-FilesByExtensionBulk-Tool.ps1**
-  - Populate `Delete-FilesByExtensionBulk-List.txt` with extensions like `.tmp`, `.bak`, `.vbs`.
-  - Review the candidate set, preserve evidence and execute only approved remediation after validating scope and recovery readiness.
+1. **Authorize:** Confirm incident scope, affected endpoint, analyst authorization, legal holds, and approved evidence destination.
+2. **Preserve:** Use the organization's approved acquisition procedure; document collection context, time, source, and chain of custody. A live triage collection is not a full forensic image.
+3. **Analyze:** Work from verified copies. Treat decoded email content and attachments as untrusted data; do not execute or open suspicious payloads.
+4. **Review:** Validate reports against their sources and independently verify integrity before transferring or retaining evidence.
+5. **Remediate separately:** Use a separately approved containment or maintenance procedure after preservation; never treat irreversible cleanup or shutdown as an evidence acquisition step.
 
 ---
 
@@ -73,22 +56,10 @@ The **IncidentResponse** folder contains focused **PowerShell scripts** designed
 
 ## 🛠️ Requirements
 
-- ✅ Windows PowerShell 5.1; PowerShell 7.x where compatible
-```powershell
-$PSVersionTable.PSVersion
-```
-
-- 🔐 Administrator rights  
-
-- 🖥️ RSAT installed (for AD-related tools)
-```powershell
-Get-WindowsCapability -Name RSAT* -Online
-```
-
-- 📦 Active Directory module:
-```powershell
-Import-Module ActiveDirectory
-```
+- Windows desktop environment with Windows PowerShell 5.1 and Windows Forms. PowerShell 7 and Windows Server compatibility must be validated per tool; no blanket compatibility claim is made.
+- Use the minimum privileges necessary. Protected artifacts may require authorized elevation.
+- Sufficient local storage for browser acquisition, with a restricted evidence destination and retention policy.
+- Active Directory/RSAT are not direct prerequisites for the three listed scripts.
 
 ---
 
@@ -96,18 +67,25 @@ Import-Module ActiveDirectory
 
 ## 📊 Logs and Reports
 
-- `.log`: Execution flow, exceptions, and summary of activities  
-- `.csv`: Structured export for incident report inclusion or SIEM ingestion
+| Tool | Output |
+| --- | --- |
+| Browser collection | Timestamped `C:\BrowserTriage_yyyyMMdd_HHmmss` directory; collection log, host context, manifest, hashes, reconstructed file timeline, indicator report, summary, and optional ZIP. |
+| EML analysis | Analyst-selected text report (default under `C:\Logs-TEMP`) plus execution log; `LOG_PATH` may override the log directory. Use a separate report path to avoid overwriting an existing file. |
+| Legacy file maintenance | Timestamped log under `C:\Logs-TEMP`; individual deletion outcomes must be reviewed rather than relying on the completion dialog. |
+
+> [!WARNING]
+> Browser and email outputs can contain sensitive personal data and authentication-related material. Restrict access, encrypt approved transfers, and never publish raw evidence or logs in GitHub issues.
 
 ---
 
-<a name="optimization-tips"></a>
+<a name="validation-limitations"></a>
 
-## 💡 Optimization Tips
+## 🔎 Validation & Limitations
 
-- 🕓 **Automate Actions:** Schedule only reviewed, non-evidence-destroying tasks under approved retention and change controls  
-- 📁 **Centralize Outputs:** Store logs and reports in `\\server\\IncidentResponseLogs` for SOC review  
-- 🔧 **Customize Templates:** Adjust `.txt` config files for tailored remediation per incident type
+- **Browser collection:** core browser databases are copied in full; date filtering applies only to selected high-volume artifacts. Live files may be locked or changing. Review collection failures and verify copies; the manifest and hash report do not establish completeness or chain of custody by themselves.
+- **EML analysis:** decoded text and indicators are investigative leads, not proof of malicious activity. The chosen output file is replaced if it already exists.
+- **File maintenance:** the existing utility recursively deletes matching files after the operator selects a folder and extension list. It does not provide a candidate review, dry-run, or final confirmation. Keep it out of incident playbooks pending independent safety validation.
+- **Release acceptance:** automated syntax and lint checks do not establish Windows runtime behavior or forensic suitability. Validate using synthetic evidence in an isolated lab; never use production evidence to test new cleanup functionality.
 
 ---
 
