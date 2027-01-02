@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-    PowerShell Script for Deploying Zoom Workplace via GPO.
+    PowerShell Script for Deploying Zoom Workplace via GPO. 
 
 .DESCRIPTION
     This script automates the deployment of Zoom software through Group Policy (GPO). 
