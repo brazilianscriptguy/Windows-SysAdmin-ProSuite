@@ -4,26 +4,13 @@
 
 ### Windows EVTX Forensics · Evidence Reconstruction · DFIR Engineering
 
-[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools)
-
-![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?style=for-the-badge&logo=powershell&logoColor=white) ![Tools](https://img.shields.io/badge/Forensic%20Tools-9-6A5ACD?style=for-the-badge) ![Evidence](https://img.shields.io/badge/Evidence-Live%20%7C%20Offline-008080?style=for-the-badge) ![Platform](https://img.shields.io/badge/Platform-Windows-3978AD?style=for-the-badge)
-
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../../README.md) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](./) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](../../LICENSE.txt)
+[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) ![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?style=for-the-badge&logo=powershell&logoColor=white) ![Tools](https://img.shields.io/badge/Forensic%20Tools-9-6A5ACD?style=for-the-badge) ![Evidence](https://img.shields.io/badge/Evidence-Live%20%7C%20Offline-008080?style=for-the-badge) ![Platform](https://img.shields.io/badge/Platform-Windows-3978AD?style=for-the-badge) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../../README.md) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](./) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](../../LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Engineering Principles](https://img.shields.io/badge/Engineering%20Principles-3978AD?style=flat-square)](#engineering-principles)
-[![Tool Inventory](https://img.shields.io/badge/Tool%20Inventory-3978AD?style=flat-square)](#tool-inventory)
-[![Forensic Architecture](https://img.shields.io/badge/Forensic%20Architecture-3978AD?style=flat-square)](#forensic-architecture)
-[![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements)
-[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
-[![Evidence Outputs](https://img.shields.io/badge/Evidence%20Outputs-3978AD?style=flat-square)](#evidence-outputs)
-[![Operational Guidance](https://img.shields.io/badge/Operational%20Guidance-3978AD?style=flat-square)](#operational-guidance)
-[![Support & Community](https://img.shields.io/badge/Support%20%26%20Community-3978AD?style=flat-square)](#support-community)
-[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Engineering Principles](https://img.shields.io/badge/Engineering%20Principles-3978AD?style=flat-square)](#engineering-principles) [![Tool Inventory](https://img.shields.io/badge/Tool%20Inventory-3978AD?style=flat-square)](#tool-inventory) [![Forensic Architecture](https://img.shields.io/badge/Forensic%20Architecture-3978AD?style=flat-square)](#forensic-architecture) [![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements) [![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started) [![Evidence Outputs](https://img.shields.io/badge/Evidence%20Outputs-3978AD?style=flat-square)](#evidence-outputs) [![Operational Guidance](https://img.shields.io/badge/Operational%20Guidance-3978AD?style=flat-square)](#operational-guidance) [![Support & Community](https://img.shields.io/badge/Support%20%26%20Community-3978AD?style=flat-square)](#support-community) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
@@ -195,11 +182,7 @@ EvidenceId and IntegrityHash fields support record traceability; they are not pr
 
 ## 🤝 Support & Community
 
-[![Email](https://img.shields.io/badge/Email-luizhamilton.lhr@gmail.com-D14836?style=for-the-badge&logo=gmail)](mailto:luizhamilton.lhr@gmail.com)
-[![Patreon](https://img.shields.io/badge/Support-Patreon-red?style=for-the-badge&logo=patreon)](https://patreon.com/brazilianscriptguy)
-[![BuyMeACoffee](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-yellow?style=for-the-badge&logo=buymeacoffee)](https://buymeacoffee.com/brazilianscriptguy)
-[![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-blue?style=for-the-badge&logo=kofi)](https://ko-fi.com/brazilianscriptguy)
-[![GoFundMe](https://img.shields.io/badge/Support-GoFundMe-green?style=for-the-badge&logo=gofundme)](https://gofundme.com/f/brazilianscriptguy)
+[![Email](https://img.shields.io/badge/Email-luizhamilton.lhr@gmail.com-D14836?style=for-the-badge&logo=gmail)](mailto:luizhamilton.lhr@gmail.com) [![Patreon](https://img.shields.io/badge/Support-Patreon-red?style=for-the-badge&logo=patreon)](https://patreon.com/brazilianscriptguy) [![BuyMeACoffee](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-yellow?style=for-the-badge&logo=buymeacoffee)](https://buymeacoffee.com/brazilianscriptguy) [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-blue?style=for-the-badge&logo=kofi)](https://ko-fi.com/brazilianscriptguy) [![GoFundMe](https://img.shields.io/badge/Support-GoFundMe-green?style=for-the-badge&logo=gofundme)](https://gofundme.com/f/brazilianscriptguy)
 
 ---
 

@@ -4,23 +4,13 @@
 
 ### Windows Forms · Tool Discovery · Operational Orchestration
 
-[![ProSuite-Hub](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ProSuite-Hub.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub)
-
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![ProSuite-Hub](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ProSuite-Hub.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ProSuite-Hub) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Key Capabilities](https://img.shields.io/badge/Key%20Capabilities-3978AD?style=flat-square)](#key-capabilities)
-[![Module Structure](https://img.shields.io/badge/Module%20Structure-3978AD?style=flat-square)](#module-structure)
-[![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements)
-[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
-[![Operator Controls](https://img.shields.io/badge/Operator%20Controls-3978AD?style=flat-square)](#operator-controls)
-[![Configuration & Logging](https://img.shields.io/badge/Configuration%20%26%20Logging-3978AD?style=flat-square)](#configuration-logging)
-[![Known Limitations](https://img.shields.io/badge/Known%20Limitations-3978AD?style=flat-square)](#known-limitations)
-[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Key Capabilities](https://img.shields.io/badge/Key%20Capabilities-3978AD?style=flat-square)](#key-capabilities) [![Module Structure](https://img.shields.io/badge/Module%20Structure-3978AD?style=flat-square)](#module-structure) [![Requirements](https://img.shields.io/badge/Requirements-3978AD?style=flat-square)](#requirements) [![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started) [![Operator Controls](https://img.shields.io/badge/Operator%20Controls-3978AD?style=flat-square)](#operator-controls) [![Configuration & Logging](https://img.shields.io/badge/Configuration%20%26%20Logging-3978AD?style=flat-square)](#configuration-logging) [![Known Limitations](https://img.shields.io/badge/Known%20Limitations-3978AD?style=flat-square)](#known-limitations) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
@@ -33,7 +23,7 @@
 
 **ProSuite-Hub** is a Windows Forms launcher built with Windows PowerShell 5.1. It indexes supported scripts from configured repository roots, displays their names, domains, modules, paths, inferred privilege requirements and nearest README, and provides a common launch and logging interface.
 
-The checked-in Hub manifest identifies its own app version as **0.1.0**; this is separate from the repository's software citation version 1.8.8.
+The checked-in Hub manifest identifies its own app version as **0.1.0**; this is separate from the aggregate NuGet distribution version 2.0.2 and the archived research citation version 1.8.8.
 
 <a name="key-capabilities"></a>
 

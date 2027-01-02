@@ -4,7 +4,7 @@ The default branch is the maintained integration branch. Source changes are revi
 
 ## Active ruleset configuration
 
-The [Protect main ruleset](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/rules/21242517) was activated and its saved configuration verified on January 1, 2027.
+The [![Protect main ruleset](https://img.shields.io/badge/Protect%20main%20ruleset-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/rules/21242517) was activated and its saved configuration verified on January 1, 2027.
 
 | Setting                                | Configured value                                                        |
 | -------------------------------------- | ----------------------------------------------------------------------- |
@@ -17,7 +17,7 @@ The [Protect main ruleset](https://github.com/brazilianscriptguy/Windows-SysAdmi
 | Required status checks                 | Repository Governance Gate and Gitleaks Secret Gate (GitHub Actions)    |
 | Bypass                                 | None; no administrator or bot bypass configured                         |
 
-Do not require a path-filtered workflow as an unconditional check. The Governance Gate runs on every PR into main and explicitly validates the governance-file inventory, license parity, npm lockfile declarations and the ITSM deployment manifest. See the [governance index](GOVERNANCE-INDEX.md) for workflow scope and validation boundaries. The other domain-specific workflows remain independently reviewable; additional required security checks must be introduced only after their job names and trigger behavior are verified.
+Do not require a path-filtered workflow as an unconditional check. The Governance Gate runs on every PR into main and explicitly validates the governance-file inventory, license parity, npm lockfile declarations and the ITSM deployment manifest. See the [![governance index](https://img.shields.io/badge/governance%20index-3978AD?style=flat-square&logo=github&logoColor=white)](GOVERNANCE-INDEX.md) for workflow scope and validation boundaries. The other domain-specific workflows remain independently reviewable; additional required security checks must be introduced only after their job names and trigger behavior are verified.
 
 Do not activate mandatory independent or CODEOWNERS approvals until an eligible second reviewer is available. Keep CODEOWNERS as ownership metadata and review guidance.
 

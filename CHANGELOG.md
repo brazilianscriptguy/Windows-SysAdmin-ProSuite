@@ -1,5 +1,7 @@
 # Changelog
 
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Governance](https://img.shields.io/badge/Governance-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/GOVERNANCE-INDEX.md) [![Security](https://img.shields.io/badge/Security-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
+
 All notable repository changes are documented in this file.
 
 > **Compatibility note:** The `## <Component-Name>` headings are part of the GitHub Actions release contract. The repository currently manages **12 distribution packages**: 10 functional Suite Modules plus `All-Repository-Files` and `READMEs-Files-Package`. Each managed package must preserve exactly the `### Added`, `### Changed`, and `### Security` subsections unless the release workflow parser is updated in the same change.

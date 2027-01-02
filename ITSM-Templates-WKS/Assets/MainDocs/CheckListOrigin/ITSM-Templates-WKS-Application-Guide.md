@@ -2,9 +2,9 @@
 
 **2027 Public US-English Edition | Revision 2027.02 | January 1, 2027**
 
-[Publication PDF](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) · [Editable DOCX](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) · [Operational checklist](ITSM-Templates-WKS-Operational-Checklist.md)
+[![Publication PDF](https://img.shields.io/badge/Publication%20PDF-3978AD?style=flat-square&logo=github&logoColor=white)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![Editable DOCX](https://img.shields.io/badge/Editable%20DOCX-3978AD?style=flat-square&logo=github&logoColor=white)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) [![Operational checklist](https://img.shields.io/badge/Operational%20checklist-3978AD?style=flat-square&logo=github&logoColor=white)](ITSM-Templates-WKS-Operational-Checklist.md)
 
-> **Current candidate:** read the [2027.03 operational addendum](../2027-03-Remediation-Addendum.md) before executing any procedure.
+> **Current candidate:** read the [![2027.03 operational addendum](https://img.shields.io/badge/2027.03%20operational%20addendum-3978AD?style=flat-square&logo=github&logoColor=white)](../2027-03-Remediation-Addendum.md) before executing any procedure.
 
 > GitHub-readable companion to the reconciled 37-page guide. Pilot validation remains required. Organization-specific production values are excluded.
 

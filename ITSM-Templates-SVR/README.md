@@ -4,24 +4,13 @@
 
 ### Windows Server Standardization · Domain Compliance · ITSM Automation
 
-[![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR)
-
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![ITSM-Templates-SVR](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-SVR.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-SVR) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Intended Capabilities](https://img.shields.io/badge/Intended%20Capabilities-3978AD?style=flat-square)](#intended-capabilities)
-[![Planned Script Catalog](https://img.shields.io/badge/Planned%20Script%20Catalog-3978AD?style=flat-square)](#planned-script-catalog)
-[![Proposed Execution Order (Design Reference)](https://img.shields.io/badge/Proposed%20Execution%20Order%20(Design%20Reference)-3978AD?style=flat-square)](#proposed-execution-order-design-reference)
-[![Hostname Format (Servers)](https://img.shields.io/badge/Hostname%20Format%20(Servers)-3978AD?style=flat-square)](#hostname-format-servers)
-[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
-[![Planned Logging & Reporting](https://img.shields.io/badge/Planned%20Logging%20%26%20Reporting-3978AD?style=flat-square)](#planned-logging-reporting)
-[![Optimization Tips](https://img.shields.io/badge/Optimization%20Tips-3978AD?style=flat-square)](#optimization-tips)
-[![Document Classification](https://img.shields.io/badge/Document%20Classification-3978AD?style=flat-square)](#document-classification)
-[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Intended Capabilities](https://img.shields.io/badge/Intended%20Capabilities-3978AD?style=flat-square)](#intended-capabilities) [![Planned Script Catalog](https://img.shields.io/badge/Planned%20Script%20Catalog-3978AD?style=flat-square)](#planned-script-catalog) [![Proposed Execution Order (Design Reference)](https://img.shields.io/badge/Proposed%20Execution%20Order%20(Design%20Reference)-3978AD?style=flat-square)](#proposed-execution-order-design-reference) [![Hostname Format (Servers)](https://img.shields.io/badge/Hostname%20Format%20(Servers)-3978AD?style=flat-square)](#hostname-format-servers) [![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started) [![Planned Logging & Reporting](https://img.shields.io/badge/Planned%20Logging%20%26%20Reporting-3978AD?style=flat-square)](#planned-logging-reporting) [![Optimization Tips](https://img.shields.io/badge/Optimization%20Tips-3978AD?style=flat-square)](#optimization-tips) [![Document Classification](https://img.shields.io/badge/Document%20Classification-3978AD?style=flat-square)](#document-classification) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 
