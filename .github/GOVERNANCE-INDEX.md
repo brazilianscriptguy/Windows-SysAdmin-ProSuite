@@ -40,6 +40,8 @@ GitHub's native CodeQL default setup, secret scanning, push protection, vulnerab
 
 Required checks are the Repository Governance Gate and Gitleaks Secret Gate. Other workflow gates and findings must be reviewed when relevant; path-filtered workflows are not unconditional required checks. A successful reporting workflow does not establish zero findings or operational readiness.
 
+The advisory PowerShell, EditorConfig, and Prettier workflows select changed, surviving files from the verified PR merge-tree diff. They retain their full existing scope for applicable branch pushes and manual runs, when lint policy/workflow inputs change, or when the diff cannot be established safely. Scope manifests are included with reports. Findings, SARIF reporting, tool-failure handling, and required merge protections are unchanged.
+
 ## Historical and binary material
 
 - `workflows/backup/*.bak`: 13 historical snapshots, not active workflows. They preserve earlier implementations, including retired direct-write or release-pruning behavior. Never rename or promote a backup without a new security and governance review. Git history remains the source of truth for revisions.
