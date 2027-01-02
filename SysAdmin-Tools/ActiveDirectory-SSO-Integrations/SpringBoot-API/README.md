@@ -74,7 +74,7 @@ JVM default trust manager and explicit hostname verifier. Provision trusted CA r
 
 ## 🚀 Build & Test
 
-Java 21 LTS; Maven, Spring Boot 4.1.4, UnboundID LDAP SDK 7.0.7.
+Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7.
 
 ```bash
 mvn test

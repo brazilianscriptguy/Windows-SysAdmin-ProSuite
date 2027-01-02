@@ -73,7 +73,7 @@ Windows certificate store accessible to the app service identity; WinLDAP/Schann
 
 ## 🚀 Build & Test
 
-.NET 10 SDK on Windows; System.DirectoryServices.Protocols 10.0.16.
+.NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1.
 
 ```bash
 dotnet restore DotNetSSO.sln
