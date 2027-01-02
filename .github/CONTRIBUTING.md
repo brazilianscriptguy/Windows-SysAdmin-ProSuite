@@ -60,6 +60,10 @@ Do not include passwords, tokens, private keys, production credentials, personal
 
 Use the Feature Request issue form and describe the problem, proposed solution, alternatives, operational/security impact, affected module, and compatibility considerations.
 
+### Operational Validation
+
+Use the Operational Validation issue form for isolated lab acceptance or reproducible validation evidence. Identify the tested source commit or release, environment and prerequisites, planned versus completed checks, sanitized evidence, and the remaining acceptance decision. Do not close a validation issue solely because static CI passed.
+
 ### Security Vulnerabilities
 
 Do not open a public Issue for a suspected vulnerability. Follow [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](SECURITY.md).
