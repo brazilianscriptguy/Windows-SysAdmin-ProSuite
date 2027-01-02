@@ -1,20 +1,18 @@
-# Standalone Support Utilities
+# Standalone Support Utilities — 2027.03 candidate
 
-These legacy tools are separate from the new provisioning pipeline. No support utility is executed by the GUI, phase controllers, or deployment manifest.
+These independent PowerShell 5.1 tools are not automatically launched by the Hub or the managed five-gate workflow. Launch directly from a trusted elevated local console with explicit approved options. Use `Get-Help` and review the script. The redesigned commands default to audit/read-only or require explicit input: they do not automatically reset policy, delete profiles, clear update caches, or force reboots.
 
-| Utility | Purpose | Usage status |
-| --- | --- | --- |
-| ExportCustomThemesFiles | Export appearance assets | Standalone, review output |
-| InventoryInstalledSoftwareList | Inventory installed applications | Standalone, read-only intent |
-| RenameDiskVolumes | Change volume labels | Operator-approved |
-| WorkStationConfigReport | Export workstation inventory | Standalone, sanitize reports |
-| WorkstationTimeSync | Synchronize workstation time | Operator-approved |
-| FixPrinterDriverIssues | Repair printing configuration | Maintenance window and backup required |
-| SystemMaintenanceWorkstations | Repair and reset local components | Maintenance window and backup required |
-| UnjoinADComputer-and-Cleanup | Domain removal and cleanup | Separate authorization, data retention and recovery plan required |
-| Update-KasperskyAgent | Reconfigure endpoint agent | Review vendor configuration and reboot behavior |
-| GetSID | Existing Sysinternals binary | Verify Authenticode signature and obtain current trusted vendor version |
-| ActivateAllAdminShare | Deprecated security-reducing configuration | Retired; source history only |
-| LegacyWorkstationIngress | Deprecated account reuse bypass | Retired; source history only |
+| Utility | Contract |
+| --- | --- |
+| UnjoinADComputer-and-Cleanup | List profiles; delegated unjoin only with `-Apply -BackupVerified -RecoveryVerified -Credential`; never deletes profiles; separately authorize reboot |
+| SystemMaintenanceWorkstations | Audit component store; selected DISM/SFC repair with explicit Apply, no policy/GPO removal |
+| FixPrinterDriverIssues | Read-only printer/driver inventory; optional scoped spooler restart with Apply |
+| WorkstationTimeSync | Audit time; domain hierarchy or approved standalone peer, explicit Apply |
+| Update-KasperskyAgent | Explicit approved server, trusted vendor signature and native result checks; no reboot |
+| RenameDiskVolumes | Report/one fixed volume approved label with Apply |
+| InventoryInstalledSoftwareList | Registry inventory; optional protected report export |
+| WorkStationConfigReport | Redacted inventory by default; identifiers explicit, protected export |
+| ExportCustomThemesFiles | Native neutral theme cabinet generation, explicit new output directory |
+| GetSID | Vendor download reference; no executable bundled |
 
-The directory spelling is retained for compatibility with existing links. These independent tools are not certified by the new module's static or runtime tests. The two retired scripts have been removed from the active tree; Git history preserves their earlier content.
+The old destructive implementations and formerly retired utilities remain in Git history only. Direct mutation tools use ShouldProcess where applicable. Runtime and vendor-specific behavior must pass isolated Windows pilot testing before operational use. No support utility is automatically deployed.

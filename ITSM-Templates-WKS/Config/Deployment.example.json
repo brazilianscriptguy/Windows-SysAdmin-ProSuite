@@ -30,5 +30,6 @@
   "WsusDetectionFrequencyHours": 12,
   "DesktopPortals": [],
   "DesktopApplications": [],
-  "DesktopShares": []
+  "DesktopShares": [],
+  "HostsSourceSha256": ""
 }

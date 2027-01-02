@@ -9,13 +9,18 @@
       "ITSM-Templates-WKS",
       "SysAdmin-Tools"
     ],
-    "includeExtensions": [".ps1", ".vbs", ".hta"],
+    "includeExtensions": [
+      ".ps1",
+      ".vbs",
+      ".hta"
+    ],
     "excludePrefixes": [
-      "ITSM-Templates-WKS\\Assets\\"
+      "ITSM-Templates-WKS\\Assets\\",
+      "ITSM-Templates-WKS\\BeforeJoinDomain\\",
+      "ITSM-Templates-WKS\\AfterJoinDomain\\",
+      "ITSM-Templates-WKS\\Tests\\"
     ],
-    "includePrefixes": [
-      "ITSM-Templates-WKS\\Assets\\AdditionalSupportScipts\\"
-    ],
+    "includePrefixes": [],
     "uiDisplayNames": {
       "BlueTeam-Tools": "BlueTeam Tools",
       "Core-ScriptLibrary": "Core ScriptLibrary",

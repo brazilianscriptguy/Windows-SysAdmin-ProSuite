@@ -11,8 +11,10 @@ try {
     Start-WksLog 'PostDomain'
     $logging=$true
     Assert-WksPhase Post | Out-Null
-    $Config=Get-WksProfile
     if (-not $Apply) { throw 'Explicit -Apply is required.' }
+    Assert-WksChangeContext Post
+    $Config=Get-WksProfile
+    Invoke-WksChild 'AfterJoinDomain\Test-ITSMTemplates-PostDomain.ps1'
     Assert-WksForest $Config.ExpectedForest
     if (-not (Test-ComputerSecureChannel -ErrorAction Stop)) { throw 'Domain secure channel is unhealthy.' }
     & ipconfig.exe /registerdns

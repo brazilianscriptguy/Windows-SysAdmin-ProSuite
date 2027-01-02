@@ -12,7 +12,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 Import-Module (Join-Path $PSScriptRoot 'Assets\Scripts\Common\ITSM-Templates-WKS.psm1') -Force
 Assert-WksAdministrator
-if ($ProfilePath) { $env:ITSM_WKS_PROFILE=(Resolve-Path -LiteralPath $ProfilePath).Path }
+if ($ProfilePath) { $env:ITSM_WKS_PROFILE=(Resolve-Path -LiteralPath $ProfilePath).Path; $env:ITSM_WKS_PROFILE_SHA256='' }
+Invoke-WksChild 'Assets\Scripts\Validation\Test-ITSMTemplatesPackage.ps1'
+if ($env:ITSM_WKS_PROFILE) { Initialize-WksRunProfile }
 $null=Get-WksProfile
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
@@ -52,13 +54,13 @@ function Refresh-State {
     $cs=Get-CimInstance Win32_ComputerSystem
     $configured=(Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\ComputerName\ComputerName').ComputerName
     $status.Text="Active hostname: $env:COMPUTERNAME | Configured: $configured`r`nDomain/workgroup: $($cs.Domain) | Joined: $($cs.PartOfDomain)"
-    $rename.Enabled=-not $cs.PartOfDomain
+    $rename.Enabled=(-not $cs.PartOfDomain -and [bool]$env:ITSM_WKS_PROFILE)
     $restart.Enabled=(-not $cs.PartOfDomain -and $script:converged -and $configured -ine $env:COMPUTERNAME)
     $pre.Enabled=-not $cs.PartOfDomain
-    $apply.Enabled=(-not $cs.PartOfDomain -and $script:preflight)
+    $apply.Enabled=(-not $cs.PartOfDomain -and $script:preflight -and [bool]$env:ITSM_WKS_PROFILE)
     $validate.Enabled=-not $cs.PartOfDomain
     $post.Enabled=$cs.PartOfDomain
-    $postApply.Enabled=($cs.PartOfDomain -and $script:postflight)
+    $postApply.Enabled=($cs.PartOfDomain -and $script:postflight -and [bool]$env:ITSM_WKS_PROFILE)
 }
 function Run-Action([string]$Path,[string[]]$Arguments=@()) {
     $form.UseWaitCursor=$true
@@ -89,6 +91,7 @@ $pre=Add-Button '1. Pre-domain check' 20 180 190 { $script:preflight=Run-Action 
 $apply=Add-Button '2. Apply pre-domain' 220 180 190 {
     if (Confirm-Action 'Apply the reviewed profile to this workstation?') {
         $script:converged=$false
+        $script:preflight=$false
         $null=Run-Action 'BeforeJoinDomain\Invoke-ITSMTemplates-PreDomain.ps1' @('-Apply')
         Refresh-State
     }
@@ -97,6 +100,7 @@ $validate=Add-Button '3. Convergence check' 420 180 190 { $script:converged=Run-
 $post=Add-Button '4. Post-domain check' 620 180 190 { $script:postflight=Run-Action 'AfterJoinDomain\Test-ITSMTemplates-PostDomain.ps1'; Refresh-State }
 $postApply=Add-Button '5. Apply post-domain' 820 180 180 {
     if (Confirm-Action 'Refresh DNS registration and computer Group Policy?') {
+        $script:postflight=$false
         $null=Run-Action 'AfterJoinDomain\Invoke-ITSMTemplates-PostDomain.ps1' @('-Apply'); Refresh-State
     }
 }

@@ -1,7 +1,14 @@
 # Local deployment profiles and operator assets.
 Config/*.json
 !Config/Deployment.example.json
+!Config/DesktopPayload.example.json
 Assets/Certificates/*
 !Assets/Certificates/README.md
 Assets/Networking/Hosts/*
 !Assets/Networking/Hosts/hosts.example
+!Assets/Networking/Hosts/README.md
+
+# Never commit generated private data
+Workstation-Data-Report.csv
+Installed-Inventory-SoftwaresList_*.csv
+*.log

@@ -6,14 +6,14 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Common\ITSM-Templates-WKS.psm1') -Force
 try {
-    Assert-WksAdministrator
+    Assert-WksChangeContext Pre
     Initialize-WksState
     $Config = Get-WksProfile
     if (-not $Config.EnableManagedHosts) { Write-Host '[SKIP] Hosts file preserved.'; exit 0 }
     $begin='# BEGIN ITSM-Templates-WKS'
     $end='# END ITSM-Templates-WKS'
     $entries=@{}
-    $lines=@(Get-Content -LiteralPath $Config.HostsSource | ForEach-Object { ($_ -split '#',2)[0].Trim() } | Where-Object { $_ })
+    $lines=@(Get-WksHostsLines $Config.HostsSource)
     foreach ($line in $lines) {
         $tokens=@($line -split '\s+')
         $ip=$null
@@ -27,6 +27,7 @@ try {
     $target=Join-Path $env:SystemRoot 'System32\drivers\etc\hosts'
     $original=[IO.File]::ReadAllText($target)
     $pattern='(?ms)^'+[regex]::Escape($begin)+'\r?\n.*?^'+[regex]::Escape($end)+'(?:\r?\n|$)'
+    if ([regex]::Matches($original,$pattern).Count -gt 1) { throw 'Duplicate managed hosts blocks.' }
     $base=[regex]::Replace($original,$pattern,'')
     if ($base.Contains($begin) -or $base.Contains($end)) { throw 'Malformed existing managed block; refusing to modify hosts.' }
     foreach ($line in ($base -split '\r?\n')) {

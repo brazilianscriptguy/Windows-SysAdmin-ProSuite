@@ -63,6 +63,11 @@ jobs:
           persist-credentials: false
           submodules: true
 
+      - name: Validate WKS package before distribution
+        if: matrix.release_name == 'ITSM-Templates-WKS' || matrix.release_name == 'All-Repository-Files'
+        shell: bash
+        run: python3 ITSM-Templates-WKS/Tests/verify_package.py
+
       - name: Install ZIP Utility
         shell: bash
         run: |

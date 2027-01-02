@@ -117,7 +117,7 @@ security-hardening compliance governance github-actions nuget
 
     <!-- Supplemental documentation -->
     <file
-      src="ITSM-Templates-WKS\JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf"
+      src="ITSM-Templates-WKS\JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf"
       target="docs\ITSM-Templates-WKS"
     />
   </files>

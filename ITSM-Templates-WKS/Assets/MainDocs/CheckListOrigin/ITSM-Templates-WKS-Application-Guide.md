@@ -2,7 +2,9 @@
 
 **2027 Public US-English Edition | Revision 2027.02 | January 1, 2027**
 
-[Publication PDF](JUNE-19-2025-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) · [Editable DOCX](JUNE-19-2025-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) · [Operational checklist](ITSM-Templates-WKS-Operational-Checklist.md)
+[Publication PDF](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) · [Editable DOCX](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) · [Operational checklist](ITSM-Templates-WKS-Operational-Checklist.md)
+
+> **Current candidate:** read the [2027.03 operational addendum](../2027-03-Remediation-Addendum.md) before executing any procedure.
 
 > GitHub-readable companion to the reconciled 37-page guide. Pilot validation remains required. Organization-specific production values are excluded.
 

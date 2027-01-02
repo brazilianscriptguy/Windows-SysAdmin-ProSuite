@@ -27,4 +27,4 @@ The static checks are designed for a Windows PowerShell 5.1 operator or CI runne
 | Second execution | Confirm idempotency of baseline and managed asset copies |
 | Unavailable components or partial failure | Return nonzero with transcript; no forced reboot |
 
-Run against corporate GPO, AD and PKI in an isolated pilot before production. The standalone support tools are outside this acceptance scope.
+Run against corporate GPO, AD and PKI in an isolated pilot before production. Standalone tools are included in AST parsing and file integrity verification, but require separate runtime acceptance. Run the cross-platform package validator from the repository root: `python3 ITSM-Templates-WKS/Tests/verify_package.py`. See the [2027.03 operational addendum](../Assets/MainDocs/2027-03-Remediation-Addendum.md).

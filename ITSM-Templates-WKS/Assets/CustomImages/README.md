@@ -1,3 +1,2 @@
-# Public Branding Assets
-
-No binary image from the source package is distributed. When the optional branding profile is enabled, Windows PowerShell generates neutral BrazilianScriptGuy wallpaper, OEM logo and account images locally from the inspectable System.Drawing implementation in the shared module. Use `Assets/Themes/Build-PublicAppearanceAssets.ps1` to generate an inspectable standalone appearance bundle (eight images and a theme cabinet) in a new output directory; validate native theme import on a Windows pilot before distribution. Replace with organization-approved assets only through a separately reviewed deployment process.
+# Reference branding assets
+The supplied eight GSTi-Templates images are retained as reference artwork with format-correct extensions. These are not consumed automatically. The active BrazilianScriptGuy branding is generated locally when explicitly enabled. Use the appearance builder and validate native theme import in a Windows pilot; apply institutional artwork only after organization approval.

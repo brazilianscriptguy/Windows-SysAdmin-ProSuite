@@ -32,9 +32,81 @@ function Initialize-WksState {
         if ($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Value -notin @($system.Value,$admins.Value) -and ($rule.FileSystemRights -band ([Security.AccessControl.FileSystemRights]::Write -bor [Security.AccessControl.FileSystemRights]::Delete -bor [Security.AccessControl.FileSystemRights]::ChangePermissions -bor [Security.AccessControl.FileSystemRights]::TakeOwnership))) { throw 'State directory permits non-administrator writes; remediate ACL before use.' }
     }
 }
+function Assert-WksTrustedInput {
+    param([Parameter(Mandatory)][string]$Path)
+    if ($Path -notmatch '^[A-Za-z]:\\') { throw 'Input must be an absolute local file.' }
+    $file=Get-Item -LiteralPath $Path -Force
+    if ($file.PSIsContainer) { throw 'Expected a regular input file.' }
+    $allowed=@('S-1-5-18','S-1-5-32-544','S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464')
+    $writeRights=[Security.AccessControl.FileSystemRights]::Write -bor [Security.AccessControl.FileSystemRights]::Delete -bor [Security.AccessControl.FileSystemRights]::ChangePermissions -bor [Security.AccessControl.FileSystemRights]::TakeOwnership
+    $ancestorRights=[Security.AccessControl.FileSystemRights]::DeleteSubdirectoriesAndFiles -bor [Security.AccessControl.FileSystemRights]::Delete -bor [Security.AccessControl.FileSystemRights]::ChangePermissions -bor [Security.AccessControl.FileSystemRights]::TakeOwnership
+    $item=$file; $depth=0
+    while ($null -ne $item) {
+        if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Redirected input path: $($item.FullName)" }
+        $acl=Get-Acl -LiteralPath $item.FullName
+        if ($depth -lt 2 -and $acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -notin $allowed) { throw "Input and immediate parent must be administrator-owned: $($item.FullName)" }
+        $rights=if ($depth -lt 2) {$writeRights} else {$ancestorRights}
+        foreach ($rule in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])) {
+            if ($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Value -notin $allowed -and -not ($rule.PropagationFlags -band [Security.AccessControl.PropagationFlags]::InheritOnly) -and ($rule.FileSystemRights -band $rights)) { throw "Input path allows unapproved writes or removal: $($item.FullName)" }
+        }
+        $item=if ($item.PSIsContainer) {$item.Parent} else {$item.Directory}
+        $depth++
+    }
+    return $file.FullName
+}
+function Initialize-WksRunProfile {
+    Assert-WksAdministrator
+    if (-not $env:ITSM_WKS_PROFILE) { throw 'Changes require an approved external profile; bundled example is audit-only.' }
+    $source=Assert-WksTrustedInput $env:ITSM_WKS_PROFILE
+    $before=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+    if ($env:ITSM_WKS_PROFILE_SHA256) {
+        if ($before -ine $env:ITSM_WKS_PROFILE_SHA256) { throw 'Approved profile changed during this run.' }
+        $null=Get-WksProfile
+        return
+    }
+    $null=Get-WksProfile
+    Initialize-WksState
+    $folder=Join-Path (Get-WksState) 'State'
+    if (Test-Path -LiteralPath $folder) { if ((Get-Item -LiteralPath $folder -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Redirected profile state folder.' } } else { New-Item -ItemType Directory -Path $folder -Force | Out-Null }
+    $snapshot=Join-Path $folder ('Profile-'+[guid]::NewGuid().ToString('N')+'.json')
+    Copy-WksFile $source $snapshot
+    $admins=[Security.Principal.SecurityIdentifier]::new('S-1-5-32-544')
+    foreach ($target in $folder,$snapshot) { $acl=Get-Acl -LiteralPath $target; $acl.SetOwner($admins); Set-Acl -LiteralPath $target -AclObject $acl }
+    # Inherited ACL must be admin-only; verify before proceeding.
+    $snapshot=Assert-WksTrustedInput $snapshot
+    if ((Get-FileHash -LiteralPath $snapshot -Algorithm SHA256).Hash -ine $before) { throw 'Profile changed while preparing the run.' }
+    $env:ITSM_WKS_PROFILE=$snapshot
+    $env:ITSM_WKS_PROFILE_SHA256=$before
+    $null=Get-WksProfile
+}
+function Assert-WksChangeContext {
+    param([ValidateSet('Pre','Post')][string]$Phase)
+    Assert-WksAdministrator
+    Assert-WksPhase $Phase | Out-Null
+    Invoke-WksChild 'Assets\Scripts\Validation\Test-ITSMTemplatesPackage.ps1'
+    Initialize-WksRunProfile
+}
+function Get-WksHostsLines {
+    param([Parameter(Mandatory)][string]$Path)
+    $lines=@(Get-Content -LiteralPath $Path | ForEach-Object { ($_ -split '#',2)[0].Trim() } | Where-Object { $_ })
+    $entries=@{}
+    foreach ($line in $lines) {
+        $tokens=@($line -split '\s+'); $ip=$null
+        if ($tokens.Count -lt 2 -or -not [Net.IPAddress]::TryParse($tokens[0],[ref]$ip)) { throw 'Invalid managed hosts entry.' }
+        foreach ($name in $tokens[1..($tokens.Count-1)]) {
+            if ($name -notmatch '^[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?$' -or $name -ieq 'localhost' -or $entries.ContainsKey($name)) { throw "Invalid or duplicate managed hostname: $name" }
+            $entries[$name]=$ip.ToString()
+        }
+    }
+    return $lines
+}
 function Get-WksProfile {
     param([string]$Path = $env:ITSM_WKS_PROFILE)
     if (-not $Path) { $Path = Join-Path (Get-WksRoot) 'Config\Deployment.example.json' }
+    if ($env:ITSM_WKS_PROFILE) {
+        $Path=Assert-WksTrustedInput $Path
+        if ($env:ITSM_WKS_PROFILE_SHA256 -and (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash -ine $env:ITSM_WKS_PROFILE_SHA256) { throw 'Approved profile hash changed.' }
+    }
     $p = Get-Content -LiteralPath $Path -Raw | ConvertFrom-Json
     $defaults = Get-Content -LiteralPath (Join-Path (Get-WksRoot) 'Config\Deployment.example.json') -Raw | ConvertFrom-Json
     foreach ($property in $defaults.PSObject.Properties) {
@@ -42,6 +114,9 @@ function Get-WksProfile {
         if ($property.Value -is [bool] -and $p.($property.Name) -isnot [bool]) { throw "Expected Boolean: $($property.Name)" }
         if ($property.Value -is [string] -and $p.($property.Name) -isnot [string]) { throw "Expected string: $($property.Name)" }
     }
+    foreach ($property in $p.PSObject.Properties) { if (-not $defaults.PSObject.Properties[$property.Name]) { throw "Unknown profile field: $($property.Name)" } }
+    foreach ($field in 'SchemaVersion','HostnameLength','WsusScheduledInstallTime','WsusDetectionFrequencyHours') { if ($p.$field -isnot [int] -and $p.$field -isnot [long]) { throw "Expected integer: $field" } }
+    foreach ($field in 'RdpRemoteAddresses','DesktopPortals','DesktopApplications','DesktopShares') { if ($p.$field -isnot [array]) { throw "Expected array: $field" } }
     if ($p.SchemaVersion -ne 1 -or $p.HostnameLength -lt 1 -or $p.HostnameLength -gt 15) { throw 'Unsupported profile schema or hostname length.' }
     if ($p.ExpectedForest -notmatch '^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$') { throw 'ExpectedForest must be a DNS domain name.' }
     foreach ($name in 'Homepage','WsusUrl','SupportUrl') {
@@ -64,7 +139,16 @@ function Get-WksProfile {
         }
     }
     if ($p.EnableCorporateCA -and ($p.CertificateSha256 -notmatch '^[A-Fa-f0-9]{64}$' -or -not (Test-Path -LiteralPath $p.CertificatePath -PathType Leaf))) { throw 'CA import requires an existing certificate and independently verified SHA-256.' }
-    if ($p.EnableManagedHosts -and -not (Test-Path -LiteralPath $p.HostsSource -PathType Leaf)) { throw 'Managed hosts requires an existing operator-supplied payload.' }
+    if ($p.EnableCorporateCA) {
+        $certPath=Assert-WksTrustedInput $p.CertificatePath
+        if ((Get-FileHash -LiteralPath $certPath -Algorithm SHA256).Hash -ine $p.CertificateSha256) { throw 'CA source hash mismatch.' }
+    }
+    if ($p.EnableManagedHosts) {
+        if ($p.HostsSourceSha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Managed hosts requires an approved SHA-256.' }
+        $hostsPath=Assert-WksTrustedInput $p.HostsSource
+        if ((Get-FileHash -LiteralPath $hostsPath -Algorithm SHA256).Hash -ine $p.HostsSourceSha256) { throw 'Managed hosts source hash mismatch.' }
+        $null=Get-WksHostsLines $hostsPath
+    }
     if ($p.WsusTargetGroup -and -not $p.WsusUrl) { throw 'WSUS target group requires a configured endpoint.' }
     if ($p.InitializeWsusIdentity -and -not $p.WsusUrl) { throw 'WSUS identity initialization requires a configured WSUS endpoint.' }
     if ($p.RunWsusDetection -and -not $p.WsusUrl) { throw 'WSUS detection requires a configured WSUS endpoint.' }
@@ -169,7 +253,7 @@ function Start-WksLog {
 }
 function Assert-WksForest {
     param([string]$ExpectedForest)
-    $actual=[string]([System.DirectoryServices.ActiveDirectory.Forest]::GetCurrentForest().Name)
+    $actual=[string]([System.DirectoryServices.ActiveDirectory.Domain]::GetComputerDomain().Forest.Name)
     if ($actual -ine $ExpectedForest) { throw "Unexpected forest: $actual (expected $ExpectedForest)." }
 }
 Export-ModuleMember -Function *-Wks*
