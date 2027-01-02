@@ -61,7 +61,7 @@ jobs:
 
       # If Prettier is missing from devDependencies, CI can install a pinned version temporarily.
       BOOTSTRAP_PRETTIER_IF_MISSING: "true"
-      PRETTIER_VERSION: "3.2.5"
+      PRETTIER_VERSION: "3.10.3"
 
       PRETTIER_REPORT: "prettier-report.txt"
       PRETTIER_SUMMARY: "prettier-summary.md"
@@ -156,6 +156,36 @@ jobs:
             echo "prettier_present=false" >> "$GITHUB_OUTPUT"
             echo "prettier_source=bootstrap-failed" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Validate formatting configuration and integrity exclusion
+        if: steps.ensure_prettier.outputs.prettier_present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import * as prettier from "prettier";
+
+          const config = await prettier.resolveConfig("README.md");
+          assert.ok(config, "Prettier configuration not found");
+          assert.equal(config.embeddedLanguageFormatting, "off");
+          const info = { ignorePath: ".prettierignore" };
+          for (const path of [
+            "ITSM-Templates-WKS/README.md",
+            "ITSM-Templates-WKS/MANIFEST-SHA256.json",
+            "ITSM-Templates-WKS/Config/Deployment.example.json",
+          ]) {
+            assert.equal((await prettier.getFileInfo(path, info)).ignored, true, path);
+          }
+          assert.equal((await prettier.getFileInfo("package.json", info)).ignored, false);
+          const jsConfig = await prettier.resolveConfig("example.js");
+          const sample = await prettier.format("const sample={enabled:true}", {
+            ...jsConfig,
+            parser: "babel",
+          });
+          assert.equal(sample, "const sample = { enabled: true };\n");
+          console.log("Prettier configuration and integrity exclusions validated.");
+          NODE
 
       - name: " Build file list (tracked files only)"
         id: files
