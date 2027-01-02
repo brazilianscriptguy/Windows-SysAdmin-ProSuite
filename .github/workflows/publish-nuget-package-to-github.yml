@@ -1,10 +1,15 @@
 name: Publish NuGet Package to GitHub Packages
 
 on:
+  pull_request:
+    paths:
+      - 'sysadmin-prosuite.nuspec'
+      - '.github/workflows/publish-nuget-package-to-github.yml'
+      - '.github/tools/verify_nuget_package.py'
   workflow_dispatch:
     inputs:
       version:
-        description: "NuGet version (e.g. 1.8.8 or 1.8.8-rc.1)"
+        description: "NuGet version (e.g. 2.0.2 or 2.0.2-rc.1)"
         required: true
         type: string
       publish_package:
@@ -19,7 +24,7 @@ on:
         default: false
 
 concurrency:
-  group: publish-nuget
+  group: publish-nuget-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: false
 
 permissions:
@@ -32,7 +37,7 @@ env:
 jobs:
   build-nuget:
     name: Build NuGet Package (artifact only)
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     outputs:
@@ -55,7 +60,7 @@ jobs:
         shell: bash
         run: python3 ITSM-Templates-WKS/Tests/verify_package.py
 
-      - name: ️ Resolve package version (manual input)
+      - name: Resolve package version and acceptance gate
         id: ver
         env:
           PACKAGE_VERSION: ${{ inputs.version }}
@@ -65,7 +70,11 @@ jobs:
         run: |
           set -euo pipefail
 
+          manifest_version="$(python3 -c 'import xml.etree.ElementTree as E; print(E.parse("sysadmin-prosuite.nuspec").getroot().find("{*}metadata/{*}version").text.strip())')"
           ver="$PACKAGE_VERSION"
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            ver="$manifest_version"
+          fi
 
           if [[ -z "${ver:-}" ]]; then
             echo "::error::Missing required input: version"
@@ -75,6 +84,11 @@ jobs:
           # Accept 1.2.3 or a prerelease such as 1.2.3-rc.1.
           if ! [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
             echo "::error::Expected MAJOR.MINOR.PATCH (optionally -prerelease)."
+            exit 1
+          fi
+
+          if [[ "$PUBLISH_PACKAGE" == "true" && "$ver" != *-* && "$ver" != "$manifest_version" ]]; then
+            echo "::error::Stable publication must match the checked-in nuspec version ($manifest_version)."
             exit 1
           fi
 
@@ -102,7 +116,7 @@ jobs:
           sudo mv nuget.exe /usr/local/bin/nuget
 
           mono --version
-          nuget help | head -n 5 || true
+          mono /usr/local/bin/nuget help > /dev/null
 
       - name: Validate required repo files
         shell: bash
@@ -229,6 +243,11 @@ jobs:
             exit 1
           fi
 
+      - name: Verify packed identity, metadata and included modules
+        env:
+          PACKAGE_VERSION: ${{ steps.ver.outputs.version }}
+        run: python3 .github/tools/verify_nuget_package.py "$OUT_DIR" "$PACKAGE_VERSION"
+
       - name: Generate package SHA-256 manifest
         shell: bash
         run: |
@@ -261,7 +280,7 @@ jobs:
   publish-nuget:
     name: Publish verified package (explicit opt-in)
     needs: build-nuget
-    if: github.ref == 'refs/heads/main' && inputs.publish_package == true && needs.build-nuget.result == 'success'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_package == true && needs.build-nuget.result == 'success'
     permissions:
       contents: read
       actions: read
@@ -273,6 +292,11 @@ jobs:
       NUGET_SOURCE: "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
 
     steps:
+      - name: Checkout package verifier
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
       - name: Download verified build artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -286,6 +310,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 .github/tools/verify_nuget_package.py "$OUT_DIR" "$PACKAGE_VERSION"
           cd "$OUT_DIR"
           shopt -s nullglob
           packages=(*.nupkg)
@@ -321,6 +346,5 @@ jobs:
             mono /usr/local/bin/nuget push "$pkg_path" \
               -Source "${NUGET_SOURCE}" \
               -ApiKey "${GITHUB_TOKEN}" \
-              -NonInteractive \
-              -SkipDuplicate
+              -NonInteractive
           done
