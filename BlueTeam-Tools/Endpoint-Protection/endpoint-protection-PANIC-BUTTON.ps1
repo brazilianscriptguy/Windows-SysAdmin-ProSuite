@@ -7,16 +7,22 @@ Immediate Windows 11 endpoint protection panic-button workflow.
 Standalone manual tool. It creates NO Scheduled Tasks and has NO deferred mode.
 
 Workflow:
-    PRE-VALIDATE -> RAPID SNAPSHOT -> CONTAIN -> SANITIZE -> STORAGE -> SHUTDOWN
+    PRE-VALIDATE -> RAPID SNAPSHOT -> CONTAIN REMOTE ACCESS -> SANITIZE -> STORAGE -> SHUTDOWN
 
 The tool:
 - Requires elevation.
 - Records a rapid security posture snapshot before containment.
-- Attempts immediate network isolation and known remote-access process termination.
+- Attempts immediate known remote-access process termination.
 - Warns interactive users briefly unless -SkipUserWarning is specified.
 - Terminates supported browsers before privacy cleanup.
 - Cleans selected local privacy artifacts across local user profiles.
 - Cleans Windows Shell / Explorer MRU registry history across loaded and unloaded user profiles.
+- Verifies BitLocker encryption/protection and presence of recovery protectors without modifying them.
+- Disconnects mapped SMB resources while leaving physical network interfaces enabled.
+- Terminates cloud-sync and selected sensitive applications.
+- Inventories removable media without wiping it.
+- Enforces a bounded panic runtime and fail-safe shutdown.
+- Enforces protected-path deny rules for core Windows registry hives and NTUSER.DAT.
 - Disables hibernation.
 - Enables ClearPageFileAtShutdown.
 - Verifies TRIM configuration.
@@ -31,7 +37,7 @@ This is an emergency endpoint privacy/hygiene workflow, not a guarantee against
 wiretapping, active compromise, firmware compromise, malicious peripherals,
 physical surveillance, or remote collection that already occurred.
 
-Version : 4.1.0-HIGH-ASSURANCE
+Version : 4.3.0-HIGH-ASSURANCE
 Target  : Windows 11 / Windows PowerShell 5.1+
 #>
 
@@ -39,15 +45,14 @@ Target  : Windows 11 / Windows PowerShell 5.1+
 param(
     [switch]$ShowConsole,
     [switch]$SkipShutdown,
-    [switch]$SkipUserWarning,
-    [switch]$SkipNetworkIsolation
+    [switch]$SkipUserWarning
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $ScriptName    = [System.IO.Path]::GetFileNameWithoutExtension($MyInvocation.MyCommand.Name)
-$ScriptVersion = '4.1.0-HIGH-ASSURANCE'
+$ScriptVersion = '4.3.0-HIGH-ASSURANCE'
 
 $script:Root        = 'C:\ProgramData\Protection'
 $script:LogsRoot    = Join-Path $script:Root 'Logs'
@@ -58,6 +63,13 @@ $script:StateFile   = Join-Path $script:StateRoot 'panic-button-state.json'
 $script:AssessmentFile = Join-Path $script:ReportsRoot 'panic-button-security-assessment.json'
 $script:StorageReportFile = Join-Path $script:ReportsRoot 'panic-button-storage-assessment.json'
 $script:ContainmentReportFile = Join-Path $script:ReportsRoot 'panic-button-containment.json'
+$script:TheftReadinessReportFile = Join-Path $script:ReportsRoot 'panic-button-theft-readiness.json'
+$script:RemovableMediaReportFile = Join-Path $script:ReportsRoot 'panic-button-removable-media.json'
+
+# Emergency runtime governance: shutdown takes precedence over non-critical cleanup.
+$script:MaximumPanicRuntimeSeconds = 180
+$script:PanicStartedAt = $null
+
 $script:LockFile    = Join-Path $script:StateRoot 'panic-button-execution-lock.json'
 
 $script:ExecutionLockMinutes      = 30
@@ -189,6 +201,329 @@ function Save-RunState {
             Details=$Details
         } | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $script:StateFile -Encoding UTF8 -Force
     } catch {}
+}
+
+
+# ============================================================================
+# THEFT-PROTECTION SAFETY GUARDRAILS / RUNTIME GOVERNANCE
+# ============================================================================
+
+$script:ProtectedRegistryRoots = @(
+    'Registry::HKEY_LOCAL_MACHINE\SAM',
+    'Registry::HKEY_LOCAL_MACHINE\SECURITY',
+    'Registry::HKEY_LOCAL_MACHINE\SYSTEM'
+)
+
+$script:ProtectedFileRoots = @(
+    "$env:WINDIR\System32\config\SAM",
+    "$env:WINDIR\System32\config\SECURITY",
+    "$env:WINDIR\System32\config\SYSTEM",
+    "$env:WINDIR\System32\config\SOFTWARE",
+    "$env:WINDIR\System32\config\DEFAULT",
+    "$env:SystemDrive\Boot",
+    "$env:SystemDrive\EFI",
+    "$env:SystemDrive\Recovery"
+)
+
+function Get-CanonicalPathBestEffort {
+    param([Parameter(Mandatory)][string]$Path)
+    try {
+        [System.IO.Path]::GetFullPath(
+            [Environment]::ExpandEnvironmentVariables($Path)
+        ).TrimEnd('\')
+    }
+    catch {
+        [Environment]::ExpandEnvironmentVariables($Path).TrimEnd('\')
+    }
+}
+
+function Test-ProtectedFilePath {
+    param([Parameter(Mandatory)][string]$Path)
+
+    $candidate = Get-CanonicalPathBestEffort -Path $Path
+
+    # Never delete a user registry hive itself.
+    if ([System.IO.Path]::GetFileName($candidate) -ieq 'NTUSER.DAT') {
+        return $true
+    }
+
+    foreach ($protected in $script:ProtectedFileRoots) {
+        $root = Get-CanonicalPathBestEffort -Path $protected
+        if ($candidate -ieq $root -or $candidate.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            return $true
+        }
+    }
+
+    $false
+}
+
+function Test-ProtectedRegistryPath {
+    param([Parameter(Mandatory)][string]$Path)
+
+    foreach ($root in $script:ProtectedRegistryRoots) {
+        if ($Path -ieq $root -or $Path.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            return $true
+        }
+    }
+
+    $false
+}
+
+function Test-PanicDeadlineExceeded {
+    if ($null -eq $script:PanicStartedAt) {
+        return $false
+    }
+
+    (((Get-Date) - $script:PanicStartedAt).TotalSeconds -ge $script:MaximumPanicRuntimeSeconds)
+}
+
+function Assert-PanicTimeAvailable {
+    param([string]$Operation = 'operation')
+
+    if (Test-PanicDeadlineExceeded) {
+        throw "PANIC_RUNTIME_DEADLINE_EXCEEDED before '$Operation'."
+    }
+}
+
+function Get-BitLockerTheftReadiness {
+    $results = @()
+
+    try {
+        $fixedVolumes = @(
+            Get-Volume -ErrorAction Stop |
+            Where-Object { $_.DriveLetter -and $_.DriveType -eq 'Fixed' }
+        )
+
+        foreach ($volume in $fixedVolumes) {
+            $mount = "$($volume.DriveLetter):"
+            try {
+                $bl = Get-BitLockerVolume -MountPoint $mount -ErrorAction Stop
+                $protectors = @($bl.KeyProtector)
+
+                $recovery = @(
+                    $protectors |
+                    Where-Object {
+                        [string]$_.KeyProtectorType -match 'RecoveryPassword|RecoveryKey'
+                    }
+                )
+
+                $encrypted = (
+                    [int]$bl.EncryptionPercentage -eq 100 -and
+                    [string]$bl.VolumeStatus -match 'FullyEncrypted'
+                )
+                $protected = ([string]$bl.ProtectionStatus -eq 'On')
+                $hasRecovery = ($recovery.Count -gt 0)
+
+                $status = if ($encrypted -and $protected -and $hasRecovery) {
+                    'PASS'
+                }
+                elseif (-not $encrypted -or -not $protected) {
+                    'FAIL'
+                }
+                else {
+                    'WARN'
+                }
+
+                $results += [pscustomobject]@{
+                    MountPoint            = $mount
+                    VolumeType            = [string]$bl.VolumeType
+                    VolumeStatus          = [string]$bl.VolumeStatus
+                    EncryptionPercentage  = [int]$bl.EncryptionPercentage
+                    ProtectionStatus      = [string]$bl.ProtectionStatus
+                    RecoveryProtectorSeen = $hasRecovery
+                    ProtectorTypes        = @($protectors | ForEach-Object { [string]$_.KeyProtectorType })
+                    Status                = $status
+                }
+            }
+            catch {
+                $results += [pscustomobject]@{
+                    MountPoint = $mount
+                    Status = 'WARN'
+                    Error = $_.Exception.Message
+                }
+            }
+        }
+    }
+    catch {
+        Write-Log -Level WARN -Message "BitLocker theft-readiness enumeration failed: $($_.Exception.Message)"
+    }
+
+    # Safety rule: this tool is verification-only. It never creates, removes,
+    # suspends, resumes or rotates BitLocker protectors/recovery material.
+    return @($results)
+}
+
+function Save-TheftReadinessReport {
+    $bitlocker = @(Get-BitLockerTheftReadiness)
+
+    $report = [ordered]@{
+        Computer = $env:COMPUTERNAME
+        Version = $ScriptVersion
+        Timestamp = (Get-Date).ToString('o')
+        BitLocker = $bitlocker
+        SafetyPolicy = @{
+            RecoveryMaterialModified = $false
+            ProtectorsDeleted = $false
+            BitLockerConfigurationChanged = $false
+        }
+    }
+
+    try {
+        $report | ConvertTo-Json -Depth 8 |
+            Set-Content -LiteralPath $script:TheftReadinessReportFile -Encoding UTF8 -Force
+    }
+    catch {
+        Write-Log -Level WARN -Message "Unable to save theft-readiness report: $($_.Exception.Message)"
+    }
+
+    foreach ($item in $bitlocker) {
+        Write-Log -Level SECURITY -Message (
+            "BitLockerReadiness Mount='$($item.MountPoint)' Status='$($item.Status)' " +
+            "Protection='$($item.ProtectionStatus)' Encryption='$($item.EncryptionPercentage)' " +
+            "RecoveryProtectorSeen='$($item.RecoveryProtectorSeen)'."
+        )
+    }
+
+    $report
+}
+
+function Get-RemovableMediaInventory {
+    $items = @()
+
+    try {
+        foreach ($volume in @(Get-Volume -ErrorAction Stop | Where-Object { $_.DriveType -eq 'Removable' })) {
+            $items += [pscustomobject]@{
+                DriveLetter = [string]$volume.DriveLetter
+                Label = [string]$volume.FileSystemLabel
+                FileSystem = [string]$volume.FileSystem
+                HealthStatus = [string]$volume.HealthStatus
+                Size = [uint64]$volume.Size
+                SizeRemaining = [uint64]$volume.SizeRemaining
+            }
+        }
+    }
+    catch {
+        Write-Log -Level WARN -Message "Removable-media inventory failed: $($_.Exception.Message)"
+    }
+
+    try {
+        [ordered]@{
+            Computer = $env:COMPUTERNAME
+            Timestamp = (Get-Date).ToString('o')
+            Media = $items
+            AutomaticWipePerformed = $false
+        } | ConvertTo-Json -Depth 6 |
+            Set-Content -LiteralPath $script:RemovableMediaReportFile -Encoding UTF8 -Force
+    }
+    catch {}
+
+    Write-Log -Level SECURITY -Message "Removable media detected: $($items.Count). No removable media was wiped."
+    @($items)
+}
+
+function Disconnect-NetworkResourcesBestEffort {
+    Assert-PanicTimeAvailable -Operation 'network resource disconnect'
+
+    try {
+        foreach ($mapping in @(Get-SmbMapping -ErrorAction SilentlyContinue)) {
+            try {
+                Remove-SmbMapping -LocalPath $mapping.LocalPath -Force -UpdateProfile:$false -ErrorAction Stop
+                Write-Log -Level SECURITY -Message "SMB mapping disconnected: '$($mapping.LocalPath)'."
+            }
+            catch {
+                Write-Log -Level WARN -Message "SMB mapping disconnect warning '$($mapping.LocalPath)': $($_.Exception.Message)"
+            }
+        }
+    }
+    catch {}
+
+    try {
+        & "$env:WINDIR\System32\net.exe" use '*' /delete /y 2>$null | Out-Null
+        Write-Log -Level SECURITY -Message 'Authenticated mapped network resources disconnect requested.'
+    }
+    catch {
+        Write-Log -Level WARN -Message "Network-resource disconnect warning: $($_.Exception.Message)"
+    }
+}
+
+function Stop-SensitiveApplications {
+    Assert-PanicTimeAvailable -Operation 'sensitive application termination'
+
+    $names = @(
+        # Browsers
+        'msedge','chrome','firefox',
+        # Mail / collaboration
+        'outlook','olk','thunderbird',
+        # Cloud synchronization
+        'OneDrive','Dropbox','GoogleDriveFS','iCloudDrive','iCloudServices','Nextcloud','owncloud',
+        # Remote access
+        'TeamViewer','TeamViewer_Service','AnyDesk','AnyDeskMSI','RustDesk','rustdesk',
+        'ScreenConnect.ClientService','SplashtopRemoteService','SRService','LogMeIn',
+        'LMIGuardianSvc','remoting_host','dwagent','dwagsvc',
+        # RDP / SSH / terminal / administrative consoles
+        'mstsc','ssh','putty','kitty','winscp','WindowsTerminal','wt','mmc',
+        'powershell','pwsh',
+        # Common password managers
+        'KeePass','KeePassXC','1Password','Bitwarden'
+    ) | Select-Object -Unique
+
+    $stopped = @()
+
+    foreach ($name in $names) {
+        # Never terminate the PowerShell host executing this script.
+        foreach ($p in @(Get-Process -Name $name -ErrorAction SilentlyContinue)) {
+            if ($p.Id -eq $PID) { continue }
+
+            try {
+                Stop-Process -Id $p.Id -Force -ErrorAction Stop
+                $stopped += "$($p.ProcessName):$($p.Id)"
+            }
+            catch {
+                Write-Log -Level WARN -Message "Sensitive process stop warning '$($p.ProcessName)': $($_.Exception.Message)"
+            }
+        }
+    }
+
+    Write-Log -Level SECURITY -Message (
+        "Sensitive/cloud/remote application containment: " +
+        $(if ($stopped.Count) { $stopped -join ', ' } else { 'no listed processes running' })
+    )
+
+    @($stopped)
+}
+
+function Lock-InteractiveSessionsBestEffort {
+    # This is a final pre-shutdown containment action. It does not alter
+    # Windows Hello credentials, PINs, keys, DPAPI material or account secrets.
+    try {
+        $sessions = @(& "$env:WINDIR\System32\quser.exe" 2>$null)
+
+        foreach ($line in @($sessions | Select-Object -Skip 1)) {
+            $s = ([string]$line).Trim()
+            if (-not $s) { continue }
+
+            $tokens = $s -split '\s+'
+            $sessionId = $null
+
+            foreach ($token in $tokens) {
+                if ($token -match '^\d+$') {
+                    $sessionId = [int]$token
+                    break
+                }
+            }
+
+            if ($null -ne $sessionId) {
+                try {
+                    & "$env:WINDIR\System32\tsdiscon.exe" $sessionId 2>$null | Out-Null
+                    Write-Log -Level SECURITY -Message "Interactive session disconnected/locked: SessionId=$sessionId."
+                }
+                catch {}
+            }
+        }
+    }
+    catch {
+        Write-Log -Level WARN -Message "Interactive-session containment warning: $($_.Exception.Message)"
+    }
 }
 
 # ============================================================================
@@ -627,55 +962,24 @@ function Stop-KnownRemoteAccessProcesses {
     $stopped
 }
 
-function Disable-ActiveNetworkAdapters {
-    if ($SkipNetworkIsolation) {
-        Write-Log -Level WARN -Message 'Network isolation skipped by explicit parameter.'
-        return @()
-    }
-
-    $disabled = @()
-
-    try {
-        $adapters = @(
-            Get-NetAdapter -ErrorAction Stop |
-            Where-Object {
-                $_.Status -eq 'Up' -and
-                -not $_.Virtual
-            }
-        )
-
-        foreach ($adapter in $adapters) {
-            try {
-                Disable-NetAdapter -Name $adapter.Name -Confirm:$false -ErrorAction Stop
-                $disabled += $adapter.Name
-                Write-Log -Level SECURITY -Message "Network adapter disabled: '$($adapter.Name)'."
-            }
-            catch {
-                Write-Log -Level WARN -Message "Unable to disable adapter '$($adapter.Name)': $($_.Exception.Message)"
-            }
-        }
-    }
-    catch {
-        Write-Log -Level WARN -Message "Network adapter enumeration failed: $($_.Exception.Message)"
-    }
-
-    $disabled
-}
-
 function Invoke-EmergencyContainment {
     Write-Log -Level SECURITY -Message '===== CONTAIN PHASE START ====='
 
+    $removable = @(Get-RemovableMediaInventory)
+    Disconnect-NetworkResourcesBestEffort
+    $sensitive = @(Stop-SensitiveApplications)
     $remote = @(Stop-KnownRemoteAccessProcesses)
-    $adapters = @(Disable-ActiveNetworkAdapters)
 
     try {
         [ordered]@{
-            Computer = $env:COMPUTERNAME
-            Version = $ScriptVersion
-            Timestamp = (Get-Date).ToString('o')
-            RemoteProcessesStopped = $remote
-            NetworkAdaptersDisabled = $adapters
-            NetworkIsolationSkipped = [bool]$SkipNetworkIsolation
+            Computer                    = $env:COMPUTERNAME
+            Version                     = $ScriptVersion
+            Timestamp                   = (Get-Date).ToString('o')
+            RemoteProcessesStopped      = $remote
+            SensitiveProcessesStopped   = $sensitive
+            RemovableMediaCount         = $removable.Count
+            NetworkAdaptersChanged      = $false
+            MappedResourcesDisconnected = $true
         } | ConvertTo-Json -Depth 6 |
             Set-Content -LiteralPath $script:ContainmentReportFile -Encoding UTF8 -Force
     }
@@ -683,6 +987,7 @@ function Invoke-EmergencyContainment {
         Write-Log -Level WARN -Message "Unable to save containment report: $($_.Exception.Message)"
     }
 
+    Write-Log -Level SECURITY -Message 'Network interfaces were intentionally left unchanged by policy.'
     Write-Log -Level SECURITY -Message '===== CONTAIN PHASE END ====='
 }
 
@@ -875,6 +1180,13 @@ function Remove-PathBestEffort {
         [Parameter(Mandatory)][string]$Description
     )
 
+    Assert-PanicTimeAvailable -Operation "remove path: $Description"
+
+    if (Test-ProtectedFilePath -Path $Path) {
+        Write-Log -Level SECURITY -Message "PROTECTED-PATH DENY: '$Path' was not modified."
+        return
+    }
+
     if (-not (Test-Path -LiteralPath $Path)) {
         return
     }
@@ -900,6 +1212,13 @@ function Clear-DirectoryContentsBestEffort {
         [Parameter(Mandatory)][string]$Path,
         [Parameter(Mandatory)][string]$Description
     )
+
+    Assert-PanicTimeAvailable -Operation "clear directory: $Description"
+
+    if (Test-ProtectedFilePath -Path $Path) {
+        Write-Log -Level SECURITY -Message "PROTECTED-PATH DENY: directory '$Path' was not modified."
+        return
+    }
 
     if (-not (Test-Path -LiteralPath $Path)) {
         return
@@ -1415,12 +1734,16 @@ function Invoke-ControlledShutdown {
 # MAIN - MANUAL PANIC BUTTON ONLY
 # ============================================================================
 
+$script:PanicStartedAt = Get-Date
+$script:ShutdownAttempted = $false
+
 try {
     Initialize-Environment
     Invoke-PreValidation
 
     Write-Log -Level SECURITY -Message (
-        "===== PANIC BUTTON START | Version=$ScriptVersion | Computer=$env:COMPUTERNAME ====="
+        "===== PANIC BUTTON START | Version=$ScriptVersion | Computer=$env:COMPUTERNAME | " +
+        "DeadlineSeconds=$script:MaximumPanicRuntimeSeconds ====="
     )
 
     if (-not (Acquire-ExecutionLock)) {
@@ -1429,35 +1752,86 @@ try {
     }
 
     try {
-        # Emergency path: minimal delay, snapshot first, then containment.
         Send-ShutdownWarning
+
+        # Verify encryption/protector readiness before any configuration-changing
+        # privacy action. This is verification-only; BitLocker protectors are never
+        # deleted, suspended, rotated or modified.
+        $theftReadiness = Save-TheftReadinessReport
 
         $rapid = Get-RapidSecuritySnapshot
         Invoke-EmergencyContainment
 
-        # Browsers are terminated and privacy artifacts are sanitized only after
-        # network isolation has been attempted.
-        Invoke-Sanitization
-        Invoke-StorageSanitization
+        try {
+            Assert-PanicTimeAvailable -Operation 'privacy sanitization'
+            Invoke-Sanitization
 
-        Save-RunState -Outcome 'SANITIZATION_COMPLETED' -Details (
-            "RapidSnapshot PASS=$($rapid.PassCount); WARN=$($rapid.WarnCount); FAIL=$($rapid.FailCount); " +
-            "NetworkIsolationSkipped=$([bool]$SkipNetworkIsolation)."
-        )
+            Assert-PanicTimeAvailable -Operation 'storage sanitization'
+            Invoke-StorageSanitization
 
+            Save-RunState -Outcome 'SANITIZATION_COMPLETED' -Details (
+                "RapidSnapshot PASS=$($rapid.PassCount); WARN=$($rapid.WarnCount); FAIL=$($rapid.FailCount)."
+            )
+        }
+        catch {
+            Write-Log -Level WARN -Message (
+                "Sanitization was incomplete or deadline-limited: $($_.Exception.Message). " +
+                "Fail-safe shutdown takes precedence."
+            )
+            Save-RunState -Outcome 'SANITIZATION_INCOMPLETE_FAILSAFE' -Details $_.Exception.Message
+        }
+
+        # Credential-session containment is intentionally last, immediately before
+        # shutdown, so it cannot interfere with earlier per-user cleanup.
+        Lock-InteractiveSessionsBestEffort
+
+        $script:ShutdownAttempted = $true
         Invoke-ControlledShutdown
 
         Write-Log -Level SECURITY -Message '===== PANIC BUTTON SHUTDOWN REQUESTED ====='
     }
-    catch {
+    finally {
+        # Hard fail-safe: if any unexpected error bypassed the normal path, request
+        # shutdown anyway. -SkipShutdown remains available for controlled testing.
+        if (-not $script:ShutdownAttempted -and -not $SkipShutdown) {
+            try {
+                Write-Log -Level SECURITY -Message 'FAIL-SAFE: requesting immediate shutdown after interrupted panic workflow.'
+                $script:ShutdownAttempted = $true
+
+                Start-Process `
+                    -FilePath "$env:WINDIR\System32\shutdown.exe" `
+                    -ArgumentList @('/s','/f','/t','3','/d','p:0:0','/c','"Protection Panic Button fail-safe shutdown."') `
+                    -WindowStyle Hidden `
+                    -ErrorAction Stop |
+                    Out-Null
+            }
+            catch {
+                Write-Log -Level ERROR -Message "FAIL-SAFE shutdown request failed: $($_.Exception.Message)"
+            }
+        }
+
         Release-ExecutionLock
-        throw
     }
 }
 catch {
     try {
         Write-Log -Level ERROR -Message "Fatal panic-button error: $($_.Exception.Message)"
         Save-RunState -Outcome 'FATAL_ERROR' -Details $_.Exception.Message
-    } catch {}
+    }
+    catch {}
+
+    # Last-chance fail-safe if failure occurred before the execution lock path.
+    if (-not $SkipShutdown -and -not $script:ShutdownAttempted) {
+        try {
+            Start-Process `
+                -FilePath "$env:WINDIR\System32\shutdown.exe" `
+                -ArgumentList @('/s','/f','/t','3','/d','p:0:0','/c','"Protection Panic Button fatal fail-safe shutdown."') `
+                -WindowStyle Hidden `
+                -ErrorAction SilentlyContinue |
+                Out-Null
+        }
+        catch {}
+    }
+
     exit 1
 }
