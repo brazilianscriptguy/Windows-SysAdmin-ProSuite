@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_preview:
-        description: "Publish verified candidate packages as prereleases (never stable)"
+        description: "Publish all 12 verified previews, then remove superseded managed releases (retain Git tags and citation)"
         type: boolean
         required: true
         default: false
@@ -12,6 +12,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/make-update-github-releases.yml"
+      - ".github/scripts/release_retention.py"
+      - ".github/scripts/test_release_retention.py"
   schedule:
     # Weekly (Monday 00:00 UTC)
     - cron: "0 0 * * 1"
@@ -32,6 +34,12 @@ jobs:
     outputs:
       suffix: ${{ steps.tag.outputs.suffix }}
     steps:
+      - name: Checkout retention policy tests
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test replacement retention policy (read-only)
+        run: python3 -m unittest discover -s .github/scripts -p test_release_retention.py
       - name: Resolve shared release suffix
         id: tag
         shell: bash
@@ -258,7 +266,7 @@ jobs:
               echo '**Preview candidate:** operational acceptance is not implied by package validation.'
             fi
             echo
-            echo 'Verify the archive against its matching SHA-256 manifest before extraction. Release assets are commit-specific; earlier snapshots are retained.'
+            echo 'Verify the archive against its matching SHA-256 manifest before extraction. Release assets are commit-specific; a fully verified replacement batch supersedes earlier managed release assets. Git tags and the archived research citation are retained.'
             echo
             printf '%s\n' "$CHANGELOG_BODY"
           } > "artifacts/${RELEASE_NAME}.release-notes.md"
@@ -339,6 +347,10 @@ jobs:
         WSUS-Management-Tools
 
     steps:
+      - name: Checkout reviewed retention policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Download complete candidate set
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -363,7 +375,16 @@ jobs:
             fi
           done
 
-      - name: Publish prereleases without deleting existing releases
+      - name: Snapshot superseded managed release IDs (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > previous-releases.json
+          python3 .github/scripts/release_retention.py "$CURRENT_SUFFIX" < previous-releases.json > retire.tsv
+          echo "Superseded published managed releases planned: $(wc -l < retire.tsv)"
+          cat retire.tsv
+
+      - name: Publish complete replacement prerelease set
         shell: bash
         run: |
           set -euo pipefail
@@ -374,6 +395,54 @@ jobs:
               --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
               --title "$tag" --notes-file "$dir/$prefix.release-notes.md" --prerelease
           done
+
+      - name: Verify every published replacement and its remote assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p published-verification
+          for prefix in $MANAGED_TAG_PREFIXES; do
+            tag="$prefix-$CURRENT_SUFFIX-preview"
+            candidate="candidates/release-$prefix"
+            dest="published-verification/$prefix"
+            mkdir -p "$dest"
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > "$dest/release.json"
+            jq -e --arg tag "$tag" --arg sha "$GITHUB_SHA" --arg zip "$prefix.zip" --arg checksum "$prefix.sha256.txt" '
+              .tag_name == $tag and .target_commitish == $sha and .prerelease == true and .draft == false
+              and (.assets | length == 2)
+              and ([.assets[] | select(.state == "uploaded" and .size > 0) | .name] | sort) == ([$zip,$checksum] | sort)
+            ' "$dest/release.json"
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$dest" --pattern "$prefix.zip" --pattern "$prefix.sha256.txt"
+            cmp "$candidate/$prefix.zip" "$dest/$prefix.zip"
+            cmp "$candidate/$prefix.sha256.txt" "$dest/$prefix.sha256.txt"
+            (cd "$dest" && sha256sum -c "$prefix.sha256.txt")
+            echo "Verified published replacement: $tag"
+          done
+          echo "All 12 replacements and 24 published assets verified." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retire superseded managed releases after all replacements pass
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Re-check every ID before the first deletion. The plan is the pre-publication
+          # snapshot, so newly published/unrelated releases cannot enter it.
+          while IFS=$'\t' read -r id tag; do
+            [[ -n "$id" ]] || continue
+            [[ "$id" =~ ^[0-9]+$ ]]
+            [[ "$tag" != *"-$CURRENT_SUFFIX-preview" ]]
+            gh api "repos/$GITHUB_REPOSITORY/releases/$id" | jq -e --arg tag "$tag" --argjson id "$id" '
+              .id == $id and .tag_name == $tag and .draft == false and .published_at != null
+            '
+          done < retire.tsv
+          count=0
+          while IFS=$'\t' read -r id tag; do
+            [[ -n "$id" ]] || continue
+            # DELETE the release object/assets only; never delete the Git tag.
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+            echo "Retired $tag (Git tag preserved)"
+            count=$((count + 1))
+          done < retire.tsv
+          echo "Retired $count superseded managed release(s); Git tags, unrelated releases and v1.8.8 retained." >> "$GITHUB_STEP_SUMMARY"
 
   summary:
     name: Candidate Build Summary
@@ -390,5 +459,5 @@ jobs:
             echo "- Preview publication: ${{ needs.publish-preview.result }}"
             echo "- Scheduled and PR runs build artifacts only."
             echo "- Explicit manual publication creates prereleases only."
-            echo "- Existing stable releases and tags are retained."
+            echo "- After complete verified publication, older related managed release objects/assets are removed; Git tags and the v1.8.8 citation remain."
           } >> "$GITHUB_STEP_SUMMARY"

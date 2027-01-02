@@ -4,7 +4,7 @@
 
 The weekly release workflow builds ZIP archives and SHA-256 sidecars from a specific commit. Pull requests that modify the workflow also exercise the build without publication. Scheduled builds do not publish or prune releases.
 
-A maintainer can explicitly dispatch the workflow with `publish_preview: true` on main to publish verified prerelease candidates. Each package receives a source commit and readiness notice, and all candidate archives are checked before publication begins. Existing release artifacts and tags are retained; no automatic deletion or overwrite occurs.
+A maintainer can explicitly dispatch the workflow with `publish_preview: true` on main to publish verified prerelease candidates. Each package receives a source commit and readiness notice, and all candidate archives are checked before publication begins. After all twelve new prereleases and their twenty-four published assets are downloaded and verified against the candidate ZIPs and SHA-256 manifests, the workflow removes the superseded published releases for those managed package identities (including the two legacy aliases). Removal affects the old release objects and assets, not their Git tags, the archived v1.8.8 citation, drafts or unrelated releases. A failed or incomplete publication leaves existing releases intact. No existing tag is overwritten.
 
 ITSM-Templates-WKS and Active Directory SSO Integrations require documented operational acceptance before stable production distribution. ITSM-Templates-SVR is documentation-only until its implementation is added and validated. The aggregate package includes these components and must not be labeled production-ready on the strength of static checks alone.
 
