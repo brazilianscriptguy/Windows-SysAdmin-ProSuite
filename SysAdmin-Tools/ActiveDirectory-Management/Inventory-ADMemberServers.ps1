@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     This script provides detailed reports on member servers within an Active Directory domain,
-    simplifying server management and oversight for administrators.
+    simplifying server management and oversight for administrators. Server OS classification
+    uses the recorded AD OperatingSystem attribute; discovered domain controllers are excluded.
 
 .AUTHOR
     Luiz Hamilton Silva - @brazilianscriptguy
@@ -80,7 +81,7 @@ function Show-ErrorMessage {
 # Function to retrieve all domain FQDNs in the forest
 function Get-AllDomainFQDNs {
     try {
-        $forest = Get-ADForest
+        $forest = Get-ADForest -ErrorAction Stop
         return $forest.Domains
     } catch {
         Log-Message -Message "Failed to retrieve domain FQDNs: $_" -MessageType "ERROR"
@@ -138,15 +139,32 @@ $generateButton.Add_Click({
             $statusLabel.Text = "Retrieving server information..."
             try {
                 $sanitizedDomainFQDN = $domainFQDN -replace "\.", "_"
+                $timestamp = Get-Date -Format 'yyyyMMdd_HHmmssfff'
                 $outputFilePath = "$([Environment]::GetFolderPath('MyDocuments'))\${scriptName}_${sanitizedDomainFQDN}_${timestamp}.csv"
 
                 # Retrieve member servers
                 $progressBar.Value = 50
-                $servers = Get-ADComputer -Filter { OperatingSystem -Like '*Server*' } -Server $domainFQDN -Properties Name, IPv4Address, OperatingSystem, OperatingSystemVersion | Select-Object Name, IPv4Address, OperatingSystem, OperatingSystemVersion
+                # Fail rather than misclassify a domain controller as a member server.
+                $controllers = @(Get-ADDomainController -Filter * -Server $domainFQDN -ErrorAction Stop)
+                if ($controllers.Count -eq 0 -or @($controllers | Where-Object { -not $_.ComputerObjectDN }).Count -gt 0) {
+                    throw 'Domain controller inventory returned no usable computer identities.'
+                }
+                $controllerDNs = @($controllers | Select-Object -ExpandProperty ComputerObjectDN)
+                $servers = @(Get-ADComputer -Filter { OperatingSystem -Like '*Server*' } -Server $domainFQDN -Properties Name, IPv4Address, OperatingSystem, OperatingSystemVersion, ObjectGUID, DistinguishedName -ErrorAction Stop |
+                    Where-Object { $controllerDNs -notcontains $_.DistinguishedName } |
+                    Select-Object Name, IPv4Address, OperatingSystem, OperatingSystemVersion, @{Name='Domain';Expression={$domainFQDN}}, ObjectGUID, DistinguishedName)
+                if (@($servers | Where-Object { -not $_.ObjectGUID -or -not $_.DistinguishedName }).Count -gt 0) {
+                    throw 'Server query returned a record without stable identity.'
+                }
 
                 # Export results to CSV
                 $progressBar.Value = 90
-                $servers | Export-Csv -Path $outputFilePath -NoTypeInformation -Encoding UTF8
+                if ($servers.Count -gt 0) {
+                    $servers | Export-Csv -Path $outputFilePath -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
+                } else {
+                    '"Name","IPv4Address","OperatingSystem","OperatingSystemVersion","Domain","ObjectGUID","DistinguishedName"' | Set-Content -LiteralPath $outputFilePath -Encoding UTF8 -ErrorAction Stop
+                    Log-Message -Message 'No member-server computer accounts matched the filter.' -MessageType 'INFO'
+                }
 
                 $progressBar.Value = 100
                 Show-InfoMessage "Report exported successfully to:`n$outputFilePath"

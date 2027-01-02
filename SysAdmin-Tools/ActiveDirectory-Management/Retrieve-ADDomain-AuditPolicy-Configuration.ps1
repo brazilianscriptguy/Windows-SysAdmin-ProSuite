@@ -1,9 +1,9 @@
 ﻿<#
 .SYNOPSIS
-    PowerShell Script to Configure and Extract Advanced Audit Policies for Microsoft Defender for Identity (MDI).
+    Read-only PowerShell report of RSOP policy-name / GPO-name mappings for Microsoft Defender for Identity (MDI).
 
 .DESCRIPTION
-    This script retrieves Advanced Audit Policies applied via GPOs on selected servers, maps audit policies to GPOs, and generates a CSV report in the My Documents folder. All actions, including RSOP reports, are logged in C:\Logs-TEMP. The script includes an enhanced progress bar to monitor the process in real-time.
+    This script discovers server-class computer accounts in the current domain and retrieves RSOP for one selected server. The CSV reports observed policy-name / GPO-name mappings only; it does not verify effective audit SUCCESS/FAILURE settings or write policies. Missing or unsupported XML evidence is not proof that a policy is disabled. Report files and logs are written locally.
 
 .AUTHOR
     Luiz Hamilton Silva - @brazilianscriptguy
@@ -107,7 +107,7 @@ function Handle-Error {
         [Parameter(Mandatory = $true)][string]$ErrorMessage
     )
     Log-Message -Message $ErrorMessage -MessageType "ERROR"
-    [System.Windows.Forms.MessageBox]::Show(
+    [void][System.Windows.Forms.MessageBox]::Show(
         $ErrorMessage,
         "Error",
         [System.Windows.Forms.MessageBoxButtons]::OK,
@@ -115,18 +115,16 @@ function Handle-Error {
     )
 }
 
-# Retrieve all machine servers from the forest, sorted alphabetically
+# Retrieve server-class computer accounts in the current domain, sorted alphabetically.
 function Get-AllMachineServers {
     try {
-        $servers = Get-ADComputer -Filter { OperatingSystem -like "*Server*" } -Property Name | 
-            Select-Object -ExpandProperty Name | 
-            Sort-Object
-        Log-Message ("Retrieved " + $servers.Count + " servers from the forest.")
+        $servers = @(Get-ADComputer -Filter { OperatingSystem -like "*Server*" } -Properties Name -ErrorAction Stop |
+            Select-Object -ExpandProperty Name |
+            Sort-Object)
+        Log-Message ("Retrieved " + $servers.Count + " server-class computers from the current domain.")
         return $servers
     } catch {
-        $errorMessage = $_.Exception.Message
-        Handle-Error ("Failed to retrieve servers from the forest: " + $errorMessage)
-        return @()
+        throw ("Failed to retrieve server-class computers from the current domain: " + $_.Exception.Message)
     }
 }
 
@@ -134,7 +132,7 @@ function Get-AllMachineServers {
 function Show-MDIConfigurationForm {
     # Initialize the form
     $form = New-Object System.Windows.Forms.Form
-    $form.Text = "Audit Policy Configuration Report"
+    $form.Text = "RSOP Audit Policy Mapping Report (current domain)"
     $form.Size = New-Object System.Drawing.Size(600, 530)
     $form.StartPosition = "CenterScreen"
 
@@ -152,10 +150,15 @@ function Show-MDIConfigurationForm {
     $comboBoxServer.DropDownStyle = 'DropDownList'
 
     # Populate the dropdown with sorted server names
-    $servers = Get-AllMachineServers
+    try {
+        $servers = @(Get-AllMachineServers)
+    } catch {
+        Handle-Error $_.Exception.Message
+        return
+    }
     if ($servers.Count -eq 0) {
-        Handle-Error "No servers retrieved from the forest. The script will exit."
-        exit
+        Handle-Error "No server-class computers retrieved from the current domain. The script will exit."
+        return
     }
     $comboBoxServer.Items.AddRange($servers)
     $comboBoxServer.SelectedIndex = 0  # Select the first server by default
@@ -225,40 +228,26 @@ function Show-MDIConfigurationForm {
                         [Parameter(Mandatory = $true)][string]$GpoXmlPath
                     )
 
-                    try {
-                        [xml]$gpoXml = Get-Content -Path $GpoXmlPath
-                        Write-Output ("[INFO] Successfully loaded GPO XML from " + $GpoXmlPath + ".")
-                    } catch {
-                        $errorMessage = $_.Exception.Message
-                        Write-Output ("[ERROR] Failed to load GPO XML from " + $GpoXmlPath + ": " + $errorMessage)
-                        return @()
-                    }
-
-                    # Define a namespace manager to handle the XML namespaces correctly
+                    # Only policy objects are returned on the success stream.
+                    # Invalid XML and unrecognized policy schemas are distinct failures.
+                    [xml]$gpoXml = Get-Content -LiteralPath $GpoXmlPath -Raw -ErrorAction Stop
                     $namespaceManager = New-Object System.Xml.XmlNamespaceManager($gpoXml.NameTable)
                     $namespaceManager.AddNamespace("q1", "http://www.microsoft.com/GroupPolicy/Types")
-
                     $policies = @()
-                    # XPath to locate audit policies and their associated GPOs
                     $auditPolicyNodes = $gpoXml.SelectNodes("//q1:Policy/q1:PolicySettings/q1:PolicySetting", $namespaceManager)
-
-                    if ($auditPolicyNodes -eq $null -or $auditPolicyNodes.Count -eq 0) {
-                        Write-Output ("[WARNING] No Audit Policy nodes found in GPO XML at " + $GpoXmlPath + ".")
-                        return $policies
-                    } else {
-                        Write-Output ("[INFO] Found " + $auditPolicyNodes.Count + " Audit Policy nodes in GPO XML.")
+                    if ($null -eq $auditPolicyNodes -or $auditPolicyNodes.Count -eq 0) {
+                        throw "No recognized policy nodes in RSOP XML; effective audit state is unknown."
                     }
 
                     foreach ($policyNode in $auditPolicyNodes) {
-                        # Extract Policy Name and GPO Name
-                        $policyName = $policyNode.SelectSingleNode("q1:Name", $namespaceManager).InnerText
+                        $policyNameNode = $policyNode.SelectSingleNode("q1:Name", $namespaceManager)
+                        if ($null -eq $policyNameNode -or [string]::IsNullOrWhiteSpace($policyNameNode.InnerText)) {
+                            throw "Unrecognized RSOP policy node without a policy name; report is incomplete."
+                        }
                         $gpoNameNode = $policyNode.ParentNode.ParentNode.SelectSingleNode("q1:GPOName", $namespaceManager)
-                        $gpoName = if ($gpoNameNode) { $gpoNameNode.InnerText } else { "Not Configured" }
-
-                        Write-Output ("[INFO] Processing Policy: " + $policyName + ", Configured By GPO: " + $gpoName + ".")
-
+                        $gpoName = if ($gpoNameNode) { $gpoNameNode.InnerText } else { $null }
                         $policies += [PSCustomObject]@{
-                            PolicyName = $policyName
+                            PolicyName = $policyNameNode.InnerText
                             GPOName = $gpoName
                         }
                     }
@@ -273,7 +262,7 @@ function Show-MDIConfigurationForm {
                     )
                     try {
                         Write-Output ("[INFO] Generating RSOP report for server ${ServerName}...")
-                        Get-GPResultantSetOfPolicy -Computer $ServerName -ReportType Xml -Path $RsopXmlPath -ErrorAction Stop
+                        Get-GPResultantSetOfPolicy -Computer $ServerName -ReportType Xml -Path $RsopXmlPath -ErrorAction Stop | Out-Null
                         Write-Output ("[INFO] RSOP report generated at ${RsopXmlPath}.")
                     } catch {
                         $errorMessage = $_.Exception.Message
@@ -298,18 +287,19 @@ function Show-MDIConfigurationForm {
                     Update-Progress -Section 1
                 } catch {
                     Write-Output ("[ERROR] An error occurred during RSOP report generation.")
-                    Write-Output ("PROGRESS:100")
-                    return
+                    throw
                 }
 
                 # Step 2: Parse RSOP report
-                $auditPolicies = Parse-GPOsForAuditPolicies -GpoXmlPath $rsopXmlPath
-                if (-not $auditPolicies) {
-                    Write-Output ("[ERROR] No audit policies found in RSOP for ${ServerName}.")
-                    Write-Output ("PROGRESS:100")
-                    return
+                try {
+                    $auditPolicies = @(Parse-GPOsForAuditPolicies -GpoXmlPath $rsopXmlPath)
+                    Write-Output ("[INFO] Found " + $auditPolicies.Count + " recognized policy nodes in GPO XML.")
+                } catch {
+                    Write-Output ("[ERROR] RSOP parse incomplete for ${ServerName}: " + $_.Exception.Message)
+                    throw
                 }
                 Update-Progress -Section 2
+                $collectedAtUtc = [DateTime]::UtcNow.ToString("o")
 
                 # Step 3: Define required policies with categories and EventIDs
                 $RequiredPolicies = @(
@@ -330,14 +320,22 @@ function Show-MDIConfigurationForm {
                     $EventIDs = $requiredPolicy.EventIDs -join ", "
 
                     # Check if the required policy exists in RSOP
-                    $foundPolicy = $auditPolicies | Where-Object { $_.PolicyName -eq $PolicyName }
+                    $foundPolicy = @($auditPolicies | Where-Object { $_.PolicyName -eq $PolicyName })
 
-                    if ($foundPolicy) {
-                        $GpoName = $foundPolicy.GPOName
-                        $status = if ($GpoName -eq "Not Configured" -or [string]::IsNullOrEmpty($GpoName)) { "Missing" } else { "Configured" }
+                    # A policy-name/GPO-name mapping is not proof of effective audit state.
+                    # Do not mark absent or ambiguous evidence as disabled or configured.
+                    if ($foundPolicy.Count -eq 0) {
+                        $GpoName = "Not observed"
+                        $status = "NotObserved"
+                    } elseif ($foundPolicy.Count -gt 1) {
+                        $GpoName = (@($foundPolicy | ForEach-Object GPOName | Where-Object { $_ } | Sort-Object -Unique) -join "; ")
+                        $status = "AmbiguousGpoMapping"
+                    } elseif ([string]::IsNullOrWhiteSpace($foundPolicy[0].GPOName) -or $foundPolicy[0].GPOName -eq "Not Configured") {
+                        $GpoName = "Unknown"
+                        $status = "GpoMappingUnavailable"
                     } else {
-                        $GpoName = "Not Configured"
-                        $status = "Missing"
+                        $GpoName = $foundPolicy[0].GPOName
+                        $status = "GpoMappingObserved"
                     }
 
                     $csvData += [PSCustomObject]@{
@@ -346,6 +344,9 @@ function Show-MDIConfigurationForm {
                         EventIDs = $EventIDs
                         ConfiguredByGPO = $GpoName
                         Status = $status
+                        Server = $ServerName
+                        CollectedAtUtc = $collectedAtUtc
+                        EvidenceScope = "RSOP policy/GPO-name mapping only; effective audit state not verified"
                     }
 
                     if ($foundPolicy) {
@@ -358,41 +359,46 @@ function Show-MDIConfigurationForm {
 
                 # Step 5: Export CSV
                 try {
-                    $csvData | Export-Csv -Path $csvOutputPath -NoTypeInformation -Encoding UTF8 -Force | Out-Null
+                    $csvData | Export-Csv -LiteralPath $csvOutputPath -NoTypeInformation -Encoding UTF8 -Force -ErrorAction Stop | Out-Null
                     Write-Output ("[INFO] CSV report saved to ${csvOutputPath}.")
                     Update-Progress -Section 5
                 } catch {
                     $errorMessage = $_.Exception.Message
                     Write-Output ("[ERROR] Failed to save CSV report to ${csvOutputPath}: ${errorMessage}")
-                    Write-Output ("PROGRESS:100")
-                    return
+                    throw
                 }
 
                 # Final Progress Update
                 Write-Output ("PROGRESS:100")
                 Write-Output ("[INFO] CSV report successfully saved to ${csvOutputPath}.")
+                Write-Output ("RESULT:" + $csvOutputPath)
             } -ArgumentList $selectedServer, $csvPath, $logPath, $rsopDir
 
-            # Monitor the Background Job
+            # Monitor incremental job output; keep a separate machine-readable result.
+            $csvPathExtract = $null
             while ($true) {
                 $jobState = $job.State
-                $jobOutput = Receive-Job -Job $job -Keep
+                $jobOutput = Receive-Job -Job $job -ErrorAction SilentlyContinue
 
                 foreach ($line in $jobOutput) {
+                    if ($line -match "^RESULT:(.+)$") {
+                        $csvPathExtract = $matches[1]
+                        continue
+                    }
                     # Update progress for specific steps
-                    if ($line -like "[INFO] Starting audit report generation for server:*") {
+                    if ($line -match "^\[INFO\] Starting audit report generation for server:") {
                         $form.Invoke([Action] {
                                 $progressBar.Value = 20  # Step 1 - Starting audit report generation
                             }) | Out-Null
-                    } elseif ($line -like "[INFO] RSOP report generated at*") {
+                    } elseif ($line -match "^\[INFO\] RSOP report generated at") {
                         $form.Invoke([Action] {
                                 $progressBar.Value = 40  # Step 2 - RSOP report generation completed
                             }) | Out-Null
-                    } elseif ($line -like "[INFO] Found * Audit Policy nodes in GPO XML.") {
+                    } elseif ($line -match "^\[INFO\] Found [0-9]+ recognized policy nodes in GPO XML\.") {
                         $form.Invoke([Action] {
                                 $progressBar.Value = 60  # Step 3 - Parsing audit policies completed
                             }) | Out-Null
-                    } elseif ($line -like "[INFO] CSV report saved to*") {
+                    } elseif ($line -match "^\[INFO\] CSV report saved to") {
                         $form.Invoke([Action] {
                                 $progressBar.Value = 80  # Step 4 - CSV report processing completed
                             }) | Out-Null
@@ -425,28 +431,20 @@ function Show-MDIConfigurationForm {
                 Start-Sleep -Milliseconds 500
             }
 
-            # Finalize Progress Bar
-            $form.Invoke([Action] {
-                    $progressBar.Value = 100  # Step 5 - All tasks completed
-                }) | Out-Null
-
-            # Ensure Job is Completed before Proceeding
-            $finalOutput = Receive-Job -Job $job -Wait -AutoRemoveJob
-            $csvSuccess = $finalOutput | Where-Object { $_ -like "[INFO] CSV report successfully saved to *" }
-
-            # Display the Final Success Message Window
-            if ($csvSuccess) {
-                # Extract the CSV path from the final output
-                $csvPathExtract = $csvSuccess -replace "^\[INFO\] CSV report successfully saved to ", ""
-                # Show INFO Message Box
+            Remove-Job -Job $job -ErrorAction SilentlyContinue
+            # Success requires a completed job and the exact reported file.
+            if ($jobState -eq 'Completed' -and $csvPathExtract -and (Test-Path -LiteralPath $csvPathExtract -PathType Leaf)) {
                 $form.Invoke([Action] {
+                        $progressBar.Value = 100
                         [System.Windows.Forms.MessageBox]::Show(
-                            "CSV report successfully saved to: `n${csvPathExtract}",
-                            "Success",
+                            "RSOP mapping report saved to: `n${csvPathExtract}`nEffective audit state is not verified.",
+                            "Report saved",
                             [System.Windows.Forms.MessageBoxButtons]::OK,
                             [System.Windows.Forms.MessageBoxIcon]::Information
                         )
                     }) | Out-Null
+            } else {
+                Handle-Error "The RSOP mapping report did not complete successfully. See the progress messages and logs."
             }
 
             # Enable UI elements after processing

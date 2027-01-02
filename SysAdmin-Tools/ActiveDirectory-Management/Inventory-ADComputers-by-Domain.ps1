@@ -115,21 +115,22 @@ function Invoke-Inventory {param([string]$SelectedScope,[string]$SelectedDomain,
  $domains=@(Get-Domains -RequestedScope $SelectedScope -RequestedDomain $SelectedDomain)
  $results=New-Object 'System.Collections.Generic.List[object]'
  $errors=New-Object 'System.Collections.Generic.List[object]'
+ $domainStatus=New-Object 'System.Collections.Generic.List[object]'
  $index=0
  $seen=New-Object 'System.Collections.Generic.HashSet[string]' -ArgumentList ([StringComparer]::OrdinalIgnoreCase)
  foreach($d in $domains){
   $index++
   if($ProgressCallback){& $ProgressCallback $index $domains.Count $d}
   Write-AuditLog "Query domain $d"
+  $queried=0;$selected=0;$outcome='Failed';$msg=''
   try{
    $filter=if($State -eq 'Enabled'){'Enabled -eq $true'}elseif($State -eq 'Disabled'){'Enabled -eq $false'}else{'*'}
-   $query=@{Server=$d;Filter=$filter;ResultPageSize=$ResultPageSize;ResultSetSize=$null;Properties=@('DNSHostName','IPv4Address','Enabled','OperatingSystem','OperatingSystemVersion','LastLogonDate','PasswordLastSet','whenCreated','whenChanged','DistinguishedName');ErrorAction='Stop'}
+   $query=@{Server=$d;Filter=$filter;ResultPageSize=$ResultPageSize;ResultSetSize=$null;Properties=@('DNSHostName','IPv4Address','Enabled','OperatingSystem','OperatingSystemVersion','LastLogonDate','PasswordLastSet','whenCreated','whenChanged','DistinguishedName','ObjectGUID');ErrorAction='Stop'}
    if($Base){
     $dn=(Get-ADDomain -Server $d -ErrorAction Stop).DistinguishedName
     if(-not ($Base -eq $dn -or $Base.EndsWith(','+$dn,[StringComparison]::OrdinalIgnoreCase))){throw "SearchBase is outside domain ${d}: $Base"}
     $query.SearchBase=$Base
    }
-   $queried=0;$selected=0
    foreach($c in (Get-ADComputer @query)){
     $queried++
     $class=Get-ComputerClass ([string]$c.OperatingSystem)
@@ -137,30 +138,35 @@ function Invoke-Inventory {param([string]$SelectedScope,[string]$SelectedDomain,
     elseif($Type -ne 'All' -and $Type -ne $class){continue}
     if($State -eq 'Enabled' -and -not $c.Enabled){continue}
     if($State -eq 'Disabled' -and $c.Enabled){continue}
+    if(-not $c.ObjectGUID -or -not $c.DistinguishedName){throw 'Computer query returned a record without stable identity.'}
     if(-not $seen.Add([string]$c.DistinguishedName)){continue}
     if($ADHostnameOnly -and [string]::IsNullOrWhiteSpace([string]$c.DNSHostName)){continue}
     $fqdn=[string]$c.DNSHostName
     if(-not $fqdn){$fqdn='{0}.{1}' -f $c.Name,$d;$fqdnSource='Constructed'}else{$fqdnSource='AD'}
     $network=Resolve-ComputerIPv4 -FQDN $fqdn -ADIPv4 ([string]$c.IPv4Address) -DoResolve $DNS
     $icmp=if($Ping){Test-ComputerICMP -Target $fqdn -Timeout $Timeout}else{'NotTested'}
-    $selected++
     $results.Add([pscustomobject]@{
      Domain=$d;ComputerName=[string]$c.Name;FQDN=$fqdn;FQDNSource=$fqdnSource
      ComputerType=$class;Enabled=[bool]$c.Enabled;OperatingSystem=[string]$c.OperatingSystem
      OperatingSystemVersion=[string]$c.OperatingSystemVersion;IPv4Address=$network.IPv4;IPSource=$network.Source
      ICMPStatus=$icmp;LastLogonDate=$c.LastLogonDate;PasswordLastSet=$c.PasswordLastSet
      WhenCreated=$c.whenCreated;WhenChanged=$c.whenChanged;OUPath=(Get-ParentPath ([string]$c.DistinguishedName))
-     DistinguishedName=[string]$c.DistinguishedName
+     DistinguishedName=[string]$c.DistinguishedName;ObjectGUID=[string]$c.ObjectGUID
     })
+    $selected++
    }
+   $outcome=if($selected -gt 0){'Success'}else{'Empty'}
    Write-AuditLog "Domain ${d}: queried=$queried selected=$selected"
   }catch{
    $msg=$_.Exception.Message
    Write-AuditLog "Domain $d failed: $msg" 'ERROR'
    $errors.Add([pscustomobject]@{Domain=$d;Error=$msg})
+   $outcome=if($queried -gt 0){'Partial'}else{'Failed'}
   }
+  # Counts are observed (lower bounds for Partial), never zero by assumption for Failed.
+  $domainStatus.Add([pscustomobject]@{Domain=$d;Status=$outcome;QueriedCount=$(if($outcome -eq 'Failed'){$null}else{$queried});SelectedCount=$(if($outcome -eq 'Failed'){$null}else{$selected});Error=$msg})
  }
- [pscustomobject]@{Domains=$domains;Rows=@($results.ToArray());Errors=@($errors.ToArray())}
+ [pscustomobject]@{Domains=$domains;Rows=@($results.ToArray());Errors=@($errors.ToArray());DomainStatus=@($domainStatus.ToArray())}
 }
 function Write-TextFile {param([string]$Path,[object[]]$Values)
  $lines=@($Values | Where-Object {-not [string]::IsNullOrWhiteSpace([string]$_)} | ForEach-Object {[string]$_} | Sort-Object -Unique)
@@ -169,11 +175,12 @@ function Write-TextFile {param([string]$Path,[object[]]$Values)
 function Export-Inventory {param($Inventory,[string]$TargetDirectory)
  New-Item -ItemType Directory -Path $TargetDirectory -Force | Out-Null
  $rows=@($Inventory.Rows)
- $columns=@('Domain','ComputerName','FQDN','FQDNSource','ComputerType','Enabled','OperatingSystem','OperatingSystemVersion','IPv4Address','IPSource','ICMPStatus','LastLogonDate','PasswordLastSet','WhenCreated','WhenChanged','OUPath','DistinguishedName')
+ $columns=@('Domain','ComputerName','FQDN','FQDNSource','ComputerType','Enabled','OperatingSystem','OperatingSystemVersion','IPv4Address','IPSource','ICMPStatus','LastLogonDate','PasswordLastSet','WhenCreated','WhenChanged','OUPath','DistinguishedName','ObjectGUID')
  $csv=Join-Path $TargetDirectory 'Forest-Computers-Detailed.csv'
  if($rows.Count){$rows | Select-Object $columns | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8}
  else{('"'+($columns -join '","')+'"') | Set-Content -LiteralPath $csv -Encoding UTF8}
  if(@($Inventory.Errors).Count){$Inventory.Errors | Export-Csv -LiteralPath (Join-Path $TargetDirectory 'Domain-Errors.csv') -NoTypeInformation -Encoding UTF8}else{'"Domain","Error"' | Set-Content -LiteralPath (Join-Path $TargetDirectory 'Domain-Errors.csv') -Encoding UTF8}
+ if(@($Inventory.DomainStatus).Count){$Inventory.DomainStatus | Export-Csv -LiteralPath (Join-Path $TargetDirectory 'Domain-Status.csv') -NoTypeInformation -Encoding UTF8}else{'"Domain","Status","QueriedCount","SelectedCount","Error"' | Set-Content -LiteralPath (Join-Path $TargetDirectory 'Domain-Status.csv') -Encoding UTF8}
  $Inventory.Errors | Out-Null
  Write-TextFile (Join-Path $TargetDirectory 'Forest-Hostnames.txt') @($rows | ForEach-Object {$_.ComputerName})
  Write-TextFile (Join-Path $TargetDirectory 'Forest-FQDNs.txt') @($rows | ForEach-Object {$_.FQDN})

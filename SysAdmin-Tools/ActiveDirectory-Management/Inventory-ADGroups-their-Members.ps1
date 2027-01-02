@@ -110,7 +110,7 @@ $listGroups = New-Object Windows.Forms.ListView -Property @{
     FullRowSelect = $true
 }
 $listGroups.GetType().GetProperty('DoubleBuffered', [Reflection.BindingFlags]'NonPublic,Instance').SetValue($listGroups, $true, $null) | Out-Null
-[void]$listGroups.Columns.Add("Group Name", 640)
+[void]$listGroups.Columns.Add("Group Name | Distinguished Name", 640)
 $chkSelectAll = New-Object Windows.Forms.CheckBox -Property @{Text = "Select All"; Location = [System.Drawing.Point]::new(10, 120); Size = [System.Drawing.Size]::new(200, 20) }
 $form.Controls.AddRange(@($chkSelectAll, $listGroups))
 
@@ -154,20 +154,31 @@ $form.Controls.AddRange(@($progress, $lblStatus, $btnExport, $btnClose))
 
 # Data State
 $script:allGroups = @()
-$checkedGroups = New-Object 'System.Collections.Generic.HashSet[string]'
+$checkedGroups = New-Object 'System.Collections.Generic.HashSet[string]' -ArgumentList ([StringComparer]::OrdinalIgnoreCase)
+$script:UpdatingGroupList = $false
 
 function Load-Groups {
+    $script:UpdatingGroupList = $true
     $listGroups.BeginUpdate(); $listGroups.Items.Clear(); $checkedGroups.Clear()
+    $script:allGroups = @()
     try {
-        $script:allGroups = Get-ADGroup -Server $comboDomain.SelectedItem -Filter * | Sort-Object Name
-        foreach ($g in $script:allGroups) { if ($g.Name) { $item = New-Object Windows.Forms.ListViewItem $g.Name; $listGroups.Items.Add($item) | Out-Null } }
+        $script:allGroups = @(Get-ADGroup -Server $comboDomain.SelectedItem -Filter * -ErrorAction Stop | Sort-Object Name)
+        foreach ($g in $script:allGroups) {
+            if (-not $g.DistinguishedName -or -not $g.ObjectGUID) { throw 'AD group missing stable identity.' }
+            $item = New-Object Windows.Forms.ListViewItem ("{0} | {1}" -f $g.Name, $g.DistinguishedName)
+            $item.Tag = [string]$g.DistinguishedName
+            $listGroups.Items.Add($item) | Out-Null
+        }
         $lblStatus.Text = "$($script:allGroups.Count) groups loaded."
         Write-Log "Loaded $($script:allGroups.Count) groups from domain '$($comboDomain.SelectedItem)'."
     } catch {
         Write-Log "Error loading groups: $($_.Exception.Message)" "ERROR"
+        $script:allGroups = @(); $listGroups.Items.Clear(); $checkedGroups.Clear()
         Show-MessageBox "Error loading groups.`r`n$($_.Exception.Message)" "Load Error" ([Windows.Forms.MessageBoxIcon]::Error)
+    } finally {
+        $listGroups.EndUpdate()
+        $script:UpdatingGroupList = $false
     }
-    $listGroups.EndUpdate()
 }
 $comboDomain.Add_SelectedIndexChanged({ Load-Groups })
 
@@ -176,23 +187,37 @@ $searchTimer = New-Object Windows.Forms.Timer; $searchTimer.Interval = 300
 $searchTimer.Add_Tick({
         $searchTimer.Stop(); if (-not $script:allGroups) { return }
         $s = $txtSearch.Text.ToLower().Trim()
-        $listGroups.BeginUpdate(); $listGroups.Items.Clear()
-        foreach ($g in $script:allGroups) {
-            if ($g.Name -and ($s.Length -eq 0 -or $g.Name.ToLower().Contains($s))) {
-                $i = New-Object Windows.Forms.ListViewItem $g.Name
-                if ($checkedGroups.Contains($g.Name)) { $i.Checked = $true }
-                $listGroups.Items.Add($i) | Out-Null
+        $script:UpdatingGroupList = $true
+        $listGroups.BeginUpdate()
+        try {
+            $listGroups.Items.Clear()
+            foreach ($g in $script:allGroups) {
+                if ($g.Name -and ($s.Length -eq 0 -or $g.Name.ToLower().Contains($s) -or $g.DistinguishedName.ToLower().Contains($s))) {
+                    $i = New-Object Windows.Forms.ListViewItem ("{0} | {1}" -f $g.Name, $g.DistinguishedName)
+                    $i.Tag = [string]$g.DistinguishedName
+                    $i.Checked = $checkedGroups.Contains([string]$i.Tag)
+                    $listGroups.Items.Add($i) | Out-Null
+                }
             }
-        }; $listGroups.EndUpdate()
+        } finally {
+            $listGroups.EndUpdate()
+            $script:UpdatingGroupList = $false
+        }
     })
 $txtSearch.Add_TextChanged({ $searchTimer.Stop(); $searchTimer.Start() })
 $listGroups.Add_ItemChecked({
         param($s, $e)
-        try { if ($e.Item.Text) { if ($e.Item.Checked) { $checkedGroups.Add($e.Item.Text) | Out-Null }else { $checkedGroups.Remove($e.Item.Text) | Out-Null } } }catch {}
+        if ($script:UpdatingGroupList -or -not $e.Item.Tag) { return }
+        if ($e.Item.Checked) { [void]$checkedGroups.Add([string]$e.Item.Tag) }
+        else { [void]$checkedGroups.Remove([string]$e.Item.Tag) }
     })
 $chkSelectAll.Add_CheckedChanged({
         $listGroups.BeginUpdate()
-        foreach ($i in $listGroups.Items) { $i.Checked = $chkSelectAll.Checked; if ($chkSelectAll.Checked) { $checkedGroups.Add($i.Text) | Out-Null }else { $checkedGroups.Remove($i.Text) | Out-Null } }
+        foreach ($i in $listGroups.Items) {
+            $i.Checked = $chkSelectAll.Checked
+            if ($i.Tag -and $chkSelectAll.Checked) { [void]$checkedGroups.Add([string]$i.Tag) }
+            elseif ($i.Tag) { [void]$checkedGroups.Remove([string]$i.Tag) }
+        }
         $listGroups.EndUpdate()
     })
 $btnClearSearch.Add_Click({ $txtSearch.Text = "" })
@@ -207,33 +232,52 @@ $btnExport.Add_Click({
         if ($checkedGroups.Count -eq 0) { Show-MessageBox "Select at least one group." "Validation" ([Windows.Forms.MessageBoxIcon]::Warning); return }
         if ($attrs.Count -eq 0) { Show-MessageBox "Select at least one attribute." "Validation" ([Windows.Forms.MessageBoxIcon]::Warning); return }
 
-        $csvPath = Join-Path $output ("{0}_Export_{1}.csv" -f $domain, (Get-Date -Format 'yyyyMMdd_HHmmss'))
-        $progress.Maximum = $checkedGroups.Count; $progress.Value = 0; $lblStatus.Text = "Exporting..."
-        Write-Log "Starting export to '$csvPath' with $($checkedGroups.Count) group(s)."
+        # Snapshot the selected identifiers before GUI events can change the list.
+        $selectedGroups = @($checkedGroups | ForEach-Object { [string]$_ })
+        $groupByDn = @{}
+        foreach ($g in $script:allGroups) { $groupByDn[[string]$g.DistinguishedName] = $g }
+        $csvPath = Join-Path $output ("{0}_Export_{1}.csv" -f $domain, (Get-Date -Format 'yyyyMMdd_HHmmssfff'))
+        $progress.Maximum = $selectedGroups.Count; $progress.Value = 0; $lblStatus.Text = "Exporting..."
+        Write-Log "Starting export to '$csvPath' with $($selectedGroups.Count) group(s)."
 
         $results = New-Object System.Collections.Generic.List[object]
         $totalUsers = 0; $totalSkipped = 0; $errorGroups = 0
-        $gcServer = (Get-ADForest).RootDomain + ":3268"
+        try { $gcServer = (Get-ADForest -Server $domain -ErrorAction Stop).RootDomain + ":3268" }
+        catch {
+            Write-Log "Failed to discover Global Catalog domain: $($_.Exception.Message)" "ERROR"
+            Show-MessageBox "Global Catalog discovery failed. No report was written." "Query Error" ([Windows.Forms.MessageBoxIcon]::Error)
+            $lblStatus.Text = "Query failed."
+            return
+        }
 
-        foreach ($group in $checkedGroups) {
-            Write-Log "Processing group '$group'..." "INFO"
+        foreach ($groupDN in $selectedGroups) {
+            $groupObject = $groupByDn[$groupDN]
+            Write-Log "Processing group '$groupDN'..." "INFO"
             $members = @()
             try {
-                $members = Get-ADGroupMember -Identity $group -Server $domain -Recursive -ErrorAction Stop | Where-Object { $_.objectClass -eq 'user' }
+                if (-not $groupObject -or -not $groupObject.ObjectGUID) { throw 'Selected group identity is unavailable.' }
+                $members = @(Get-ADGroupMember -Identity $groupDN -Server $domain -Recursive -ErrorAction Stop | Where-Object { $_.objectClass -eq 'user' })
             } catch {
-                $errorGroups++; Write-Log "Failed to read group '$group': $($_.Exception.Message)" "WARNING"
+                $errorGroups++; Write-Log "Failed to read group '$groupDN': $($_.Exception.Message)" "WARNING"
             }
 
             foreach ($m in $members) {
                 try {
-                    $user = Get-ADUser -Identity $m.DistinguishedName -Server $gcServer -Properties $attrs -ErrorAction Stop
-                    $obj = [ordered]@{Domain = $domain; Group = $group; UserDN = $m.DistinguishedName }
+                    $user = Get-ADUser -Identity $m.DistinguishedName -Server $gcServer -Properties (@($attrs) + @('ObjectGUID','DistinguishedName')) -ErrorAction Stop
+                    if (-not $user.ObjectGUID -or -not $user.DistinguishedName) { throw 'Member query returned no stable identity.' }
+                    $obj = [ordered]@{Domain = $domain; Group = $groupObject.Name; UserDN = $m.DistinguishedName }
                     foreach ($a in $attrs) { $obj[$a] = $user.$a }
+                    $obj['GroupDN'] = $groupDN
+                    $obj['GroupGUID'] = [string]$groupObject.ObjectGUID
+                    $obj['UserObjectGUID'] = [string]$user.ObjectGUID
                     $results.Add([PSCustomObject]$obj); $totalUsers++
-                }catch { $totalSkipped++ }
+                }catch {
+                    $totalSkipped++
+                    Write-Log "Member attribute retrieval failed: $($_.Exception.Message)" "WARNING"
+                }
             }
 
-            Write-Log "Processed group '$group' with $($members.Count) member(s)." "INFO"
+            Write-Log "Processed group '$groupDN' with $($members.Count) member(s)." "INFO"
             if ($progress.Value -lt $progress.Maximum) { $progress.Value++ }
             $lblStatus.Text = "Processing group $($progress.Value) of $($progress.Maximum)..."
             [System.Windows.Forms.Application]::DoEvents()
@@ -241,12 +285,19 @@ $btnExport.Add_Click({
 
         try {
             Write-Log "Preparing to write CSV with $($results.Count) entries..." "INFO"
-            $results | Export-Csv -Path $csvPath -NoTypeInformation -Encoding UTF8 -Force
-            if (Test-Path $csvPath) {
+            if ($results.Count -gt 0) {
+                $results | Export-Csv -LiteralPath $csvPath -NoTypeInformation -Encoding UTF8 -ErrorAction Stop
+            } else {
+                ('"' + ((@('Domain','Group','UserDN') + @($attrs) + @('GroupDN','GroupGUID','UserObjectGUID')) -join '","') + '"') | Set-Content -LiteralPath $csvPath -Encoding UTF8 -ErrorAction Stop
+            }
+            if (Test-Path -LiteralPath $csvPath -PathType Leaf) {
                 Write-Log "CSV successfully created at: $csvPath"
-                Write-Log "Summary: Groups=$($checkedGroups.Count) | Users=$totalUsers | Skipped=$totalSkipped | Errors=$errorGroups"
-                $msg = "Export completed successfully.`r`nCSV: $csvPath`r`nGroups: $($checkedGroups.Count)`r`nUsers exported: $totalUsers`r`nSkipped: $totalSkipped`r`nErrors: $errorGroups"
-                Show-MessageBox $msg "Export Summary" ([Windows.Forms.MessageBoxIcon]::Information)
+                Write-Log "Summary: Groups=$($selectedGroups.Count) | Users=$totalUsers | Skipped=$totalSkipped | Errors=$errorGroups"
+                $complete = ($totalSkipped -eq 0 -and $errorGroups -eq 0)
+                $outcome = if ($complete) { 'Export completed.' } else { 'Export incomplete: review local logs before using results.' }
+                $icon = if ($complete) { [Windows.Forms.MessageBoxIcon]::Information } else { [Windows.Forms.MessageBoxIcon]::Warning }
+                $msg = "$outcome`r`nCSV: $csvPath`r`nGroups: $($selectedGroups.Count)`r`nUsers exported: $totalUsers`r`nSkipped: $totalSkipped`r`nErrors: $errorGroups"
+                Show-MessageBox $msg "Export Summary" $icon
                 Start-Process $csvPath
             } else {
                 Write-Log "CSV file was not created. Check permissions or path access." "ERROR"
