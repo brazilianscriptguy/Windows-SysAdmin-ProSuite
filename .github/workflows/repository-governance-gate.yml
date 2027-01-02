@@ -1,0 +1,55 @@
+name: Repository Governance Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  governance:
+    name: Repository Governance Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify governance and dependency consistency
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          required = (
+              ".github/CODEOWNERS", ".github/SECURITY.md",
+              ".github/CONTRIBUTING.md", ".github/dependabot.yml",
+              ".github/workflows/update-changelog.yml", ".gitleaks.toml",
+              ".prettierrc", ".prettierignore", "CHANGELOG.md",
+          )
+          for name in required:
+              assert Path(name).is_file(), f"Missing required governance file: {name}"
+          for root in (Path("."), Path("SysAdmin-Tools/ActiveDirectory-SSO-Integrations/NodeJS-API")):
+              package = json.loads((root / "package.json").read_text(encoding="utf-8"))
+              lock = json.loads((root / "package-lock.json").read_text(encoding="utf-8"))
+              for key in ("dependencies", "devDependencies", "optionalDependencies"):
+                  assert package.get(key, {}) == lock["packages"][""].get(key, {}), f"Lockfile mismatch: {root}/{key}"
+          json.loads(Path(".prettierrc").read_text(encoding="utf-8"))
+          print("Governance files and npm lockfile declarations verified.")
+          PY
+
+      - name: Verify ITSM deployment package integrity
+        shell: bash
+        run: python3 ITSM-Templates-WKS/Tests/verify_package.py
