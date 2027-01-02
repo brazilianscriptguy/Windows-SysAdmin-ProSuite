@@ -89,7 +89,7 @@ ${script:LogBuffer} = New-Object System.Collections.Generic.List[string]
 function Set-ConsoleVisibility {
     param([Parameter(Mandatory = $true)][bool]${Visible})
 
-    if ($PSVersionTable.Platform -ne "Win32NT") { return }
+    if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) { return }
 
     try {
         Add-Type @"
@@ -167,7 +167,7 @@ function Handle-Error {
 
     Write-Log -Message ${ErrorMessage} -Level 'ERROR'
 
-    if (${ShowMessageBox} -and $PSVersionTable.Platform -eq "Win32NT") {
+    if (${ShowMessageBox} -and [System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT) {
         try {
             Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
             [void][System.Windows.Forms.MessageBox]::Show(${ErrorMessage}, "Error", "OK", "Error")
@@ -219,7 +219,7 @@ $ErrorActionPreference = 'Stop'
 # ---------------------------- Hide Console (Optional) ----------------------------
 function Set-ConsoleVisibility {
     param([Parameter(Mandatory=$true)][bool]$Visible)
-    if ($PSVersionTable.Platform -ne "Win32NT") { return }
+    if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) { return }
     try {
         Add-Type @"
 using System;
@@ -425,7 +425,7 @@ try {
     Write-Log -Message "Starting ${script:ScriptName}" -Level 'INFO'
     Write-Log -Message "Parameters - Path='${Path}', OutputName='${OutputName}', LogDir='${LogDir}', ShowConsole=${ShowConsole}" -Level 'INFO'
 
-    if ($PSVersionTable.Platform -eq "Win32NT") {
+    if ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT) {
         Show-GUI
     } else {
         Write-Warning "GUI not supported on non-Windows platforms. Running in CLI mode."
