@@ -4,9 +4,7 @@
 
 ### Enterprise Workstation Standardization · Windows 10/11 · PowerShell Automation
 
-[![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS)
-
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![PowerShell](https://img.shields.io/badge/Windows%20PowerShell-5.1-3978AD?style=for-the-badge&logo=powershell&logoColor=white)](ITSM-Templates-WKS.ps1) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](../LICENSE.txt)
+[![ITSM-Templates-WKS](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/ITSM-Templates-WKS.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](../README.md) [![PowerShell](https://img.shields.io/badge/Windows%20PowerShell-5.1-3978AD?style=for-the-badge&logo=powershell&logoColor=white)](ITSM-Templates-WKS.ps1) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](../LICENSE.txt)
 
 </div>
 
@@ -17,7 +15,7 @@
 ITSM-Templates-WKS is the public, US-English workstation provisioning model maintained by BrazilianScriptGuy. The next-generation design replaces the HTA/VBScript-driven preparation workflow with phase-aware PowerShell, reusable components, profile-driven enterprise settings, explicit execution gates, and SHA-256 package verification.
 
 > [!IMPORTANT]
-> This is the 2027.03 remediation candidate, not a certified production release. Read the [2027.03 operational addendum](Assets/MainDocs/2027-03-Remediation-Addendum.md) before using the January 2027 guide. Validate on supported Windows 10 (ESU or supported servicing channel where applicable) and Windows 11 client builds before broad deployment. Use a trusted local package, an approved deployment profile, and an administrator-approved recovery plan.
+> This is the 2027.03 remediation candidate, not a certified production release. Read the [![2027.03 operational addendum](https://img.shields.io/badge/2027.03%20operational%20addendum-3978AD?style=flat-square&logo=github&logoColor=white)](Assets/MainDocs/2027-03-Remediation-Addendum.md) before using the January 2027 guide. Validate on supported Windows 10 (ESU or supported servicing channel where applicable) and Windows 11 client builds before broad deployment. Use a trusted local package, an approved deployment profile, and an administrator-approved recovery plan.
 
 ## Architecture
 
@@ -95,7 +93,7 @@ Neither domain joining nor unjoining is performed by this provisioning pipeline.
 | Reference | Purpose |
 | --- | --- |
 | [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | 2027.02 · Ten units, 24 Linux subsections, 37-page US-English guide · [![PDF](https://img.shields.io/badge/PDF-B23A48?style=for-the-badge)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![DOCX](https://img.shields.io/badge/DOCX-2456A6?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) |
-| [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [PDF](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
+| [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [![PDF](https://img.shields.io/badge/PDF-3978AD?style=flat-square&logo=github&logoColor=white)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
 | [![File Reconciliation](https://img.shields.io/badge/File%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/File-Migration-Reconciliation.csv) | Disposition of all 129 source files |
 | [![Registry Reconciliation](https://img.shields.io/badge/Registry%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/Registry-Policy-Reconciliation.csv) | Inventory of 71 original directives |
 | [![Appearance Builder](https://img.shields.io/badge/Appearance%20Builder-3978AD?style=for-the-badge)](Assets/Themes/Build-PublicAppearanceAssets.ps1) | Generate neutral public images and a Windows theme cabinet locally |

@@ -62,7 +62,7 @@ Use the Feature Request issue form and describe the problem, proposed solution, 
 
 ### Security Vulnerabilities
 
-Do not open a public Issue for a suspected vulnerability. Follow [`SECURITY.md`](SECURITY.md).
+Do not open a public Issue for a suspected vulnerability. Follow [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md).
 
 ---
 
@@ -183,7 +183,7 @@ Do not test destructive operations against production systems without authorizat
 
 ## Licensing and Reuse
 
-Contributions are accepted under the repository-wide [MIT License](../LICENSE.txt).
+Contributions are accepted under the repository-wide [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../LICENSE.txt).
 
 By submitting a contribution, you represent that you have the right to submit it under terms compatible with the repository's MIT License.
 
@@ -195,15 +195,15 @@ Academic or institutional citation through the repository DOI and `CITATION.cff`
 
 ## Communication and Conduct
 
-Keep discussions technical, respectful, and constructive. Read [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before contributing.
+Keep discussions technical, respectful, and constructive. Read [![CODE_OF_CONDUCT.md](https://img.shields.io/badge/CODE__OF__CONDUCT.md-3978AD?style=flat-square&logo=github&logoColor=white)](CODE_OF_CONDUCT.md) before contributing.
 
 ---
 
 ## Useful Links
 
-- [Main repository](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite)
-- [Code of Conduct](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CODE_OF_CONDUCT.md)
-- [Security Policy](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
-- [MIT License](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
-- [Citation metadata](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
-- [CHANGELOG](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md)
+- [![Main repository](https://img.shields.io/badge/Main%20repository-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite)
+- [![Code of Conduct](https://img.shields.io/badge/Code%20of%20Conduct-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CODE_OF_CONDUCT.md)
+- [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
+- [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+- [![Citation metadata](https://img.shields.io/badge/Citation%20metadata-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+- [![CHANGELOG](https://img.shields.io/badge/CHANGELOG-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md)

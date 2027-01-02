@@ -1,5 +1,7 @@
 # Registry Policy Reconciliation
 
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Module Docs](https://img.shields.io/badge/Module%20Docs-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/ITSM-Templates-WKS) [![Security](https://img.shields.io/badge/Security-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
+
 The companion CSV accounts for all 71 source value directives (including case variants). The three static baseline REG files remain the only unconditional imports. Five REG example files document portable policy structure; never import them directly. The profile policy controller is authoritative for active settings.
 
 | Policy | Public edition |

@@ -1,5 +1,7 @@
 # Release readiness and distribution
 
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Governance](https://img.shields.io/badge/Governance-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/GOVERNANCE-INDEX.md) [![Security](https://img.shields.io/badge/Security-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md)
+
 The weekly release workflow builds ZIP archives and SHA-256 sidecars from a specific commit. Pull requests that modify the workflow also exercise the build without publication. Scheduled builds do not publish or prune releases.
 
 A maintainer can explicitly dispatch the workflow with `publish_preview: true` on main to publish verified prerelease candidates. Each package receives a source commit and readiness notice, and all candidate archives are checked before publication begins. Existing release artifacts and tags are retained; no automatic deletion or overwrite occurs.

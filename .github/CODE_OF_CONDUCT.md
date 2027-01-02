@@ -63,7 +63,7 @@ Instances of unacceptable behavior may be reported privately to:
 
 Reports will be reviewed as promptly and fairly as practical. Maintainers will make reasonable efforts to protect the privacy and security of reporters and affected parties.
 
-Security vulnerabilities should be reported according to [`SECURITY.md`](SECURITY.md) rather than through public Issues.
+Security vulnerabilities should be reported according to [![SECURITY.md](https://img.shields.io/badge/SECURITY.md-B45C26?style=flat-square&logo=github&logoColor=white)](SECURITY.md) rather than through public Issues.
 
 ---
 

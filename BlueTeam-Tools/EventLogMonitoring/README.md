@@ -4,26 +4,13 @@
 
 ### Log Analysis · Threat Detection · Audit Readiness
 
-[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools)
-
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools/EventLogMonitoring) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
+[![BlueTeam-Tools](https://raw.githubusercontent.com/brazilianscriptguy/brazilianscriptguy/cefd76b9d7592af4a4e3943195bebc559675c65c/assets/module-badges/BlueTeam-Tools.svg)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools) [![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent Module](https://img.shields.io/badge/Parent%20Module-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/README.md) [![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main/BlueTeam-Tools/EventLogMonitoring) [![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
 </div>
 
 **Explore this documentation:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Core Capabilities](https://img.shields.io/badge/Core%20Capabilities-3978AD?style=flat-square)](#core-capabilities)
-[![Repository File Inventory](https://img.shields.io/badge/Repository%20File%20Inventory-3978AD?style=flat-square)](#repository-file-inventory)
-[![Windows Event IDs Covered by the Toolkit](https://img.shields.io/badge/Windows%20Event%20IDs%20Covered%20by%20the%20Toolkit-3978AD?style=flat-square)](#windows-event-ids-covered-by-the-toolkit)
-[![How to Use](https://img.shields.io/badge/How%20to%20Use-3978AD?style=flat-square)](#how-to-use)
-[![Technical Requirements](https://img.shields.io/badge/Technical%20Requirements-3978AD?style=flat-square)](#technical-requirements)
-[![Outputs](https://img.shields.io/badge/Outputs-3978AD?style=flat-square)](#outputs)
-[![Forensic Processing Architecture](https://img.shields.io/badge/Forensic%20Processing%20Architecture-3978AD?style=flat-square)](#forensic-processing-architecture)
-[![Supporting Material](https://img.shields.io/badge/Supporting%20Material-3978AD?style=flat-square)](#supporting-material)
-[![Operational Recommendations](https://img.shields.io/badge/Operational%20Recommendations-3978AD?style=flat-square)](#operational-recommendations)
-[![Intended Usage](https://img.shields.io/badge/Intended%20Usage-3978AD?style=flat-square)](#intended-usage)
-[![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Core Capabilities](https://img.shields.io/badge/Core%20Capabilities-3978AD?style=flat-square)](#core-capabilities) [![Repository File Inventory](https://img.shields.io/badge/Repository%20File%20Inventory-3978AD?style=flat-square)](#repository-file-inventory) [![Windows Event IDs Covered by the Toolkit](https://img.shields.io/badge/Windows%20Event%20IDs%20Covered%20by%20the%20Toolkit-3978AD?style=flat-square)](#windows-event-ids-covered-by-the-toolkit) [![How to Use](https://img.shields.io/badge/How%20to%20Use-3978AD?style=flat-square)](#how-to-use) [![Technical Requirements](https://img.shields.io/badge/Technical%20Requirements-3978AD?style=flat-square)](#technical-requirements) [![Outputs](https://img.shields.io/badge/Outputs-3978AD?style=flat-square)](#outputs) [![Forensic Processing Architecture](https://img.shields.io/badge/Forensic%20Processing%20Architecture-3978AD?style=flat-square)](#forensic-processing-architecture) [![Supporting Material](https://img.shields.io/badge/Supporting%20Material-3978AD?style=flat-square)](#supporting-material) [![Operational Recommendations](https://img.shields.io/badge/Operational%20Recommendations-3978AD?style=flat-square)](#operational-recommendations) [![Intended Usage](https://img.shields.io/badge/Intended%20Usage-3978AD?style=flat-square)](#intended-usage) [![Contributing & Reuse](https://img.shields.io/badge/Contributing%20%26%20Reuse-3978AD?style=flat-square)](#contributing-reuse)
 
 ---
 

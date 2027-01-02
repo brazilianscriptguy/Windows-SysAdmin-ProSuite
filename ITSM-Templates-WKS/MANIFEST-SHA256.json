@@ -31,8 +31,8 @@
   },
   {
     "path": "Assets/AdditionalSupportScipts/GetSID/README.md",
-    "sha256": "A630DA4464D12ED55AB1E7C507B7F5737BF2E9E7E50633D4361A4D6E67C39DE7",
-    "size": 293
+    "sha256": "03191BB19DCDDFC5FB6846CAE8FD8B48FE269E3878B72101322FAECE37F71D27",
+    "size": 518
   },
   {
     "path": "Assets/AdditionalSupportScipts/InventoryInstalledSoftwareList/Inventory-InstalledSoftwareList.ps1",
@@ -41,8 +41,8 @@
   },
   {
     "path": "Assets/AdditionalSupportScipts/README.md",
-    "sha256": "51489799D6D8D94B6E3B88BFDD00AE24EA56844367F7FA904946FCAA366B68B1",
-    "size": 1869
+    "sha256": "3392B4E776B73A6C3D66A2C42A814C0F2771CD6DF71B5DECE485FFD1B498B7C2",
+    "size": 2456
   },
   {
     "path": "Assets/AdditionalSupportScipts/RenameDiskVolumes/RenameDiskVolumes.ps1",
@@ -76,8 +76,8 @@
   },
   {
     "path": "Assets/Certificates/README.md",
-    "sha256": "CE9EA7ECA01A56E78976FFAE32269DE2BC5EA0B878E19D05E7846F777BB46481",
-    "size": 267
+    "sha256": "99BC9E06519CFB80ECE4BDECDCF83E7A607358C971A8C1F2A3FFC3026229C326",
+    "size": 855
   },
   {
     "path": "Assets/CustomImages/backgroundDefault.jpg",
@@ -91,8 +91,8 @@
   },
   {
     "path": "Assets/CustomImages/README.md",
-    "sha256": "ED3B8CDC7740848EAA35D047A4E93B72E00EB27E691B320466942BA5D3D19C34",
-    "size": 400
+    "sha256": "92602BE7C5F1370FC4663910380AF6ABAE4A4D5D93F16F0BA9135C5B26E819C9",
+    "size": 988
   },
   {
     "path": "Assets/CustomImages/user-192.png",
@@ -136,18 +136,18 @@
   },
   {
     "path": "Assets/MainDocs/2027-03-Remediation-Addendum.md",
-    "sha256": "843ECD3879CA321A11B33E9A70D8300ACFF134914CD7F11667EEEE709EC06C1A",
-    "size": 3145
+    "sha256": "153B5386B2DC99B2716FC635D127DDC7B9B2511121351BAA4E489CF4F7040E1D",
+    "size": 3732
   },
   {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md",
-    "sha256": "63538F12904B142177B34143C197809F0703D16D544B2D619820510352203B21",
-    "size": 100690
+    "sha256": "FD7B5801F480266E72A75B217BFE0A420D1BB89CFE1D661D10EFC5799F2D0052",
+    "size": 101119
   },
   {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md",
-    "sha256": "C54CE68F435D9A5C17530BB00EA8612190FA97973E3C7E8ED45E6997EF55D72E",
-    "size": 979
+    "sha256": "AA75858C753C6225622E4BE93E931B27D91CA0A48C9460DF482A37A73F0B0889",
+    "size": 1566
   },
   {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf",
@@ -181,8 +181,8 @@
   },
   {
     "path": "Assets/MainDocs/DefaultUsersAccountImages/README.md",
-    "sha256": "32A59E9224998D5630D78ECF1B0C22DE5E0652813423831D7F7E5E5C492AC2A1",
-    "size": 294
+    "sha256": "C4EC4A8235F9B3A08A32FD7F34F0F6E421E7A44F7B73C95612D4779B2D735454",
+    "size": 881
   },
   {
     "path": "Assets/MainDocs/DefaultUsersAccountImages/user-192.png",
@@ -221,8 +221,8 @@
   },
   {
     "path": "Assets/MainDocs/Migration-Guide.md",
-    "sha256": "E81719D9824076FEBE592C2F8151249AB63E78590B651BD7A9AD357F47767924",
-    "size": 4395
+    "sha256": "CE8A2F53FA26DC8DD6497ABA28814FA6D200BB09A9EBCF179B4C6CAC128E1411",
+    "size": 5062
   },
   {
     "path": "Assets/MainDocs/Registry-Policy-Reconciliation.csv",
@@ -231,8 +231,8 @@
   },
   {
     "path": "Assets/MainDocs/Registry-Policy-Reconciliation.md",
-    "sha256": "F60489597ED14869B8EBCC429D4AEBFC767CED71681A1C5E37789BE2C0E433BD",
-    "size": 1298
+    "sha256": "069B54199422B7B45C1E829E7E7C7389BBB6F1B3C102CA530379F4CB1D66726A",
+    "size": 1885
   },
   {
     "path": "Assets/ModifyReg/AllGeneralConfigs/Browser-Institutional-HomePage.reg.example",
@@ -256,8 +256,8 @@
   },
   {
     "path": "Assets/ModifyReg/AllGeneralConfigs/README.md",
-    "sha256": "1B69C496B9CFC9F01CBBFFEF7BEA3D8BC0895DF38C2B5DFE7A3384C17449A3B0",
-    "size": 319
+    "sha256": "C1D59B3DFD47B84DFD2F34E937D9F74D6BAD365164077FD4EED711A8B60BB606",
+    "size": 907
   },
   {
     "path": "Assets/ModifyReg/AllGeneralConfigs/SMB-Remote-Administration.reg",
@@ -276,13 +276,13 @@
   },
   {
     "path": "Assets/ModifyReg/DefaultBackground/README.md",
-    "sha256": "E83814888E3CEC0A55433845CA2D3425BD877546C227826D1D22452171DF5A94",
-    "size": 231
+    "sha256": "863F190826617B284452CC823E944DA44803883A20D2328AA877B5B3E482781E",
+    "size": 819
   },
   {
     "path": "Assets/ModifyReg/Security/README.md",
-    "sha256": "DFAE8ABFBF29095E84ED34FCE7E1AF9F5CE41C5A3E711258B1935BDFC86BD213",
-    "size": 174
+    "sha256": "86C0FE2344028B818E23F51548A434F2DC760757F12709B949DBC0EE5BC18FEE",
+    "size": 762
   },
   {
     "path": "Assets/ModifyReg/Security/Remove-Legacy-Spooler-PublicFolders-Overrides.reg.example",
@@ -341,8 +341,8 @@
   },
   {
     "path": "Assets/ModifyReg/UserDesktopFolders/README.md",
-    "sha256": "108E077B0F0CEF57312C1E0202793D694DF7E449854E9646F3389B28DB7AD1AA",
-    "size": 627
+    "sha256": "A0EE277FFA7A488DC207A80D41E7A8D03CBEDAAD1CAC9D2E898B156C13A077DF",
+    "size": 1214
   },
   {
     "path": "Assets/Networking/Hosts/hosts.example",
@@ -351,8 +351,8 @@
   },
   {
     "path": "Assets/Networking/Hosts/README.md",
-    "sha256": "D8A00C421FB7BD6F10856A128691FB480D65BB3F0D20F1730D1AD61E07D5E417",
-    "size": 299
+    "sha256": "ACAAEB312885633FE29B2F5AFB05C2C70E854434AF5B33B20831A0331C1B8F47",
+    "size": 887
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Invoke-NetworkConvergence.ps1",
@@ -521,13 +521,13 @@
   },
   {
     "path": "README.md",
-    "sha256": "E9D1CDF0642CD9465D3CBFC4E6273F5A3D217A8DB7577646C1AD674D7E198D2E",
-    "size": 9961
+    "sha256": "91729FCC69574FD81C310B318D5BF7267258E10A1CC54B8045121C0BA2E17E8C",
+    "size": 10169
   },
   {
     "path": "Tests/README.md",
-    "sha256": "86B32EEA2DF0C5E64E8086F2C1ADC602FCF713BF417BF41747B3CD1BF404ECF7",
-    "size": 2189
+    "sha256": "D51B123B5A7D692E06B71301EB73B4CA4E44BA84C6EA19A3B6B164AD2A0B1E14",
+    "size": 2308
   },
   {
     "path": "Tests/Test-StaticPackage.ps1",
