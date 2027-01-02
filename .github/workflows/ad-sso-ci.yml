@@ -18,6 +18,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ad-sso-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   dotnet:
     name: SSO .NET

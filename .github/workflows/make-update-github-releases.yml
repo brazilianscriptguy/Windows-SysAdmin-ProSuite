@@ -11,7 +11,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - '.github/workflows/make-update-github-releases.yml'
+      - ".github/workflows/make-update-github-releases.yml"
   schedule:
     # Weekly (Monday 00:00 UTC)
     - cron: "0 0 * * 1"

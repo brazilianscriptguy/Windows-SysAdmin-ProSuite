@@ -10,20 +10,20 @@ This policy defines supported project scope, vulnerability reporting, disclosure
 
 ## Supported Project Scope
 
-Security reports are accepted for the repository's 10 functional Suite Modules:
+Security reports are accepted for the repository's 10 canonical Suite Modules, including documentation and integration examples. ITSM-Templates-SVR is currently documentation-only:
 
-| Module | Security-Relevant Scope |
-|---|---|
-| `ADCS-Management-Tools` | AD CS, CA administration, certificates, PKI lifecycle, repository handling |
-| `AD-SSO-Integrations` | LDAP/LDAPS, SSO, authentication integration, credential/configuration handling |
-| `BlueTeam-Tools` | EventLogMonitoring, Integrated-Forensic-Toolset, IncidentResponse; evidence preservation, forensic collection and correlation |
-| `Core-ScriptLibrary` | Shared PowerShell framework, packaging, reusable execution patterns |
-| `GPO-Templates` | Group Policy, security baselines, domain/forest configuration |
-| `ITSM-Templates-SVR` | Windows Server provisioning, maintenance, hardening, lifecycle operations |
-| `ITSM-Templates-WKS` | Windows workstation provisioning, maintenance, hardening, lifecycle operations |
-| `ProSuite-Hub` | Tool discovery, GUI launch/orchestration, execution routing |
-| `SysAdmin-Tools` | AD, DNS, DHCP, RDS, infrastructure and system administration |
-| `WSUS-Management-Tools` | WSUS, Windows Update infrastructure, SUSDB, WID/SQL maintenance |
+| Module                  | Security-Relevant Scope                                                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `ADCS-Management-Tools` | AD CS, CA administration, certificates, PKI lifecycle, repository handling                                                    |
+| `AD-SSO-Integrations`   | LDAP/LDAPS, SSO, authentication integration, credential/configuration handling                                                |
+| `BlueTeam-Tools`        | EventLogMonitoring, Integrated-Forensic-Toolset, IncidentResponse; evidence preservation, forensic collection and correlation |
+| `Core-ScriptLibrary`    | Shared PowerShell framework, packaging, reusable execution patterns                                                           |
+| `GPO-Templates`         | Group Policy, security baselines, domain/forest configuration                                                                 |
+| `ITSM-Templates-SVR`    | Windows Server provisioning, maintenance, hardening, lifecycle operations                                                     |
+| `ITSM-Templates-WKS`    | Windows workstation provisioning, maintenance, hardening, lifecycle operations                                                |
+| `ProSuite-Hub`          | Tool discovery, GUI launch/orchestration, execution routing                                                                   |
+| `SysAdmin-Tools`        | AD, DNS, DHCP, RDS, infrastructure and system administration                                                                  |
+| `WSUS-Management-Tools` | WSUS, Windows Update infrastructure, SUSDB, WID/SQL maintenance                                                               |
 
 The aggregate `All-Repository-Files` and `READMEs-Files-Package` distributions inherit the security status of the components and documentation they contain.
 
@@ -35,7 +35,7 @@ Repository CI/CD, release automation, packaging metadata, GitHub Actions, secret
 
 Security fixes are prioritized for the **current `main` branch and the latest published release artifacts**.
 
-Older generated component releases may be replaced or superseded by newer builds. Unless a release is explicitly identified as supported, users should upgrade to the latest available repository state or release package before requesting a backport.
+Older generated component releases may be superseded by newer builds. Existing releases and tags are retained; any future retention or stable publication decision requires separate maintainer review. Unless a release is explicitly identified as supported, users should upgrade to the latest available repository state or release package before requesting a backport.
 
 The project does not guarantee long-term security maintenance for historical release artifacts.
 
@@ -123,7 +123,8 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 - Deterministic package naming and release traceability
 - Scheduled release candidates are build-only; explicit preview publication retains existing releases and tags. Stable publication requires operational acceptance.
 - Report-only findings require review; tool failures or incomplete scans are not evidence of a clean result
-- CI Gitleaks archive is verified against the pinned upstream SHA-256 digest before execution.
+- CI Gitleaks and EditorConfig Checker archives and the versioned NuGet executable are verified against pinned SHA-256 digests before use. The Gitleaks gate publishes only sanitized finding metadata and status artifacts.
+- NuGet manual dispatch builds artifacts by default. Publication requires explicit opt-in on main; stable publication additionally requires documented operational acceptance.
 
 ### Administrative Safety Controls
 
@@ -164,20 +165,21 @@ Additional scrutiny is expected for changes involving Active Directory privilege
 
 ## Policy Version History
 
-| Version | Date | Changes |
-|---|---|---|
-| 4.3 | 2027-01-01 | Document native CodeQL, Dependabot alerts and Secret Protection; clarify incident response and scanner coverage |
-| 4.2 | 2027-01-01 | Enforce new PR secret findings, pin Gitleaks archive digest, and align release readiness and retention policy |
-| 4.1 | 2027-01-01 | Aligned private reporting, integrated forensic module, secret scanning, release retention and report-only interpretation |
-| 4.0 | 2026-08-23 | Aligned security scope with 10 functional modules, 12-package release governance, AD CS/PKI, WSUS/SUSDB, supply-chain controls, and current repository engineering standards |
-| 3.0 | 2026-02-03 | Refreshed tag/release support policy and CI/security measures |
-| 2.8 | 2025-07-21 | Added Active Directory integration tooling |
-| 1.2 | 2024-04-27 | Updated support tables and repository links |
-| 1.1 | 2023-06-15 | Added templates and Core library |
-| 1.0 | 2023-01-01 | Initial policy |
+| Version | Date       | Changes                                                                                                                                                                      |
+| ------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.4     | 2027-01-01 | Align CI artifact privacy, download integrity and explicit NuGet publication controls                                                                                        |
+| 4.3     | 2027-01-01 | Document native CodeQL, Dependabot alerts and Secret Protection; clarify incident response and scanner coverage                                                              |
+| 4.2     | 2027-01-01 | Enforce new PR secret findings, pin Gitleaks archive digest, and align release readiness and retention policy                                                                |
+| 4.1     | 2027-01-01 | Aligned private reporting, integrated forensic module, secret scanning, release retention and report-only interpretation                                                     |
+| 4.0     | 2026-08-23 | Aligned security scope with 10 functional modules, 12-package release governance, AD CS/PKI, WSUS/SUSDB, supply-chain controls, and current repository engineering standards |
+| 3.0     | 2026-02-03 | Refreshed tag/release support policy and CI/security measures                                                                                                                |
+| 2.8     | 2025-07-21 | Added Active Directory integration tooling                                                                                                                                   |
+| 1.2     | 2024-04-27 | Updated support tables and repository links                                                                                                                                  |
+| 1.1     | 2023-06-15 | Added templates and Core library                                                                                                                                             |
+| 1.0     | 2023-01-01 | Initial policy                                                                                                                                                               |
 
 ---
 
-Copyright (c) 2026 Luiz Hamilton Roberto da Silva.
+Copyright (c) 2027 Luiz Hamilton Roberto da Silva.
 
 Windows-SysAdmin-ProSuite is distributed under the repository-wide [MIT License](../LICENSE.txt).

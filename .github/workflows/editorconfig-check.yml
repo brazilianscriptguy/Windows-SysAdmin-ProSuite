@@ -60,6 +60,7 @@ jobs:
 
     env:
       EC_VERSION: "3.0.3"
+      EC_LINUX_AMD64_SHA256: "fc698b0bf5bca0d42e28dd59d72e25487a51f645ca242c5f74bae975369f16aa"
 
       OUT_DIR: "editorconfig-reports"
       OUT_TXT: "ec-output.txt"
@@ -97,6 +98,7 @@ jobs:
           trap 'rm -rf "$TMPDIR"' EXIT
 
           curl -fsSL --retry 3 "${URL}" -o "${TMPDIR}/ec.tar.gz"
+          printf '%s  %s\n' "$EC_LINUX_AMD64_SHA256" "${TMPDIR}/ec.tar.gz" | sha256sum -c -
           mkdir -p "${TMPDIR}/ec"
           tar -xzf "${TMPDIR}/ec.tar.gz" -C "${TMPDIR}/ec"
 

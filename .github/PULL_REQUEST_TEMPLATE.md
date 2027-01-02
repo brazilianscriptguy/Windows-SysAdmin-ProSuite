@@ -65,7 +65,8 @@ Describe:
 
 **Validation performed:**
 
-- [ ] Script parsing/execution
+- [ ] Script syntax / parser validation
+- [ ] Runtime execution in an isolated, authorized environment
 - [ ] Windows PowerShell 5.1 compatibility
 - [ ] Dry-run / WhatIf / confirmation path where applicable
 - [ ] State-changing execution where applicable
@@ -76,6 +77,7 @@ Describe:
 - [ ] PSScriptAnalyzer
 - [ ] Prettier / EditorConfig
 - [ ] Gitleaks / secret review
+- [ ] CodeQL results reviewed for applicable supported languages
 - [ ] Other:
 
 ## Security Review
@@ -107,4 +109,4 @@ Describe:
 
 ## Additional Notes
 
-Add screenshots, sanitized logs, limitations, follow-up work, or reviewer guidance here.
+Add screenshots, sanitized logs, CI run links, limitations, follow-up work, or reviewer guidance here. State explicitly which checks were parser-only or report-only, and which operational acceptance tests remain outstanding. Never include credentials or production evidence.

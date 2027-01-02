@@ -1,37 +1,44 @@
 name: ITSM WKS validation
 on:
   pull_request:
+    branches: [main, develop]
     paths:
-      - 'ITSM-Templates-WKS/**'
-      - 'ProSuite-Hub/Manifest.json'
-      - 'sysadmin-prosuite.nuspec'
-      - '.github/workflows/itsm-wks-validation.yml'
+      - "ITSM-Templates-WKS/**"
+      - "ProSuite-Hub/Manifest.json"
+      - "sysadmin-prosuite.nuspec"
+      - ".github/workflows/itsm-wks-validation.yml"
   push:
+    branches: [main, develop]
     paths:
-      - 'ITSM-Templates-WKS/**'
-      - 'ProSuite-Hub/Manifest.json'
-      - 'sysadmin-prosuite.nuspec'
-      - '.github/workflows/itsm-wks-validation.yml'
+      - "ITSM-Templates-WKS/**"
+      - "ProSuite-Hub/Manifest.json"
+      - "sysadmin-prosuite.nuspec"
+      - ".github/workflows/itsm-wks-validation.yml"
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: itsm-wks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: python3 ITSM-Templates-WKS/Tests/verify_package.py
   windows-static:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - name: Configure byte-preserving Windows checkout
         shell: powershell
         run: |
           git config --global core.longpaths true
           git config --global core.autocrlf false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - shell: powershell

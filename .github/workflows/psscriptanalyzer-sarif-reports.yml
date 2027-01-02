@@ -60,7 +60,6 @@ jobs:
       PRUNE_DIR_REGEX: '(?i)[\\/](\.git|node_modules|dist|build|artifacts|\.next)[\\/]'
       SARIF_CATEGORY: "powershell/psscriptanalyzer"
 
-
     steps:
       - name: Checkout Repository (Sparse)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
