@@ -19,6 +19,9 @@ on:
       - "**/*.hta"
       - ".github/workflows/vbscript-syntax-validation.yml"
 
+  schedule:
+    - cron: "25 4 * * 1"
+
   workflow_dispatch:
     inputs:
       mode:
