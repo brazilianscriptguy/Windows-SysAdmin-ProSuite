@@ -38,6 +38,10 @@ jobs:
           persist-credentials: false
           submodules: recursive
 
+      - name: Validate WKS package before distribution
+        shell: bash
+        run: python3 ITSM-Templates-WKS/Tests/verify_package.py
+
       - name: ️ Resolve package version (manual input)
         id: ver
         env:

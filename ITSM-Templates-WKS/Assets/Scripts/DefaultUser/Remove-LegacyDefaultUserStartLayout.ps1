@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Common\ITSM-Templates-WKS.psm1') -Force
 try {
-    Assert-WksAdministrator
+    Assert-WksChangeContext Pre
     Initialize-WksState
     $Config = Get-WksProfile
     if (-not $Config.EnableLegacyRemediation) { Write-Host '[SKIP] Legacy layout removal not approved.'; exit 0 }

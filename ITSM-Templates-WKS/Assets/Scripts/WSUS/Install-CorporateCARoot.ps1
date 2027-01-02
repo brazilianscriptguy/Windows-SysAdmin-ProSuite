@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Common\ITSM-Templates-WKS.psm1') -Force
 try {
-    Assert-WksAdministrator
+    Assert-WksChangeContext Pre
     Initialize-WksState
     $Config = Get-WksProfile
     if (-not $Config.EnableCorporateCA) { Write-Host '[SKIP] Corporate CA installation not enabled.'; exit 0 }

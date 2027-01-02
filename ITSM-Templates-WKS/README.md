@@ -17,7 +17,7 @@
 ITSM-Templates-WKS is the public, US-English workstation provisioning model maintained by BrazilianScriptGuy. The next-generation design replaces the HTA/VBScript-driven preparation workflow with phase-aware PowerShell, reusable components, profile-driven enterprise settings, explicit execution gates, and SHA-256 package verification.
 
 > [!IMPORTANT]
-> This is a migration candidate, not a certified production release. Validate on supported Windows 10 (ESU or supported servicing channel where applicable) and Windows 11 client builds before broad deployment. Use a trusted local package, an approved deployment profile, and an administrator-approved recovery plan.
+> This is the 2027.03 remediation candidate, not a certified production release. Read the [2027.03 operational addendum](Assets/MainDocs/2027-03-Remediation-Addendum.md) before using the January 2027 guide. Validate on supported Windows 10 (ESU or supported servicing channel where applicable) and Windows 11 client builds before broad deployment. Use a trusted local package, an approved deployment profile, and an administrator-approved recovery plan.
 
 ## Architecture
 
@@ -28,7 +28,7 @@ ITSM-Templates-WKS is the public, US-English workstation provisioning model main
 | After domain join | Forest, secure channel, DNS, Group Policy and CA/WSUS checks | [![Post--domain](https://img.shields.io/badge/Post--domain-3978AD?style=for-the-badge)](AfterJoinDomain/) |
 | Components | Security, network, hostname, appearance, PKI, WSUS and package integrity | [![Scripts](https://img.shields.io/badge/Scripts-3978AD?style=for-the-badge)](Assets/Scripts/) |
 | Configuration | Explicit opt-in for organization-specific settings | [![Profile](https://img.shields.io/badge/Profile-3978AD?style=for-the-badge)](Config/Deployment.example.json) |
-| Integrity | Managed release payload SHA-256 checks | [![Manifest](https://img.shields.io/badge/Manifest-3978AD?style=for-the-badge)](MANIFEST-SHA256.json) |
+| Integrity | All shipped module files SHA-256 checks | [![Manifest](https://img.shields.io/badge/Manifest-3978AD?style=for-the-badge)](MANIFEST-SHA256.json) |
 | L1 procedure | Preparation, validation and escalation | [![Guide](https://img.shields.io/badge/Operator%20Guide-3978AD?style=for-the-badge)](PREPARATION-ITSM-Templates-L1.html) |
 
 ## Deployment
@@ -94,7 +94,7 @@ Neither domain joining nor unjoining is performed by this provisioning pipeline.
 
 | Reference | Purpose |
 | --- | --- |
-| [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | 2027.02 · Ten units, 24 Linux subsections, 37-page US-English guide · [![PDF](https://img.shields.io/badge/PDF-B23A48?style=for-the-badge)](JUNE-19-2025-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![DOCX](https://img.shields.io/badge/DOCX-2456A6?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/JUNE-19-2025-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) |
+| [![Application Guide](https://img.shields.io/badge/Application%20Guide-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md) | 2027.02 · Ten units, 24 Linux subsections, 37-page US-English guide · [![PDF](https://img.shields.io/badge/PDF-B23A48?style=for-the-badge)](JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.pdf) [![DOCX](https://img.shields.io/badge/DOCX-2456A6?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates%20Application%20Guide%20for%20Windows%2010%20and%2011.docx) |
 | [![Operational Checklist](https://img.shields.io/badge/Operational%20Checklist-3978AD?style=for-the-badge)](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md) | Pilot preparation and acceptance evidence · [PDF](Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.pdf) |
 | [![File Reconciliation](https://img.shields.io/badge/File%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/File-Migration-Reconciliation.csv) | Disposition of all 129 source files |
 | [![Registry Reconciliation](https://img.shields.io/badge/Registry%20Reconciliation-3978AD?style=for-the-badge)](Assets/MainDocs/Registry-Policy-Reconciliation.csv) | Inventory of 71 original directives |

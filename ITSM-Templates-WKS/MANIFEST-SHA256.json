@@ -6,13 +6,13 @@
   },
   {
     "path": ".gitignore",
-    "sha256": "AB7AC10D2838AF7916C012AE7FDE03391872BAD7DE4651224423DDD4DBC30465",
-    "size": 213
+    "sha256": "DA15E50E486CC61C056ED4E871A350BC9ACF2C680BAA3620862BD2C3AA0388A7",
+    "size": 397
   },
   {
     "path": "AfterJoinDomain/Invoke-ITSMTemplates-PostDomain.ps1",
-    "sha256": "46C93093873549D3CF11E4E4A93C727DF9AF4244B3505FD2E2BF1870814A8403",
-    "size": 1155
+    "sha256": "B4C978706C03A89AAF88CFB2DAE747A5FFBE0069D7A6DD9A197293D1D170C93B",
+    "size": 1260
   },
   {
     "path": "AfterJoinDomain/Test-ITSMTemplates-PostDomain.ps1",
@@ -20,14 +20,109 @@
     "size": 2140
   },
   {
+    "path": "Assets/AdditionalSupportScipts/ExportCustomThemesFiles/Exports-CustomThemes-Files.ps1",
+    "sha256": "91F6B2DC9A7541C1AE59F9CCE96D142301C40D9E724EDC2CD84684C41E67A7DF",
+    "size": 624
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/FixPrinterDriverIssues/Fix-PrinterDriver-Issues.ps1",
+    "sha256": "683561B792B67E5A61A664DCF7C8D0DCC5CB312F93F216C27D6F0FC6971DC7D6",
+    "size": 1168
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/GetSID/README.md",
+    "sha256": "A630DA4464D12ED55AB1E7C507B7F5737BF2E9E7E50633D4361A4D6E67C39DE7",
+    "size": 293
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/InventoryInstalledSoftwareList/Inventory-InstalledSoftwareList.ps1",
+    "sha256": "C6284A2D1FFD7B8D9EA3DA157329007AC8755A7CA6DE67B05DD6BC6035F3667D",
+    "size": 1433
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/README.md",
+    "sha256": "51489799D6D8D94B6E3B88BFDD00AE24EA56844367F7FA904946FCAA366B68B1",
+    "size": 1869
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/RenameDiskVolumes/RenameDiskVolumes.ps1",
+    "sha256": "8957DB6DFF6DE63CD2664654542EC48B1221237DB911FA2426E06029C7EFFA20",
+    "size": 1020
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/SystemMaintenanceWorkstations/System-Maintenance-Workstations.ps1",
+    "sha256": "A7418585426FDECFEB1847A15456546C57DC777897C15A1C735379EFBDD8DEB7",
+    "size": 1296
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/UnjoinADComputer-and-Cleanup/Unjoin-ADComputer-and-Cleanup.ps1",
+    "sha256": "AEF273CFC341E2283995F70D81EADF639170F003BA114B5CC4150FD5729E8BFE",
+    "size": 1449
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/Update-KasperskyAgent/Update-KasperskyAgent.ps1",
+    "sha256": "8491482FA63A687C1192C0A4012BC1E515421B8D8A546FF4B7A0A458D539B8D0",
+    "size": 1472
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/WorkStationConfigReport/Workstation-ConfigReport.ps1",
+    "sha256": "ED43E9475B67702FBC8DB482849F3F1665296F8E4A6C36480ED16B2839F0D448",
+    "size": 1311
+  },
+  {
+    "path": "Assets/AdditionalSupportScipts/WorkstationTimeSync/Workstation-TimeSync.ps1",
+    "sha256": "933381D47DFB43DF2CEF5A7903CB33DEB0B1E77FBE546697997E60C23C8D18C5",
+    "size": 1488
+  },
+  {
     "path": "Assets/Certificates/README.md",
     "sha256": "CE9EA7ECA01A56E78976FFAE32269DE2BC5EA0B878E19D05E7846F777BB46481",
     "size": 267
   },
   {
+    "path": "Assets/CustomImages/backgroundDefault.jpg",
+    "sha256": "1EDC653988D2199DC8B3E78F8A7DDB6396BA953CD514B418A52AD9FCAE926C4E",
+    "size": 183895
+  },
+  {
+    "path": "Assets/CustomImages/oemlogo.bmp",
+    "sha256": "D5903A9F4A5956E0389506ECDE17143092A707E690E22CB2C113955861655C68",
+    "size": 602166
+  },
+  {
     "path": "Assets/CustomImages/README.md",
-    "sha256": "2B25FDB48CDC6AE9230545CF38C3213316B8B44C1736C0B77CAEB558FA07CA9B",
-    "size": 642
+    "sha256": "ED3B8CDC7740848EAA35D047A4E93B72E00EB27E691B320466942BA5D3D19C34",
+    "size": 400
+  },
+  {
+    "path": "Assets/CustomImages/user-192.png",
+    "sha256": "46B9A548D43C53A3D8CE2DE5AD4969D0893E76C6DEFCD32F4A979D1C50D8D332",
+    "size": 29266
+  },
+  {
+    "path": "Assets/CustomImages/user-32.png",
+    "sha256": "C44F7F4A587108D9D144DCC92EB3654505111A0CEC9D6E4E9D5C821429F9CEA4",
+    "size": 2031
+  },
+  {
+    "path": "Assets/CustomImages/user-40.png",
+    "sha256": "8D38136428D25FC55CB177C71468C4201C201B1658CBB2132656970376C1A178",
+    "size": 2904
+  },
+  {
+    "path": "Assets/CustomImages/user-48.png",
+    "sha256": "D517D37E3495CCFDE2ACC7B290F4F68E497805DA989FAC6ADBC25A13B8047408",
+    "size": 3853
+  },
+  {
+    "path": "Assets/CustomImages/user.png",
+    "sha256": "B355E33903C262FA49737E0992E29E6F7F2CBE82797806F4175B594B6E22D328",
+    "size": 88760
+  },
+  {
+    "path": "Assets/CustomImages/wallpaperDefault.jpg",
+    "sha256": "4C449406E18489158F548A097883165BBD8BE4F5720D03EFD08A2F35E24A5A68",
+    "size": 965010
   },
   {
     "path": "Assets/Layouts/ITSM-Templates-WKS-LayoutModification.json",
@@ -40,9 +135,14 @@
     "size": 668
   },
   {
+    "path": "Assets/MainDocs/2027-03-Remediation-Addendum.md",
+    "sha256": "843ECD3879CA321A11B33E9A70D8300ACFF134914CD7F11667EEEE709EC06C1A",
+    "size": 3145
+  },
+  {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Application-Guide.md",
-    "sha256": "ED400E83EDCE46021EA2F06FCEAE996E0A3ECF210CAAD7863C487787DD8D92A5",
-    "size": 100550
+    "sha256": "63538F12904B142177B34143C197809F0703D16D544B2D619820510352203B21",
+    "size": 100690
   },
   {
     "path": "Assets/MainDocs/CheckListOrigin/ITSM-Templates-WKS-Operational-Checklist.md",
@@ -55,19 +155,64 @@
     "size": 2745
   },
   {
-    "path": "Assets/MainDocs/CheckListOrigin/JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.docx",
+    "path": "Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.docx",
     "sha256": "92DC40AE34A1B7985EFE1B537388838065BA2758717219CE56A17A93A14E1313",
     "size": 64090
   },
   {
-    "path": "Assets/MainDocs/CheckListOrigin/JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
+    "path": "Assets/MainDocs/CheckListOrigin/JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
     "sha256": "1B32F941C453F81BA71A566898CCDB8E5CADDC03379C1CDDEA60EA3C576E65F8",
     "size": 1035470
   },
   {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/guest.bmp",
+    "sha256": "60FF5131DBA68A8FFE7BA0475BF3E192B432E1969E5AC52D7F217F6935F4035D",
+    "size": 602168
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/guest.png",
+    "sha256": "98817A572430813CA4CA2787DAB20573F7864C5168AC6912F34D14B49E7BD7C9",
+    "size": 6053
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/Original Path for User Account Pictures.txt",
+    "sha256": "22A045FB4CFA9F9BA0DCBCC848E5B33A9938540CFDBF2DB5A309A79A16C71EAB",
+    "size": 45
+  },
+  {
     "path": "Assets/MainDocs/DefaultUsersAccountImages/README.md",
-    "sha256": "CD89965F0335E7F27B792A6641FCF1260AA2DF8C6B6187DBF25742435FCB8004",
-    "size": 289
+    "sha256": "32A59E9224998D5630D78ECF1B0C22DE5E0652813423831D7F7E5E5C492AC2A1",
+    "size": 294
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user-192.png",
+    "sha256": "7E9997F40D13B32C724CA4ECEF283F377CE9965D31534167994E654D6E6623B6",
+    "size": 2392
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user-32.png",
+    "sha256": "0E73D224603C23AE46C24341826DC6BDCFC9BDA04B2EBD261537F439ED229DE9",
+    "size": 441
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user-40.png",
+    "sha256": "1FA751B71307C22CEB94E3AF09688C0E123B26AE8C16E1C521510F309BCA4308",
+    "size": 525
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user-48.png",
+    "sha256": "191E237F5A862CDBAFA4562BEBF080680A051D2C07B4F256C9B856F10D63D010",
+    "size": 617
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user.bmp",
+    "sha256": "60FF5131DBA68A8FFE7BA0475BF3E192B432E1969E5AC52D7F217F6935F4035D",
+    "size": 602168
+  },
+  {
+    "path": "Assets/MainDocs/DefaultUsersAccountImages/user.png",
+    "sha256": "98817A572430813CA4CA2787DAB20573F7864C5168AC6912F34D14B49E7BD7C9",
+    "size": 6053
   },
   {
     "path": "Assets/MainDocs/File-Migration-Reconciliation.csv",
@@ -76,8 +221,8 @@
   },
   {
     "path": "Assets/MainDocs/Migration-Guide.md",
-    "sha256": "07A1F288E448B70EEC7C7E94E7B333272A4AF33741281D5F2E6A4EC59FA6D443",
-    "size": 4118
+    "sha256": "E81719D9824076FEBE592C2F8151249AB63E78590B651BD7A9AD357F47767924",
+    "size": 4395
   },
   {
     "path": "Assets/MainDocs/Registry-Policy-Reconciliation.csv",
@@ -201,8 +346,13 @@
   },
   {
     "path": "Assets/Networking/Hosts/hosts.example",
-    "sha256": "9D7111CDC992DB5DA0FDC20225A2EC69D326BD3F7617ABEB6CEEFF652FD274BF",
-    "size": 113
+    "sha256": "F96EFA0EA068D49788FDFFAE66AA87D666267E413E64EE5725D9EB9768F5D8C3",
+    "size": 110
+  },
+  {
+    "path": "Assets/Networking/Hosts/README.md",
+    "sha256": "D8A00C421FB7BD6F10856A128691FB480D65BB3F0D20F1730D1AD61E07D5E417",
+    "size": 299
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Invoke-NetworkConvergence.ps1",
@@ -211,18 +361,18 @@
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Set-LegacyApplicationPermissions.ps1",
-    "sha256": "B33DA0916DF5D4713EFDB02979BEB2EB008BCAFC8AB2C8F9A8EAD71592388C91",
-    "size": 1495
+    "sha256": "255935104C9437B18AB5CBDDF15D4187EFB31DE6DDF1204D8A01D6DE20578EED",
+    "size": 2057
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Set-PreDomainFirewallBaseline.ps1",
-    "sha256": "F46307BBA17D853CFFED90CE4757D8726F65A14498273E52FBDF1DA32ADCCACB",
-    "size": 866
+    "sha256": "B1D15DC62C30C37D012BBF27F4E387C297DEC2F9DB6A9D9378021B8BC0CD923A",
+    "size": 870
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Set-ProfileRegistryPolicies.ps1",
-    "sha256": "5662CB3ABE4B6B8E1FBF1EC6A81A5EF8D7F66B1C032B92C5916B7BA2EAD6C7E0",
-    "size": 3934
+    "sha256": "DD4C684E730BA91EAD0A9D83E21CCDEF556DA4B070ACE6FC0939427206BE9AB3",
+    "size": 3991
   },
   {
     "path": "Assets/Scripts/AllGeneralConfigs/Test-LocalFirewallState.ps1",
@@ -236,28 +386,28 @@
   },
   {
     "path": "Assets/Scripts/Appearance/Register-UserAppearanceActiveSetup.ps1",
-    "sha256": "B7F592A2D9AC2BC871FDEDEEA5BC400442FF88D7D8D874F2DD3C9C0891CC9B3A",
-    "size": 1588
+    "sha256": "34AF394FDA1AF940EC54AD487B0150484266A4744517D99825FC94474F4A4F42",
+    "size": 1592
   },
   {
     "path": "Assets/Scripts/Appearance/Set-AppearanceAssets.ps1",
-    "sha256": "75460E0170A6A2A731113D224E07D0EBD6C75223FE47BD547AF89F4AB8EB0500",
-    "size": 969
+    "sha256": "CC6DC17DB73912E3CAB596383A375C6AF08054A08B355E13D7825371D6B55FAB",
+    "size": 973
   },
   {
     "path": "Assets/Scripts/Common/ITSM-Templates-WKS.psm1",
-    "sha256": "3DB66B8833BEEE0C3E81B8DAAE75E42A4ED70B59B53F6B150CE8FF645EC1D583",
-    "size": 11666
+    "sha256": "BCC2DA6E110C80A2303470E22E21B1B79E553ABB2A3D8E7C5FFFBE8499FEB5B3",
+    "size": 17506
   },
   {
     "path": "Assets/Scripts/ComputerDescription/Set-PreDomainComputerDescription.ps1",
-    "sha256": "726F1C3D556C7F40802D29D5E9A5A61B8312A49FB4292DF6E590D4C8F7D7070D",
-    "size": 556
+    "sha256": "19C822E61EA9C3A761C3CE9211C4CD6ACF04317524345B5B4E7CA577CDF2A84E",
+    "size": 560
   },
   {
     "path": "Assets/Scripts/ComputerName/Set-PreDomainComputerName.ps1",
-    "sha256": "CF6B4C43187FC1D395497DB9A0C4E5844F0B10CDB24DF24936B330881059E76B",
-    "size": 1463
+    "sha256": "FC5A1DD11982604ECA02BD172F7708B12276D4222938DA80913A789E3291BBE4",
+    "size": 1467
   },
   {
     "path": "Assets/Scripts/DefaultBackground/Remove-LegacyDesktopSnapshot.ps1",
@@ -266,33 +416,33 @@
   },
   {
     "path": "Assets/Scripts/DefaultBackground/Set-InstitutionalDesktopBranding.ps1",
-    "sha256": "210706D6E20BD4CDA2BEB2DEE7216906FE51718EDFEB034F65C6D398558A4888",
-    "size": 826
+    "sha256": "37B4606DBF0EFCD8D7E43B96820819135F19884D78F113D43A6126DFA31E544C",
+    "size": 830
   },
   {
     "path": "Assets/Scripts/DefaultBackground/Set-InstitutionalUserImages.ps1",
-    "sha256": "EB52224868243C54A94A1E9D171E0AD5FA99301FC680EC680317E51C08CBE62E",
-    "size": 699
+    "sha256": "309058D676C6D723DABE34DD7FFABEEE89E5AC66D8189C92070B6C27C9753EDF",
+    "size": 703
   },
   {
     "path": "Assets/Scripts/DefaultUser/Remove-LegacyDefaultUserStartLayout.ps1",
-    "sha256": "690EC649821BCA1C4946505623A63D288CBC18180B68DBAF06149AB2C84C64DA",
-    "size": 852
+    "sha256": "EA940304C79F391524F2070142D9040EB644AE79325D274ED1333AA31434764D",
+    "size": 856
   },
   {
     "path": "Assets/Scripts/DefaultUser/Set-DefaultUserDesktop.ps1",
-    "sha256": "02A0127E5A662C09F58CC22A9AB3AE9F44D96F278C3BF81F8D71FC19197043FB",
-    "size": 2930
+    "sha256": "0ADA165554E8BF5F5CB1152F18B7A5D520A9BFE1C2B9B4A8EAE0D60AFB0B88A2",
+    "size": 2934
   },
   {
     "path": "Assets/Scripts/Networking/Set-ManagedHostsEntries.ps1",
-    "sha256": "5D9049147BEA9E5A37C99BDB13CC09F979D2FAE6BBE97A51DC1D976F765653D8",
-    "size": 2766
+    "sha256": "B917876E3F272A4257B8A0793CD271FCAE37DF65300E441E1500C0306FA6E1BB",
+    "size": 2794
   },
   {
     "path": "Assets/Scripts/Security/Set-PreDomainRemoteDesktopBaseline.ps1",
-    "sha256": "09A66B557E024464F94DCFE6F6756D8E1FB55635776FA0E8E0157C23A64A5EE3",
-    "size": 1229
+    "sha256": "5195B0AAD554A4D888D3104DAB349158C47D6E76D2B5F0ED35BD2669C955EAC0",
+    "size": 1233
   },
   {
     "path": "Assets/Scripts/Security/Test-LegacySpoolerPublicFoldersOverrides.ps1",
@@ -301,23 +451,23 @@
   },
   {
     "path": "Assets/Scripts/Validation/Test-ITSMTemplatesPackage.ps1",
-    "sha256": "5A9B7EC44FFE0D3C677707EDB382D2569287B4D4AABF875DF151BB6DF7E75875",
-    "size": 1772
+    "sha256": "3630A0690FE70B832154F309EBA10B92774E59F3B2259AA2C47A9341E8E1E39B",
+    "size": 2558
   },
   {
     "path": "Assets/Scripts/WSUS/Initialize-WSUSClientIdentity.ps1",
-    "sha256": "A2B69904C005662488EC18BFD13CD0D4EB874D8F3F0485E2D0B5711819F93930",
-    "size": 1368
+    "sha256": "73CA7DE1EB98CAEF0298E330F938590C6F8BF23336368C629D8C7A442B7AAB9F",
+    "size": 1372
   },
   {
     "path": "Assets/Scripts/WSUS/Install-CorporateCARoot.ps1",
-    "sha256": "E2A3F929A7A07A22D44C735F469991613FC62C839F52F9F3B0490B5961EB4FBD",
-    "size": 1547
+    "sha256": "22F4D6CB2E9B6A95320094A99B28A45F390CEFA6FB15B653F107C6B977C7EC69",
+    "size": 1551
   },
   {
     "path": "Assets/Scripts/WSUS/Invoke-WSUSClientDetection.ps1",
-    "sha256": "61DB3652EB0359A51671D2F7BDD2C3CD0985DCE09AD7DB359273D7CE32755F9D",
-    "size": 1651
+    "sha256": "3840500C7204F31439456753D15F734F927A6E1331AF63949946EF684D515486",
+    "size": 1655
   },
   {
     "path": "Assets/Themes/Build-PublicAppearanceAssets.ps1",
@@ -331,8 +481,8 @@
   },
   {
     "path": "BeforeJoinDomain/Invoke-ITSMTemplates-PreDomain.ps1",
-    "sha256": "69EFF12EE906C02ACE1AE1048B29EAB14AA52491B30F918D6DE3212DE59B2154",
-    "size": 2298
+    "sha256": "BED64DD0F4CE2C1C03C70CAA4806D6BEAB29A15D80B3EE56D1388419A440BFCE",
+    "size": 2330
   },
   {
     "path": "BeforeJoinDomain/Test-ITSMTemplates-PreDomain.ps1",
@@ -341,13 +491,13 @@
   },
   {
     "path": "BeforeJoinDomain/Test-ITSMTemplates-PreDomainConvergence.ps1",
-    "sha256": "0CBE6B7B554E4E51F9B4E0F56DD695F00BD00D16EAC56BD7FDC0890E5BA141A7",
-    "size": 6012
+    "sha256": "39B9EB0B890231D70D9CC15A591E03EDF9EF986C8906383D11A81FF098567C5D",
+    "size": 6847
   },
   {
     "path": "Config/Deployment.example.json",
-    "sha256": "DED6302E5D75828FE712B391CCDE138BB64CB4FA6951DC44D497F1FCD8EBBC46",
-    "size": 996
+    "sha256": "2546193F4CD9567222BFB348DB9E9E1D2D75DBD803A355D83A568C4AE658E08B",
+    "size": 1023
   },
   {
     "path": "Config/DesktopPayload.example.json",
@@ -356,32 +506,37 @@
   },
   {
     "path": "ITSM-Templates-WKS.ps1",
-    "sha256": "CEE463F8C8ED7C42A1940468C3EF964437305AED239CDB8A155EE92EEDA3B4BD",
-    "size": 5440
+    "sha256": "DEE06A30165ADD2B8CF508B7F28E1F35BBDBB93E3C9AC9DC62AB1219840D9F33",
+    "size": 5771
   },
   {
-    "path": "JUNE-19-2025-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
+    "path": "JANUARY-01-2027-ITSM-Templates Application Guide for Windows 10 and 11.pdf",
     "sha256": "1B32F941C453F81BA71A566898CCDB8E5CADDC03379C1CDDEA60EA3C576E65F8",
     "size": 1035470
   },
   {
     "path": "PREPARATION-ITSM-Templates-L1.html",
-    "sha256": "52F636931D7B34E79CA6FF3FD5D3B89EDF41DDD84C93353747D4804AD6B49366",
-    "size": 3346
+    "sha256": "2191F0A30C9DF8567F044D67DFE0EE6FA859CA67F05580B6AF83176C7F667A94",
+    "size": 3533
   },
   {
     "path": "README.md",
-    "sha256": "724E2A230C9831E12C14D009AD0108E5E7CA97A7AB72D4F67ABED3FEE39E75CE",
-    "size": 9816
+    "sha256": "E9D1CDF0642CD9465D3CBFC4E6273F5A3D217A8DB7577646C1AD674D7E198D2E",
+    "size": 9961
   },
   {
     "path": "Tests/README.md",
-    "sha256": "B8225EB082A67DB7C88A9CD0C186D55CDFE9794BF8C348F23C4FD81DA6F5FBBF",
-    "size": 1921
+    "sha256": "86B32EEA2DF0C5E64E8086F2C1ADC602FCF713BF417BF41747B3CD1BF404ECF7",
+    "size": 2189
   },
   {
     "path": "Tests/Test-StaticPackage.ps1",
-    "sha256": "17AD6D706C8842698884E084F2318E383AC874D3067E62309DEA76B7A6234148",
-    "size": 851
+    "sha256": "65CA815A6B8613312F415906AE521691540373F237AE8D0FBE88DD49FACBC8FB",
+    "size": 905
+  },
+  {
+    "path": "Tests/verify_package.py",
+    "sha256": "B6B764B0E87FBF7F5132C32FE357173C0F1B063C4F0533C5219D2C957B802D55",
+    "size": 4132
   }
 ]

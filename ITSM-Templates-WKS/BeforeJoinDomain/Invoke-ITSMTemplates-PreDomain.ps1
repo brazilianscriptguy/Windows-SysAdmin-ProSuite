@@ -11,8 +11,9 @@ try {
     Start-WksLog 'PreDomain'
     $logging=$true
     Assert-WksPhase Pre | Out-Null
-    $Config=Get-WksProfile
     if (-not $Apply) { throw 'Explicit -Apply is required. Run pre-domain validation first.' }
+    Assert-WksChangeContext Pre
+    $Config=Get-WksProfile
     Invoke-WksChild 'BeforeJoinDomain\Test-ITSMTemplates-PreDomain.ps1'
     foreach ($reg in 'Domain-Ingress.reg','Local-Security-Baseline.reg','SMB-Remote-Administration.reg') {
         Invoke-WksRegistryFile ('Assets\ModifyReg\AllGeneralConfigs\'+$reg)

@@ -5,7 +5,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference='Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Common\ITSM-Templates-WKS.psm1') -Force
 try {
-    Assert-WksAdministrator
+    if ($AuditOnly) { Assert-WksAdministrator } else { Assert-WksChangeContext Pre }
     Assert-WksPhase Pre | Out-Null
     Initialize-WksState
     $config=Get-WksProfile

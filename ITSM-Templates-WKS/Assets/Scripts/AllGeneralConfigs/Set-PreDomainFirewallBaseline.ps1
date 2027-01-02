@@ -6,7 +6,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Common\ITSM-Templates-WKS.psm1') -Force
 try {
-    Assert-WksAdministrator
+    Assert-WksChangeContext Pre
     Initialize-WksState
     Assert-WksPhase Pre | Out-Null
     if ($env:SESSIONNAME -like 'RDP-*') { throw 'Use a local console to change firewall or RDP policy.' }

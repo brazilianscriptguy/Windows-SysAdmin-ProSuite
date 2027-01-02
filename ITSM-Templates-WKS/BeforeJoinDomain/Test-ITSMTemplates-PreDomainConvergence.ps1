@@ -30,6 +30,10 @@ try {
             if ($rule.Enabled -ne 'True' -or $rule.Action -ne 'Allow' -or $rule.Direction -ne 'Inbound') { throw "RDP rule mismatch: $name" }
             $addresses=@(($rule | Get-NetFirewallAddressFilter).RemoteAddress)
             if (@($addresses | Where-Object { $_ -in 'Any','0.0.0.0/0','::/0' }).Count) { throw 'RDP scope is unrestricted.' }
+            $approved=@($Config.RdpRemoteAddresses | ForEach-Object { ([string]$_) -replace '/32$','' -replace '/128$','' } | Sort-Object -Unique)
+            $effective=@($addresses | ForEach-Object { ([string]$_) -replace '/32$','' -replace '/128$','' } | Sort-Object -Unique)
+            if (Compare-Object $approved $effective) { throw "RDP scope differs from approved addresses: $name" }
+            if ([string]$rule.Profile -match 'Public|Any') { throw "RDP firewall rule permits unapproved profile: $name" }
         }
     }
     if ($Config.EnableCorporateCA) {
@@ -51,7 +55,12 @@ try {
     }
     if ($Config.EnableManagedHosts) {
         $hosts=Get-Content -LiteralPath (Join-Path $env:SystemRoot 'System32\drivers\etc\hosts') -Raw
-        if ($hosts -notmatch '(?m)^# BEGIN ITSM-Templates-WKS\r?$' -or $hosts -notmatch '(?m)^# END ITSM-Templates-WKS\r?$') { throw 'Managed hosts block missing.' }
+        $pattern='(?ms)^# BEGIN ITSM-Templates-WKS\r?\n(.*?)^# END ITSM-Templates-WKS(?:\r?\n|$)'
+        $blocks=[regex]::Matches($hosts,$pattern)
+        if ($blocks.Count -ne 1) { throw 'Managed hosts block missing or duplicated.' }
+        $actual=($blocks[0].Groups[1].Value -replace '\r\n',"`n").Trim()
+        $expected=(@(Get-WksHostsLines $Config.HostsSource) -join "`n").Trim()
+        if ($actual -cne $expected) { throw 'Managed hosts differs from the approved payload.' }
     }
     if ($Config.EnableDesktopPayload) {
         $source=Join-Path (Get-WksRoot) 'Assets\ModifyReg\UserDesktopFolders'
