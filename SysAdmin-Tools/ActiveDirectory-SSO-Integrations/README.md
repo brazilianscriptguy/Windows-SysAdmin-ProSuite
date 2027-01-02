@@ -2,9 +2,9 @@
 
 # ActiveDirectory-SSO-Integrations
 
-**Global Catalog Authentication · Active Directory · PKI-Validated TLS**
+### Global Catalog Authentication · Active Directory · PKI-Validated TLS
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: SysAdmin-Tools](https://img.shields.io/badge/Parent%3A%20SysAdmin--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/README.md) [![Release Assets](https://img.shields.io/badge/Release%20Assets-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: SysAdmin-Tools](https://img.shields.io/badge/Parent%3A%20SysAdmin--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/SysAdmin-Tools/README.md) [![Release Assets](https://img.shields.io/badge/Release%20Assets-2088FF?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=AD-SSO-Integrations)
 
 </div>
 
@@ -32,7 +32,7 @@ Both modes require server name and trusted CA chain validation. There is no clea
 
 Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC is a read-only partial view across the forest, including multiple domain trees.
 
-[![Microsoft GC Ports](https://img.shields.io/badge/Microsoft-GC%20Ports-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/1010e59a-cf64-410c-a05c-a3a6c715261a) [![Microsoft StartTLS](https://img.shields.io/badge/Microsoft-StartTLS-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/8e73932f-70cf-46d6-88b1-8d9f86235e81) [![Microsoft AD CS](https://img.shields.io/badge/Microsoft-LDAPS%20Certificates-0078D6?style=flat-square)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/configure-ldap-signing-certificates)
+[![Microsoft GC Ports](https://img.shields.io/badge/Microsoft-GC%20Ports-0078D6?style=for-the-badge&labelColor=244E74)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/1010e59a-cf64-410c-a05c-a3a6c715261a) [![Microsoft StartTLS](https://img.shields.io/badge/Microsoft-StartTLS-0078D6?style=for-the-badge&labelColor=244E74)](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/8e73932f-70cf-46d6-88b1-8d9f86235e81) [![Microsoft AD CS](https://img.shields.io/badge/Microsoft-LDAPS%20Certificates-0078D6?style=for-the-badge&labelColor=244E74)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/configure-ldap-signing-certificates)
 
 ---
 
@@ -42,11 +42,11 @@ Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC i
 
 | Module | Runtime & integration |
 | --- | --- |
-| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1. |
-| [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=flat-square&logo=github&logoColor=white)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. |
-| [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=flat-square&logo=github&logoColor=white)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. |
-| [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=flat-square&logo=github&logoColor=white)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. |
-| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7. |
+| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1. |
+| [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. |
+| [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. |
+| [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. |
+| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7. |
 
 ---
 
@@ -66,7 +66,7 @@ Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC i
 
 Use a dedicated least-privilege read-only AD service user (or appropriately configured InetOrgPerson), deny interactive sign-in, rotate credentials, and restrict network access. No domain administrator privileges are required.
 
-[![Environment Template](https://img.shields.io/badge/Environment%20Template-3978AD?style=flat-square&logo=github&logoColor=white)](LDAP.env.example)
+[![Environment Template](https://img.shields.io/badge/Environment%20Template-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](LDAP.env.example)
 
 ---
 
@@ -142,6 +142,6 @@ Mock tests do not prove live TLS interoperability. Document non-production integ
 
 Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
 
-[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+[![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=256D24)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=115A91)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

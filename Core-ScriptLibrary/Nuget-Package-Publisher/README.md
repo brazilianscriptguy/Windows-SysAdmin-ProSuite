@@ -2,9 +2,9 @@
 
 # Nuget-Package-Publisher
 
-**Packaging Automation · Metadata Validation · GitHub Packages Delivery**
+### Packaging Automation · Metadata Validation · GitHub Packages Delivery
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: Core-ScriptLibrary](https://img.shields.io/badge/Parent%3A%20Core--ScriptLibrary-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/Core-ScriptLibrary/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=Core-ScriptLibrary)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: Core-ScriptLibrary](https://img.shields.io/badge/Parent%3A%20Core--ScriptLibrary-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/Core-ScriptLibrary/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-2088FF?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=Core-ScriptLibrary)
 
 </div>
 
@@ -50,7 +50,7 @@ It provides a GUI-driven workflow plus reusable components that streamline publi
    ```powershell
    Test-Path (Join-Path $PSScriptRoot "nuget.exe")
    ```
-![Download](https://img.shields.io/badge/Download-nuget.exe-004880?style=flat-square&logo=nuget&logoColor=white)
+![Download](https://img.shields.io/badge/Download-nuget.exe-004880?style=for-the-badge&logo=nuget&logoColor=white&labelColor=003052)
 
 4. 🔐 **GitHub Personal Access Token (PAT)**  
    Must include **`package:write`** scope for GitHub Packages publishing.
@@ -86,7 +86,7 @@ Recommended layout under:
 
 | Script Name | Description |
 |------------|-------------|
-| [![Generate-NuGet-Package.ps1](https://img.shields.io/badge/Generate--NuGet--Package.ps1-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/Core-ScriptLibrary/Nuget-Package-Publisher/Generate-NuGet-Package.ps1) | Automates NuGet packaging and publishing with GUI, config options, validation, reporting, and execution logging. |
+| [![Generate-NuGet-Package.ps1](https://img.shields.io/badge/Generate--NuGet--Package.ps1-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/Core-ScriptLibrary/Nuget-Package-Publisher/Generate-NuGet-Package.ps1) | Automates NuGet packaging and publishing with GUI, config options, validation, reporting, and execution logging. |
 
 ---
 
@@ -160,6 +160,6 @@ The `Generate-NuGet-Package.ps1` tool is designed for customization. You can tai
 
 Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
 
-[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+[![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=256D24)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=115A91)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

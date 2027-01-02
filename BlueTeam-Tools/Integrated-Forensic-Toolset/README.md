@@ -2,9 +2,9 @@
 
 # Integrated-Forensic-Toolset
 
-**Windows EVTX Forensics · Evidence Reconstruction · DFIR Engineering**
+### Windows EVTX Forensics · Evidence Reconstruction · DFIR Engineering
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: BlueTeam-Tools](https://img.shields.io/badge/Parent%3A%20BlueTeam--Tools-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Parent: BlueTeam-Tools](https://img.shields.io/badge/Parent%3A%20BlueTeam--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/BlueTeam-Tools/README.md) [![Parent Releases](https://img.shields.io/badge/Parent%20Releases-2088FF?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools)
 
 </div>
 
@@ -55,19 +55,19 @@ The module complements [![EventLogMonitoring](https://img.shields.io/badge/Event
 
 ## 🧩 Tool Inventory
 
-![Inventory](https://img.shields.io/badge/Inventory-9%20PowerShell%20Scripts-6A5ACD?style=flat-square&logo=powershell&logoColor=white)
+![Inventory](https://img.shields.io/badge/Inventory-9%20PowerShell%20Scripts-3975C6?style=for-the-badge&logo=powershell&logoColor=white&labelColor=224D87)
 
 | Forensic utility | Event IDs / evidence sources | Operational purpose | Source |
 | --- | --- | --- | --- |
-| **System integrity & restart attribution** | 1102, 6005, 6006, 6008, 6009, 6013, 1074, 1076<br>Security / System | Audit log clearing, boot/shutdown history, unexpected restart, uptime and restart-reason evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-1102-6005-6006-6008-6009-6013-1074-1076-SystemIntegrityRestartAudit.ps1) |
-| **Print activity audit** | 307<br>PrintService Operational | Completed print-job evidence; normalize provider fields and enrich printer, queue, workstation and document metadata. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-307-PrintingService-Audit.ps1) |
-| **Authentication timeline** | 4624, 4625, 4634, 4648, 4768, 4769, 4771, 4800, 4801<br>Security | Correlate logon/logoff, explicit credentials, Kerberos and workstation lock/unlock activity. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-4624-4625-4634-4648-4768-4769-4771-4800-4801-AuthenticationTimelineAudit.ps1) |
-| **File server evidence** | 4663, 5140, 5145<br>Security | Reconstruct object and SMB share access evidence; depends on audit policy and retained records. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-4663-5140-5145-FileServerEvidenceAudit.ps1) |
-| **Privileged access & persistence** | 4672, 4698, 4720, 4724, 4728, 4732, 4735, 4756, 7045<br>Security / System | Review privileged logons, account and group changes, scheduled tasks and service installations. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-4672-4698-4720-4724-4728-4732-4735-4756-7045-PrivAccessPersistenceAudit.ps1) |
-| **AD object changes** | 5136, 5137, 5141<br>Security (domain controllers) | Audit directory object modification, creation and deletion when Directory Service Changes auditing is configured. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-5136-5137-5141-ADObjectChangeAudit.ps1) |
-| **EVTX forensic count** | Dynamic<br>Selected channel / EVTX | Inventory and count Event IDs across live snapshots or archived EVTX evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-EVTX-ForensicCountAudit.ps1) |
-| **EVTX Strings structure mapping** | Dynamic<br>Selected channel / EVTX | Discover serialized Strings token positions, XML field lineage, provider schemas and dynamic CSV mappings. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-EVTX-Strings-StructureMapping.ps1) |
-| **Print identity reconstruction** | 307 + correlation context<br>PrintService Operational / supporting evidence | Enrich print-job records through multi-source identity and timeline correlation; validate candidate attribution against original evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white)](./EventID-PrintServiceIdentityReconstructionAudit.ps1) |
+| **System integrity & restart attribution** | 1102, 6005, 6006, 6008, 6009, 6013, 1074, 1076<br>Security / System | Audit log clearing, boot/shutdown history, unexpected restart, uptime and restart-reason evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-1102-6005-6006-6008-6009-6013-1074-1076-SystemIntegrityRestartAudit.ps1) |
+| **Print activity audit** | 307<br>PrintService Operational | Completed print-job evidence; normalize provider fields and enrich printer, queue, workstation and document metadata. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-307-PrintingService-Audit.ps1) |
+| **Authentication timeline** | 4624, 4625, 4634, 4648, 4768, 4769, 4771, 4800, 4801<br>Security | Correlate logon/logoff, explicit credentials, Kerberos and workstation lock/unlock activity. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-4624-4625-4634-4648-4768-4769-4771-4800-4801-AuthenticationTimelineAudit.ps1) |
+| **File server evidence** | 4663, 5140, 5145<br>Security | Reconstruct object and SMB share access evidence; depends on audit policy and retained records. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-4663-5140-5145-FileServerEvidenceAudit.ps1) |
+| **Privileged access & persistence** | 4672, 4698, 4720, 4724, 4728, 4732, 4735, 4756, 7045<br>Security / System | Review privileged logons, account and group changes, scheduled tasks and service installations. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-4672-4698-4720-4724-4728-4732-4735-4756-7045-PrivAccessPersistenceAudit.ps1) |
+| **AD object changes** | 5136, 5137, 5141<br>Security (domain controllers) | Audit directory object modification, creation and deletion when Directory Service Changes auditing is configured. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-5136-5137-5141-ADObjectChangeAudit.ps1) |
+| **EVTX forensic count** | Dynamic<br>Selected channel / EVTX | Inventory and count Event IDs across live snapshots or archived EVTX evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-EVTX-ForensicCountAudit.ps1) |
+| **EVTX Strings structure mapping** | Dynamic<br>Selected channel / EVTX | Discover serialized Strings token positions, XML field lineage, provider schemas and dynamic CSV mappings. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-EVTX-Strings-StructureMapping.ps1) |
+| **Print identity reconstruction** | 307 + correlation context<br>PrintService Operational / supporting evidence | Enrich print-job records through multi-source identity and timeline correlation; validate candidate attribution against original evidence. | [![View Script](https://img.shields.io/badge/View%20Script-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](./EventID-PrintServiceIdentityReconstructionAudit.ps1) |
 
 ### Repository file paths
 
@@ -117,7 +117,7 @@ BlueTeam-Tools/
 | Output storage | Writable report destination and `C:\Logs-TEMP`; enough capacity for EVTX snapshots and CSV reports. |
 | Print correlation | Additional log evidence may be needed for identity reconstruction; unavailable context must not be inferred as confirmed identity. |
 
-[![Print Logging Guide](https://img.shields.io/badge/Print%20Logging%20Guide-3978AD?style=flat-square)](../EventLogMonitoring/PrintService-Operational-EventLogs.md)
+[![Print Logging Guide](https://img.shields.io/badge/Print%20Logging%20Guide-3978AD?style=for-the-badge&labelColor=244E74)](../EventLogMonitoring/PrintService-Operational-EventLogs.md)
 
 ---
 
@@ -182,7 +182,7 @@ EvidenceId and IntegrityHash fields support record traceability; they are not pr
 
 ## 🤝 Support & Community
 
-[![Suite Contact & Support](https://img.shields.io/badge/Suite%20Contact%20%26%20Support-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/README.md#support)
+[![Suite Contact & Support](https://img.shields.io/badge/Suite%20Contact%20%26%20Support-3978AD?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/README.md#support)
 
 ---
 
@@ -192,6 +192,6 @@ EvidenceId and IntegrityHash fields support record traceability; they are not pr
 
 Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
 
-[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+[![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=256D24)](../../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=115A91)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite

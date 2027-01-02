@@ -2,9 +2,9 @@
 
 # ProSuite-Hub
 
-**Windows Forms · Tool Discovery · Operational Orchestration**
+### Windows Forms · Tool Discovery · Operational Orchestration
 
-[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Release Assets](https://img.shields.io/badge/Release%20Assets-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub)
+[![Suite Home](https://img.shields.io/badge/Suite%20Home-24292F?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Release Assets](https://img.shields.io/badge/Release%20Assets-2088FF?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub)
 
 </div>
 
@@ -44,13 +44,13 @@ The checked-in Hub manifest identifies its own app version as **0.1.0**; this is
 
 | File | Role | Source |
 | --- | --- | --- |
-| `App.ps1` | Windows Forms entry point and operator UI | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/App.ps1) |
-| `Generate-Manifest.ps1` | Scans configured roots and rebuilds Manifest.json | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Generate-Manifest.ps1) |
-| `Manifest.json` | Generated tool index and metadata | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Manifest.json) |
-| `Settings.json` | Root list, extension filters, display names and log directory | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Settings.json) |
-| `Core/ProSuite.Helpers.ps1` | Path discovery, JSON loading, README discovery and privilege heuristic | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Helpers.ps1) |
-| `Core/ProSuite.Logging.ps1` | Log creation, messages and timestamped entries | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Logging.ps1) |
-| `Core/ProSuite.Runner.ps1` | Process execution and output handling | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Runner.ps1) |
+| `App.ps1` | Windows Forms entry point and operator UI | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/App.ps1) |
+| `Generate-Manifest.ps1` | Scans configured roots and rebuilds Manifest.json | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Generate-Manifest.ps1) |
+| `Manifest.json` | Generated tool index and metadata | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Manifest.json) |
+| `Settings.json` | Root list, extension filters, display names and log directory | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Settings.json) |
+| `Core/ProSuite.Helpers.ps1` | Path discovery, JSON loading, README discovery and privilege heuristic | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Helpers.ps1) |
+| `Core/ProSuite.Logging.ps1` | Log creation, messages and timestamped entries | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Logging.ps1) |
+| `Core/ProSuite.Runner.ps1` | Process execution and output handling | [![View](https://img.shields.io/badge/View-3978AD?style=flat-square&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/Core/ProSuite.Runner.ps1) |
 
 <a name="requirements"></a>
 
@@ -122,6 +122,6 @@ Hub logs use a sanitized tool ID and timestamp. Underlying tools may write addit
 
 Submit focused changes or reproducible issues with sanitized evidence; report security concerns privately and retain license and citation attribution.
 
-[![Contributing](https://img.shields.io/badge/Contributing-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-238636?style=flat-square&logo=github&logoColor=white)](../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
+[![Contributing](https://img.shields.io/badge/Contributing-3DA639?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Security Policy](https://img.shields.io/badge/Security%20Policy-B45C26?style=for-the-badge&logo=github&logoColor=white&labelColor=161B22)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/SECURITY.md) [![MIT License](https://img.shields.io/badge/MIT%20License-3DA639?style=for-the-badge&logo=open-source-initiative&logoColor=white&labelColor=256D24)](../LICENSE.txt) [![Citation](https://img.shields.io/badge/Citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white&labelColor=115A91)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 
 © 2027 Luiz Hamilton Silva · MIT License · Windows-SysAdmin-ProSuite
