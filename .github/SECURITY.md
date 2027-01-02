@@ -35,7 +35,7 @@ Repository CI/CD, release automation, packaging metadata, GitHub Actions, secret
 
 Security fixes are prioritized for the **current `main` branch and the latest published release artifacts**.
 
-Older generated component releases may be superseded by newer builds. Existing releases and tags are retained; any future retention or stable publication decision requires separate maintainer review. Unless a release is explicitly identified as supported, users should upgrade to the latest available repository state or release package before requesting a backport.
+Older generated component releases may be superseded by newer builds. After a complete verified replacement preview batch, superseded managed release objects and assets are removed; Git tags, drafts, unrelated releases and the v1.8.8 citation are preserved. Stable NuGet publication remains subject to separate maintainer acceptance. Unless a release is explicitly identified as supported, users should upgrade to the latest available repository state or release package before requesting a backport.
 
 The project does not guarantee long-term security maintenance for historical release artifacts.
 
@@ -121,7 +121,7 @@ Please avoid public disclosure until a fix, mitigation, or coordinated disclosur
 - SHA256 integrity manifests
 - MIT license inclusion in distributed software artifacts
 - Deterministic package naming and release traceability
-- Scheduled release candidates are build-only; explicit preview publication retains existing releases and tags. Stable publication requires operational acceptance.
+- Scheduled release candidates are build-only; explicit preview publication replaces superseded managed releases only after all 12 replacements and 24 remote assets are verified. Git tags and the v1.8.8 citation are preserved. Stable NuGet publication requires operational acceptance.
 - Report-only findings require review; tool failures or incomplete scans are not evidence of a clean result
 - CI Gitleaks and EditorConfig Checker archives and the versioned NuGet executable are verified against pinned SHA-256 digests before use. The Gitleaks gate publishes only sanitized finding metadata and status artifacts.
 - NuGet manual dispatch builds artifacts by default. Publication requires explicit opt-in on main; stable publication additionally requires documented operational acceptance.

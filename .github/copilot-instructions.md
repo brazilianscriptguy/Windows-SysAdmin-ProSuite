@@ -54,7 +54,7 @@ For GitHub Actions changes:
 
 - Apply least privilege to `GITHUB_TOKEN` permissions; do not persist checkout credentials for jobs that do not need Git writes.
 - Treat context values as data, not shell source. Pass untrusted or generated values through environment variables and validate them before use.
-- Retain existing releases and tags. Scheduled and PR candidate builds never publish or prune. Manual publication requires an explicit opt-in; stable NuGet publication additionally requires documented operational acceptance. Never dispatch publishing or cleanup to validate a proposed change.
+- Scheduled and PR candidate builds never publish or prune. Explicit preview publication retires superseded managed release objects/assets only after all 12 new releases and 24 remote assets are verified; preserve Git tags, drafts, v1.8.8 and unrelated releases. Manual publication requires an explicit opt-in; stable NuGet publication additionally requires documented operational acceptance. Never dispatch publishing or cleanup to validate a proposed change.
 - Report-only findings are not clean attestations. Distinguish tool failure or incomplete coverage from a completed zero-finding run.
 - Review triggers, fork/PR behavior, secrets, token scope, third-party actions, artifact handling, package publication, SARIF uploads, and release behavior.
 - Pin GitHub Actions to verified full commit SHAs and retain version comments for Dependabot review.

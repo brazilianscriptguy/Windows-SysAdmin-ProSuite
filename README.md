@@ -172,7 +172,7 @@ The module badges use the exact repository directory names. The distribution ide
 
 Nested components under `SysAdmin-Tools` retain dedicated release identities while participating in parent and repository-wide distributions. Changes to applicable nested components therefore propagate to their standalone package, `SysAdmin-Tools`, and `All-Repository-Files`. The three Blue Team peer components are included in `BlueTeam-Tools` and the aggregate distributions.
 
-The scheduled and applicable pull-request ZIP workflows build and verify candidate archives and SHA-256 manifests. An explicit main-branch dispatch can publish verified **preview releases**. Existing release tags and assets are retained; no automatic pruning or overwrite occurs. Release notes identify the source commit, package scope, and readiness. The ITSM server module remains **documentation-only**.
+The scheduled and applicable pull-request ZIP workflows build and verify candidate archives and SHA-256 manifests. An explicit main-branch dispatch can publish verified **preview releases**. After all 12 replacement prereleases and 24 published assets are verified, superseded related releases (including legacy package aliases) are removed. Git tags, drafts, unrelated releases and the archived v1.8.8 citation remain intact; failed or incomplete publication does not retire older releases. No existing tag is overwritten. Release notes identify the source commit, package scope, and readiness. The ITSM server module remains **documentation-only**.
 
 ### NuGet distribution
 
