@@ -7,6 +7,7 @@ on:
       - "ProSuite-Hub/Manifest.json"
       - "sysadmin-prosuite.nuspec"
       - ".github/workflows/itsm-wks-validation.yml"
+      - ".github/scripts/test_wks_package_inventory.py"
   push:
     branches: [main, develop]
     paths:
@@ -14,6 +15,7 @@ on:
       - "ProSuite-Hub/Manifest.json"
       - "sysadmin-prosuite.nuspec"
       - ".github/workflows/itsm-wks-validation.yml"
+      - ".github/scripts/test_wks_package_inventory.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 ITSM-Templates-WKS/Tests/verify_package.py
+      - run: python3 .github/scripts/test_wks_package_inventory.py
   windows-static:
     runs-on: windows-latest
     timeout-minutes: 20
