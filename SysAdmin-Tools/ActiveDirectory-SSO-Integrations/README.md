@@ -50,11 +50,11 @@ Microsoft supports StartTLS on GC port 3268 and implicit LDAPS on 3269. The GC i
 
 | Module | Runtime & integration | Documentation |
 | --- | --- | --- |
-| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 10.0.16. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) |
+| [![DotNet-API](https://img.shields.io/badge/DotNet--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](DotNet-API/README.md) | .NET 10 SDK on Windows; System.DirectoryServices.Protocols 11.0.1. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](DotNet-API/README.md) |
 | [![Flask-API](https://img.shields.io/badge/Flask--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](Flask-API/README.md) | Python 3.11–3.12; Flask 3.1.3, ldap3 2.9.1. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](Flask-API/README.md) |
 | [![NodeJS-API](https://img.shields.io/badge/NodeJS--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](NodeJS-API/README.md) | Node.js 24 LTS; Express 5.3.0, ldapts 9.3.11. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](NodeJS-API/README.md) |
 | [![PHP-API](https://img.shields.io/badge/PHP--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](PHP-API/README.md) | PHP 8.3+ with ext-ldap linked to OpenLDAP, Composer and phpdotenv. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](PHP-API/README.md) |
-| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.1.4, UnboundID LDAP SDK 7.0.7. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) |
+| [![SpringBoot-API](https://img.shields.io/badge/SpringBoot--API-3978AD?style=for-the-badge&logo=github&logoColor=white)](SpringBoot-API/README.md) | Java 21 LTS; Maven, Spring Boot 4.2.1, UnboundID LDAP SDK 7.0.7. | [![README](https://img.shields.io/badge/README-3978AD?style=flat-square&logo=github&logoColor=white)](SpringBoot-API/README.md) |
 
 ---
 
