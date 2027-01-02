@@ -40,6 +40,9 @@ desktop.ini
 ehthumbs.db
 Icon?
 
+# Integrity-managed workstation deployment package (validated separately).
+/ITSM-Templates-WKS/
+
 # Windows-native automation is formatted by dedicated tooling.
 *.ps1
 *.psm1
