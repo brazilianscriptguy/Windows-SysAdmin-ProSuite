@@ -1,31 +1,28 @@
 <div align="center">
 
-# Windows-SysAdmin-ProSuite — v1.8.8
+# Windows-SysAdmin-ProSuite — v2.0.2
 
 ### Enterprise Windows Administration · Identity & Access Management · Security Automation
 
 **Active Directory · AD CS / PKI · Group Policy · WSUS · ITSM · Blue Team · DFIR**
 
-[![GitHub Repo](https://img.shields.io/badge/GitHub-Windows--SysAdmin--ProSuite-181717?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207.x-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Windows](https://img.shields.io/badge/Windows-Server%20%7C%2010%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&logo=open-source-initiative)](LICENSE.txt) [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions) [![SARIF](https://img.shields.io/badge/SARIF-Code%20Scanning-brightgreen?style=for-the-badge&logo=github)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/code-scanning) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18487320-blue?style=for-the-badge&logo=zenodo)](https://doi.org/10.5281/zenodo.18487320)
+[![GitHub](https://img.shields.io/badge/GitHub-Windows%20SysAdmin%20ProSuite-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![NuGet](https://img.shields.io/badge/NuGet-2.0.2-004880?style=for-the-badge&logo=nuget&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/pkgs/nuget/sysadmin-prosuite) [![License](https://img.shields.io/badge/License-MIT-238636?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/LICENSE.txt)
 
-[![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) [![Source ZIP](https://img.shields.io/badge/Source%20ZIP-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/archive/refs/heads/main.zip) [![Changelog](https://img.shields.io/badge/Changelog-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md) [![Report an Issue](https://img.shields.io/badge/Report%20an%20Issue-8957E5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%7C%207.x-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![Windows](https://img.shields.io/badge/Windows-Server%20%7C%2010%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite) [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions) [![Code Scanning](https://img.shields.io/badge/Code%20Scanning-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security/code-scanning)
+
+[![Releases](https://img.shields.io/badge/Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) [![Source ZIP](https://img.shields.io/badge/Source%20ZIP-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/archive/refs/heads/main.zip) [![Wiki](https://img.shields.io/badge/Wiki-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/wiki) [![Changelog](https://img.shields.io/badge/Changelog-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CHANGELOG.md)
+
+[![Security](https://img.shields.io/badge/Security-B45C26?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/security) [![Issues](https://img.shields.io/badge/Issues-8957E5?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/issues) [![Contributing](https://img.shields.io/badge/Contributing-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/CONTRIBUTING.md) [![Zenodo DOI](https://img.shields.io/badge/Zenodo%20DOI-1.8.8%20citation-1682D4?style=for-the-badge&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.18487320)
+
+**Current NuGet distribution:** 2.0.2 · **Archived research citation:** 1.8.8 · **Component ZIP releases:** commit-specific tags
 
 </div>
 
 **Explore the suite:**
 
-[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview)
-[![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started)
-[![Who This Is For](https://img.shields.io/badge/Who%20This%20Is%20For-3978AD?style=flat-square)](#audience)
-[![Modules](https://img.shields.io/badge/Modules-3978AD?style=flat-square)](#modules)
-[![Distribution](https://img.shields.io/badge/Distribution-3978AD?style=flat-square)](#distribution)
-[![Engineering](https://img.shields.io/badge/Engineering-3978AD?style=flat-square)](#engineering)
-[![Quality](https://img.shields.io/badge/Quality-3978AD?style=flat-square)](#quality)
-[![Languages](https://img.shields.io/badge/Languages-3978AD?style=flat-square)](#languages)
-[![Research](https://img.shields.io/badge/Research-3978AD?style=flat-square)](#research)
-[![Author](https://img.shields.io/badge/Author-3978AD?style=flat-square)](#author)
-[![Contribute](https://img.shields.io/badge/Contribute-3978AD?style=flat-square)](#contribute)
-[![Support](https://img.shields.io/badge/Support-3978AD?style=flat-square)](#support)
+[![Overview](https://img.shields.io/badge/Overview-3978AD?style=flat-square)](#overview) [![Getting Started](https://img.shields.io/badge/Getting%20Started-3978AD?style=flat-square)](#getting-started) [![Who This Is For](https://img.shields.io/badge/Who%20This%20Is%20For-3978AD?style=flat-square)](#audience) [![Modules](https://img.shields.io/badge/Modules-3978AD?style=flat-square)](#modules) [![Distribution](https://img.shields.io/badge/Distribution-3978AD?style=flat-square)](#distribution) [![Engineering](https://img.shields.io/badge/Engineering-3978AD?style=flat-square)](#engineering)
+
+[![Quality](https://img.shields.io/badge/Quality-3978AD?style=flat-square)](#quality) [![Languages](https://img.shields.io/badge/Languages-3978AD?style=flat-square)](#languages) [![Research](https://img.shields.io/badge/Research-3978AD?style=flat-square)](#research) [![Author](https://img.shields.io/badge/Author-3978AD?style=flat-square)](#author) [![Contribute](https://img.shields.io/badge/Contribute-3978AD?style=flat-square)](#contribute) [![Support](https://img.shields.io/badge/Support-3978AD?style=flat-square)](#support)
 
 ---
 
@@ -43,7 +40,7 @@ Built around production-oriented **PowerShell and VBScript automation**, reusabl
 |--------|-------|
 | 🔐 Identity & Access Management | Active Directory lifecycle · LDAP/SSO · IAM · credential hygiene |
 | 🔏 Enterprise PKI & Certificate Services | AD CS · CA administration · certificate lifecycle · repository management |
-| 🖥️ ITSM-Aligned Provisioning | Standardized Windows workstation and server lifecycle automation |
+| 🖥️ ITSM-Aligned Provisioning | Windows workstation lifecycle automation · planned server lifecycle design |
 | 🛡️ Cybersecurity & Hardening | Group Policy · security baselines · configuration control · drift remediation |
 | 🔬 Digital Forensics & DFIR | EVTX analysis · event correlation · evidence collection · incident response |
 | 🔄 Update & Infrastructure Management | WSUS · SUSDB · DNS · DHCP · network services · infrastructure administration |
@@ -61,11 +58,14 @@ Built around production-oriented **PowerShell and VBScript automation**, reusabl
 
 [![Browse Releases](https://img.shields.io/badge/Browse%20Releases-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases) [![View Source](https://img.shields.io/badge/View%20Source-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/tree/main) [![Hub Launcher](https://img.shields.io/badge/Hub%20Launcher-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/ProSuite-Hub/App.ps1)
 
-- **Full suite:** use the `All-Repository-Files` distribution for an integrated repository snapshot.
+- **NuGet distribution:** the published `sysadmin-prosuite` package is version **2.0.2**. It is a content/tools package; inspect the package contents and module prerequisites before running scripts.
+- **Full suite (ZIP):** use the `All-Repository-Files` distribution for an integrated repository snapshot.
 - **Individual tools:** select the appropriate component release or open the corresponding folder in the module catalog.
 - **Documentation only:** use `READMEs-Files-Package` for the collected module documentation.
 
-Release tags are component-specific. Select the required package on the Releases page rather than assuming the most recent tag contains the full suite.
+Release tags are component-specific. Select the required package on the Releases page rather than assuming the most recent tag contains the full suite. The NuGet registry is the authoritative source for published package versions.
+
+[![NuGet 2.0.2](https://img.shields.io/badge/NuGet%202.0.2-004880?style=flat-square&logo=nuget&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/pkgs/nuget/sysadmin-prosuite) [![Publication CI](https://img.shields.io/badge/Publication%20CI-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions/runs/53236389656) [![Release Readiness](https://img.shields.io/badge/Release%20Readiness-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/RELEASE-READINESS.md) [![Wiki](https://img.shields.io/badge/Wiki-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/wiki)
 
 ### 2. Verify prerequisites and artifact integrity
 
@@ -128,7 +128,7 @@ This repository is not intended as a collection of isolated demonstrations or di
 
 Ten canonical modules — collectively organized through a common engineering, documentation, and release model. The ITSM server module is currently documentation-only; some integration examples require implementation work before deployment. Select any module badge to open its exact repository folder.
 
-> The repository release architecture manages **12 distribution packages**: the 10 functional modules below plus the aggregate `All-Repository-Files` and `READMEs-Files-Package` distributions.
+> The repository release architecture manages **12 distribution packages**: the 10 module distributions below (including the documentation-only server module) plus the aggregate `All-Repository-Files` and `READMEs-Files-Package` distributions.
 
 | Module | Purpose | Key Capabilities |
 |--------|---------|------------------|
@@ -169,7 +169,7 @@ The GitHub Actions release pipeline manages **12 canonical distribution packages
 | `BlueTeam-Tools` | Functional module | Defensive security, event-log analysis, forensic collection, and incident response. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=BlueTeam-Tools) |
 | `Core-ScriptLibrary` | Functional module | Reusable PowerShell scaffolding, shared helpers, and packaging automation. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=Core-ScriptLibrary) |
 | `GPO-Templates` | Functional module | Group Policy templates, security baselines, and centralized configuration governance. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=GPO-Templates) |
-| `ITSM-Templates-SVR` | Functional module | Documentation-only server provisioning, standardization and hardening design. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) |
+| `ITSM-Templates-SVR` | Documentation-only module | Documentation-only server provisioning, standardization and hardening design. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-SVR) |
 | `ITSM-Templates-WKS` | Functional module | Windows 10/11 workstation provisioning, standardization, and lifecycle management. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ITSM-Templates-WKS) |
 | `ProSuite-Hub` | Functional module | Windows Forms launcher, tool discovery, and orchestration components. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=ProSuite-Hub) |
 | `READMEs-Files-Package` | Aggregate documentation distribution | Collected root, module, and subordinate README documentation for offline reference. | [![ZIP / SHA256](https://img.shields.io/badge/ZIP%20%2F%20SHA256-238636?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/releases?q=READMEs-Files-Package) |
@@ -180,7 +180,13 @@ The module badges use the exact repository directory names. The distribution ide
 
 Nested components under `SysAdmin-Tools` retain dedicated release identities while participating in parent and repository-wide distributions. Changes to applicable nested components therefore propagate to their standalone package, `SysAdmin-Tools`, and `All-Repository-Files`. The three Blue Team peer components are included in `BlueTeam-Tools` and the aggregate distributions.
 
-The scheduled and manually triggered ZIP release workflow validates the generated SHA256 manifests and verifies replacement release assets before pruning older managed releases. NuGet is a separate distribution channel. Its checked-in package target is **2.0.2** (`sysadmin-prosuite`), distinct from the historical Zenodo citation version below. The aggregate content/tools package includes the six module directories, root metadata, and an explicit documentation catalog, including the three Blue Team component READMEs. It declares no separate NuGet package dependencies; the embedded SSO sample retains its own independently versioned .NET dependency. Manual dispatch builds an artifact by default; stable publication requires documented operational acceptance. The registry, not this target version, is authoritative for published availability.
+The scheduled and applicable pull-request ZIP workflows build and verify candidate archives and SHA-256 manifests. An explicit main-branch dispatch can publish verified **preview releases**. Existing release tags and assets are retained; no automatic pruning or overwrite occurs. Release notes identify the source commit, package scope, and readiness. The ITSM server module remains **documentation-only**.
+
+### NuGet distribution
+
+**sysadmin-prosuite 2.0.2** was published to GitHub Packages on 2 January 2027 (UTC), with the previous 1.8.8 retained. The aggregate content/tools package includes the six top-level module directories, root metadata, and an explicit documentation catalog, including the three Blue Team component READMEs. It declares no separate NuGet package dependencies; the embedded SSO sample retains its independently versioned .NET dependency. The workflow verifies package identity, contents, and SHA-256 integrity before authenticated publication using the .NET client with TLS verification enabled. Stable publication requires documented operational acceptance; the historical Zenodo citation remains unchanged.
+
+[![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-2.0.2-004880?style=for-the-badge&logo=nuget&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/pkgs/nuget/sysadmin-prosuite) [![Verified Publish Run](https://img.shields.io/badge/Verified%20Publish%20Run-238636?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/actions/runs/53236389656) [![Release Readiness](https://img.shields.io/badge/Release%20Readiness-3978AD?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/RELEASE-READINESS.md)
 
 [![ZIP Release Workflow](https://img.shields.io/badge/ZIP%20Release%20Workflow-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/workflows/make-update-github-releases.yml) [![NuGet Workflow](https://img.shields.io/badge/NuGet%20Workflow-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/.github/workflows/publish-nuget-package-to-github.yml) [![NuGet Manifest](https://img.shields.io/badge/NuGet%20Manifest-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/sysadmin-prosuite.nuspec)
 
@@ -281,7 +287,7 @@ The project is structured to support **academic, technical, institutional, profe
 > Roberto da Silva, L. H. (2026). *Windows-SysAdmin-ProSuite* (Version 1.8.8) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.18487320
 
 **Repository DOI:** `10.5281/zenodo.18487320`  
-**Version:** `1.8.8`  
+**Archived citation version:** `1.8.8` (not the current NuGet package version)  
 **License:** MIT  
 **Citation metadata:** [![CITATION.cff](https://img.shields.io/badge/CITATION.cff-3978AD?style=flat-square&logo=github&logoColor=white)](https://github.com/brazilianscriptguy/Windows-SysAdmin-ProSuite/blob/main/CITATION.cff)
 

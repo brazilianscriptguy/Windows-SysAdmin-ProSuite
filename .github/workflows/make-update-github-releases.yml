@@ -213,26 +213,46 @@ jobs:
           echo "source_url=${source_url}" >> "$GITHUB_OUTPUT"
           delim="CHANGELOG_$(cat /proc/sys/kernel/random/uuid)"
           echo "body<<${delim}" >> "$GITHUB_OUTPUT"
-          echo "**Source:** ${source_url}" >> "$GITHUB_OUTPUT"
-          echo >> "$GITHUB_OUTPUT"
           echo "$body" >> "$GITHUB_OUTPUT"
           echo "${delim}" >> "$GITHUB_OUTPUT"
 
       - name: Record candidate provenance and readiness
         env:
           RELEASE_NAME: ${{ matrix.release_name }}
+          RELEASE_TAG: ${{ steps.tag.outputs.version_tag }}
+          SOURCE_URL: ${{ steps.changelog.outputs.source_url }}
           CHANGELOG_BODY: ${{ steps.changelog.outputs.body }}
+          PUBLISH_PREVIEW: ${{ inputs.publish_preview }}
         shell: bash
         run: |
           set -euo pipefail
+          repo_url="https://github.com/$GITHUB_REPOSITORY"
+          readme_url="${SOURCE_URL/\/tree\//\/blob\/}/README.md"
+          status_label="Preview%20candidate"
+          status_color="D87900"
+          if [[ "$RELEASE_NAME" == "ITSM-Templates-SVR" ]]; then
+            status_label="Documentation%20only"
+            status_color="3978AD"
+          fi
           {
-            echo "**Source commit:** `$GITHUB_SHA`"
-            echo
-            if [[ "$RELEASE_NAME" == "ITSM-Templates-SVR" ]]; then
-              echo "**Documentation-only:** planned/reference specification; no runnable implementation."
-            else
-              echo "**Preview candidate:** operational acceptance is not implied by package validation."
+            printf '# %s\n\n' "$RELEASE_NAME"
+            printf '%s\n\n' \
+              "[![Source](https://img.shields.io/badge/Source-3978AD?style=for-the-badge&logo=github&logoColor=white)]($SOURCE_URL) [![README](https://img.shields.io/badge/README-3978AD?style=for-the-badge&logo=github&logoColor=white)]($readme_url) [![Readiness](https://img.shields.io/badge/Readiness-$status_label-$status_color?style=for-the-badge&logo=github&logoColor=white)]($repo_url/blob/$GITHUB_SHA/.github/RELEASE-READINESS.md)"
+            printf '%s\n\n' \
+              "[![Build](https://img.shields.io/badge/Build-2088FF?style=flat-square&logo=githubactions&logoColor=white)]($repo_url/actions/runs/$GITHUB_RUN_ID) [![Changelog](https://img.shields.io/badge/Changelog-3978AD?style=flat-square&logo=github&logoColor=white)]($repo_url/blob/$GITHUB_SHA/CHANGELOG.md) [![NuGet](https://img.shields.io/badge/NuGet-004880?style=flat-square&logo=nuget&logoColor=white)]($repo_url/pkgs/nuget/sysadmin-prosuite) [![Security](https://img.shields.io/badge/Security-B45C26?style=flat-square&logo=github&logoColor=white)]($repo_url/security)"
+            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" && "$GITHUB_REF" == "refs/heads/main" && "$PUBLISH_PREVIEW" == "true" ]]; then
+              asset_url="$repo_url/releases/download/$RELEASE_TAG-preview"
+              printf '%s\n\n' \
+                "[![Download ZIP](https://img.shields.io/badge/Download%20ZIP-238636?style=for-the-badge&logo=github&logoColor=white)]($asset_url/$RELEASE_NAME.zip) [![SHA--256](https://img.shields.io/badge/SHA--256-3978AD?style=for-the-badge&logo=github&logoColor=white)]($asset_url/$RELEASE_NAME.sha256.txt)"
             fi
+            printf '**Source commit:** `%s`\n\n' "$GITHUB_SHA"
+            if [[ "$RELEASE_NAME" == "ITSM-Templates-SVR" ]]; then
+              echo '**Documentation-only:** planned/reference specification; no runnable implementation.'
+            else
+              echo '**Preview candidate:** operational acceptance is not implied by package validation.'
+            fi
+            echo
+            echo 'Verify the archive against its matching SHA-256 manifest before extraction. Release assets are commit-specific; earlier snapshots are retained.'
             echo
             printf '%s\n' "$CHANGELOG_BODY"
           } > "artifacts/${RELEASE_NAME}.release-notes.md"
