@@ -7,6 +7,16 @@ on:
         description: "NuGet version (e.g. 1.8.8 or 1.8.8-rc.1)"
         required: true
         type: string
+      publish_package:
+        description: "Publish the built package to GitHub Packages (otherwise build artifacts only)"
+        required: true
+        type: boolean
+        default: false
+      confirm_operational_acceptance:
+        description: "Confirm documented operational acceptance for stable production distribution"
+        required: true
+        type: boolean
+        default: false
 
 concurrency:
   group: publish-nuget
@@ -14,21 +24,24 @@ concurrency:
 
 permissions:
   contents: read
-  packages: write
+
+env:
+  NUGET_VERSION: "6.11.0"
+  NUGET_SHA256: "133b9c1efdc8d86bdccae9e296c9e4bc45a6d6472368611aa96b51b3e75fd2e3"
 
 jobs:
-  publish-nuget:
-    name: Publish NuGet Package (GitHub Packages)
+  build-nuget:
+    name: Build NuGet Package (artifact only)
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
 
     env:
       PKG_ID: "sysadmin-prosuite"
-      NUGET_VERSION: "6.11.0"
       OUT_DIR: "nupkg-out"
       STAGE_DIR: "tmp-sysadmin-prosuite"
-      NUGET_SOURCE: "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
 
     steps:
       - name: Checkout Repository
@@ -46,6 +59,8 @@ jobs:
         id: ver
         env:
           PACKAGE_VERSION: ${{ inputs.version }}
+          PUBLISH_PACKAGE: ${{ inputs.publish_package }}
+          OPERATIONAL_ACCEPTANCE: ${{ inputs.confirm_operational_acceptance }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,8 +78,14 @@ jobs:
             exit 1
           fi
 
+          if [[ "$PUBLISH_PACKAGE" == "true" && "$ver" != *-* && "$OPERATIONAL_ACCEPTANCE" != "true" ]]; then
+            echo "::error::Stable publication requires documented operational acceptance. Build a candidate or explicitly confirm acceptance."
+            exit 1
+          fi
+
           echo "version=$ver" >> "$GITHUB_OUTPUT"
           echo "Resolved version: $ver"
+          echo "Publish package: $PUBLISH_PACKAGE"
 
       - name: Install dependencies
         shell: bash
@@ -75,7 +96,8 @@ jobs:
 
           url="https://dist.nuget.org/win-x86-commandline/v${NUGET_VERSION}/nuget.exe"
           echo "Downloading nuget.exe: $url"
-          curl -fsSL "$url" -o nuget.exe
+          curl -fsSL --retry 3 "$url" -o nuget.exe
+          printf '%s  %s\n' "$NUGET_SHA256" nuget.exe | sha256sum -c -
           chmod +x nuget.exe
           sudo mv nuget.exe /usr/local/bin/nuget
 
@@ -207,6 +229,85 @@ jobs:
             exit 1
           fi
 
+      - name: Generate package SHA-256 manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OUT_DIR"
+          shopt -s nullglob
+          packages=(*.nupkg *.snupkg)
+          (( ${#packages[@]} > 0 ))
+          sha256sum -- "${packages[@]}" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Upload verified packages as artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nuget-packages-${{ steps.ver.outputs.version }}
+          path: |
+            ${{ env.OUT_DIR }}/*.nupkg
+            ${{ env.OUT_DIR }}/*.snupkg
+            ${{ env.OUT_DIR }}/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Clean up
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "${STAGE_DIR}" "${OUT_DIR}" || true
+
+  publish-nuget:
+    name: Publish verified package (explicit opt-in)
+    needs: build-nuget
+    if: github.ref == 'refs/heads/main' && inputs.publish_package == true && needs.build-nuget.result == 'success'
+    permissions:
+      contents: read
+      actions: read
+      packages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OUT_DIR: "nupkg-out"
+      NUGET_SOURCE: "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json"
+
+    steps:
+      - name: Download verified build artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: nuget-packages-${{ needs.build-nuget.outputs.version }}
+          path: ${{ env.OUT_DIR }}
+
+      - name: Verify candidate integrity and acceptance
+        env:
+          PACKAGE_VERSION: ${{ needs.build-nuget.outputs.version }}
+          OPERATIONAL_ACCEPTANCE: ${{ inputs.confirm_operational_acceptance }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$OUT_DIR"
+          shopt -s nullglob
+          packages=(*.nupkg)
+          (( ${#packages[@]} > 0 ))
+          test -s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          if [[ "$PACKAGE_VERSION" != *-* && "$OPERATIONAL_ACCEPTANCE" != "true" ]]; then
+            echo "::error::Stable publication requires documented operational acceptance."
+            exit 1
+          fi
+
+      - name: Install independently verified NuGet client
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y mono-complete curl ca-certificates
+          url="https://dist.nuget.org/win-x86-commandline/v${NUGET_VERSION}/nuget.exe"
+          curl -fsSL --retry 3 "$url" -o nuget.exe
+          printf '%s  %s\n' "$NUGET_SHA256" nuget.exe | sha256sum -c -
+          sudo install -m 0755 nuget.exe /usr/local/bin/nuget
+
       - name: Push .nupkg to GitHub Packages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -223,20 +324,3 @@ jobs:
               -NonInteractive \
               -SkipDuplicate
           done
-
-      - name: Upload packages as artifacts
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: nuget-packages-${{ steps.ver.outputs.version }}
-          path: |
-            ${{ env.OUT_DIR }}/*.nupkg
-            ${{ env.OUT_DIR }}/*.snupkg
-          retention-days: 30
-
-      - name: Clean up
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -rf "${STAGE_DIR}" "${OUT_DIR}" || true

@@ -35,12 +35,20 @@ jobs:
 
           required = (
               ".github/CODEOWNERS", ".github/SECURITY.md",
-              ".github/CONTRIBUTING.md", ".github/dependabot.yml",
+              ".github/CONTRIBUTING.md", ".github/CODE_OF_CONDUCT.md",
+              ".github/BRANCH-GOVERNANCE.md", ".github/RELEASE-READINESS.md",
+              ".github/GOVERNANCE-INDEX.md", ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/bug_report.yml",
+              ".github/ISSUE_TEMPLATE/feature_request.yml", ".github/ISSUE_TEMPLATE/custom_issue.yml",
+              ".github/FUNDING.yml", ".github/dependabot.yml",
+              ".github/copilot-instructions.md", ".github/agents/principal-repository-architect.agent.md",
+              ".github/LICENSE.txt", "LICENSE.txt",
               ".github/workflows/update-changelog.yml", ".gitleaks.toml",
               ".prettierrc", ".prettierignore", "CHANGELOG.md",
           )
           for name in required:
               assert Path(name).is_file(), f"Missing required governance file: {name}"
+          assert Path(".github/LICENSE.txt").read_bytes() == Path("LICENSE.txt").read_bytes(), "License copy differs from root license"
           for root in (Path("."), Path("SysAdmin-Tools/ActiveDirectory-SSO-Integrations/NodeJS-API")):
               package = json.loads((root / "package.json").read_text(encoding="utf-8"))
               lock = json.loads((root / "package-lock.json").read_text(encoding="utf-8"))

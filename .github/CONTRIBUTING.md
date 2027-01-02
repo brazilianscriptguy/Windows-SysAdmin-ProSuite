@@ -12,20 +12,20 @@ Contributions are welcome when they preserve the repository's engineering, secur
 
 ## Repository Architecture
 
-The project currently maintains **10 functional Suite Modules**:
+The project maintains **10 canonical Suite Modules**. ITSM-Templates-SVR is documentation-only until its implementation and operational validation are complete:
 
-| Suite module | Repository location |
-| --- | --- |
-| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md) | `SysAdmin-Tools/ADCS-Management-Tools/` |
+| Suite module                                                                                                                                                                                      | Repository location                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| [![ADCS-Management-Tools](https://img.shields.io/badge/ADCS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ADCS-Management-Tools/README.md)        | `SysAdmin-Tools/ADCS-Management-Tools/`            |
 | [![AD-SSO-Integrations](https://img.shields.io/badge/AD--SSO--Integrations-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/ActiveDirectory-SSO-Integrations/README.md) | `SysAdmin-Tools/ActiveDirectory-SSO-Integrations/` |
-| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../BlueTeam-Tools/README.md) | `BlueTeam-Tools/` |
-| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=for-the-badge&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md) | `Core-ScriptLibrary/` |
-| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md) | `SysAdmin-Tools/GroupPolicyObjects-Templates/` |
-| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md) | `ITSM-Templates-SVR/` |
-| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md) | `ITSM-Templates-WKS/` |
-| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ProSuite-Hub/README.md) | `ProSuite-Hub/` |
-| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/README.md) | `SysAdmin-Tools/` |
-| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md) | `SysAdmin-Tools/WSUS-Management-Tools/` |
+| [![BlueTeam-Tools](https://img.shields.io/badge/BlueTeam--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../BlueTeam-Tools/README.md)                                             | `BlueTeam-Tools/`                                  |
+| [![Core-ScriptLibrary](https://img.shields.io/badge/Core--ScriptLibrary-3978AD?style=for-the-badge&logo=github&logoColor=white)](../Core-ScriptLibrary/README.md)                                 | `Core-ScriptLibrary/`                              |
+| [![GPO-Templates](https://img.shields.io/badge/GPO--Templates-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/GroupPolicyObjects-Templates/README.md)                  | `SysAdmin-Tools/GroupPolicyObjects-Templates/`     |
+| [![ITSM-Templates-SVR](https://img.shields.io/badge/ITSM--Templates--SVR-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-SVR/README.md)                                | `ITSM-Templates-SVR/`                              |
+| [![ITSM-Templates-WKS](https://img.shields.io/badge/ITSM--Templates--WKS-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ITSM-Templates-WKS/README.md)                                | `ITSM-Templates-WKS/`                              |
+| [![ProSuite-Hub](https://img.shields.io/badge/ProSuite--Hub-3978AD?style=for-the-badge&logo=github&logoColor=white)](../ProSuite-Hub/README.md)                                                   | `ProSuite-Hub/`                                    |
+| [![SysAdmin-Tools](https://img.shields.io/badge/SysAdmin--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/README.md)                                             | `SysAdmin-Tools/`                                  |
+| [![WSUS-Management-Tools](https://img.shields.io/badge/WSUS--Management--Tools-3978AD?style=for-the-badge&logo=github&logoColor=white)](../SysAdmin-Tools/WSUS-Management-Tools/README.md)        | `SysAdmin-Tools/WSUS-Management-Tools/`            |
 
 The BlueTeam module contains the peer submodules EventLogMonitoring, Integrated-Forensic-Toolset, and IncidentResponse. These are not additional release identities.
 
@@ -166,20 +166,20 @@ Do not test destructive operations against production systems without authorizat
 - [ ] `CHANGELOG.md` was updated when release-relevant.
 - [ ] Canonical module and distribution names remain synchronized.
 - [ ] No unrelated files were modified.
-- [ ] Applicable CI checks pass.
+- [ ] Applicable CI checks pass; report-only findings, skipped checks, and the boundary between syntax validation and runtime testing are disclosed.
 
 ---
 
 ## Automation and Distribution Safety
 
-| Control | Contributor expectation |
-| --- | --- |
-| CI reporting | Preserve report-only defaults; distinguish completed analyses, findings and tool failures. |
-| Workflow inputs | Pass untrusted context through environment variables; validate values and quote arguments. |
-| Release maintenance | Keep previous generated releases until the complete replacement matrix succeeds. Do not run destructive maintenance to test a PR. |
-| Package publication | Validate staging against the nuspec and publish only from main through the explicit manual workflow. |
-| Dependency updates | Review Dependabot PRs against the relevant manifest and runtime compatibility baseline. Pin GitHub Actions to verified full commit SHAs with the version tag documented in a comment. |
-| Evidence and logs | Review artifacts for sensitive data; never publish raw production credentials or case evidence. |
+| Control             | Contributor expectation                                                                                                                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CI reporting        | Preserve report-only defaults; distinguish completed analyses, findings and tool failures.                                                                                                                                    |
+| Workflow inputs     | Pass untrusted context through environment variables; validate values and quote arguments.                                                                                                                                    |
+| Release maintenance | Scheduled and PR runs build candidates only. Retain existing releases and tags; any future retention change requires separate maintainer review. Do not publish or prune releases to test a PR.                               |
+| Package publication | Validate staging against the nuspec. Manual NuGet dispatch builds artifacts by default; publication requires `publish_package: true` on main, and stable publication additionally requires documented operational acceptance. |
+| Dependency updates  | Review Dependabot PRs against the relevant manifest and runtime compatibility baseline. Pin GitHub Actions to verified full commit SHAs with the version tag documented in a comment.                                         |
+| Evidence and logs   | Review artifacts for sensitive data; never publish raw production credentials or case evidence.                                                                                                                               |
 
 ## Licensing and Reuse
 

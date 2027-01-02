@@ -306,7 +306,7 @@ workflow pass.
 
 Use intermediate environment variables for untrusted or generated context; validate values before passing them to command-line tools. Preserve token least privilege and disable persisted checkout credentials when Git writes are unnecessary. Pin actions to verified full commit SHAs and retain version comments.
 
-Report-only success is not proof of zero findings. Distinguish incomplete scans and tool failures from a completed analysis. Publish all replacement releases before pruning older generated assets; do not dispatch publishing or cleanup as a PR validation step.
+Report-only success is not proof of zero findings. Distinguish incomplete scans and tool failures from a completed analysis. Retain existing releases and tags. Scheduled and PR candidate builds never publish or prune. Manual publication requires an explicit opt-in; stable NuGet publication additionally requires documented operational acceptance. Do not dispatch publishing or cleanup as a PR validation step.
 
 Existing deterministic CI/CD controls remain authoritative.
 
